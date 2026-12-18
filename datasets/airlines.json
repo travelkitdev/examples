@@ -1,0 +1,630 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/airlines.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA / ICAO",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "IATA Airline and Location Code Search (verification reference only — non-redistributed)",
+      "url": "https://www.iata.org/en/publications/directories/code-search/"
+    },
+    {
+      "label": "ICAO Air Navigation Services",
+      "url": "https://www.icao.int/safety/airnavigation/Pages/default.aspx"
+    }
+  ],
+  "description": "Curated global airlines lookup with IATA 2-character designators, ICAO 3-letter codes, home country (ISO 3166-1 alpha-2), global alliance membership, and carrier business model.",
+  "items": [
+    {
+      "iata": "TK",
+      "icao": "THY",
+      "name": "Turkish Airlines",
+      "country": "TR",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "PC",
+      "icao": "PGT",
+      "name": "Pegasus Airlines",
+      "country": "TR",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "XQ",
+      "icao": "SXS",
+      "name": "SunExpress",
+      "country": "TR",
+      "alliance": "none",
+      "carrierType": "leisure"
+    },
+    {
+      "iata": "LH",
+      "icao": "DLH",
+      "name": "Lufthansa",
+      "country": "DE",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "LX",
+      "icao": "SWR",
+      "name": "Swiss International Air Lines",
+      "country": "CH",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "OS",
+      "icao": "AUA",
+      "name": "Austrian Airlines",
+      "country": "AT",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "SN",
+      "icao": "BEL",
+      "name": "Brussels Airlines",
+      "country": "BE",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "LO",
+      "icao": "LOT",
+      "name": "LOT Polish Airlines",
+      "country": "PL",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "TP",
+      "icao": "TAP",
+      "name": "TAP Air Portugal",
+      "country": "PT",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "A3",
+      "icao": "AEE",
+      "name": "Aegean Airlines",
+      "country": "GR",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "BA",
+      "icao": "BAW",
+      "name": "British Airways",
+      "country": "GB",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "VS",
+      "icao": "VIR",
+      "name": "Virgin Atlantic",
+      "country": "GB",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "IB",
+      "icao": "IBE",
+      "name": "Iberia",
+      "country": "ES",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "UX",
+      "icao": "AEA",
+      "name": "Air Europa",
+      "country": "ES",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AF",
+      "icao": "AFR",
+      "name": "Air France",
+      "country": "FR",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "KL",
+      "icao": "KLM",
+      "name": "KLM Royal Dutch Airlines",
+      "country": "NL",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AY",
+      "icao": "FIN",
+      "name": "Finnair",
+      "country": "FI",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "SK",
+      "icao": "SAS",
+      "name": "Scandinavian Airlines",
+      "country": "SE",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "EI",
+      "icao": "EIN",
+      "name": "Aer Lingus",
+      "country": "IE",
+      "alliance": "none",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "FI",
+      "icao": "ICE",
+      "name": "Icelandair",
+      "country": "IS",
+      "alliance": "none",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "FR",
+      "icao": "RYR",
+      "name": "Ryanair",
+      "country": "IE",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "U2",
+      "icao": "EZY",
+      "name": "easyJet",
+      "country": "GB",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "W6",
+      "icao": "WZZ",
+      "name": "Wizz Air",
+      "country": "HU",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "VY",
+      "icao": "VLG",
+      "name": "Vueling",
+      "country": "ES",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "DY",
+      "icao": "NOZ",
+      "name": "Norwegian Air Shuttle",
+      "country": "NO",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "DE",
+      "icao": "CFG",
+      "name": "Condor",
+      "country": "DE",
+      "alliance": "none",
+      "carrierType": "leisure"
+    },
+    {
+      "iata": "BY",
+      "icao": "TOM",
+      "name": "TUI Airways",
+      "country": "GB",
+      "alliance": "none",
+      "carrierType": "leisure"
+    },
+    {
+      "iata": "EN",
+      "icao": "DLA",
+      "name": "Air Dolomiti",
+      "country": "IT",
+      "alliance": "none",
+      "carrierType": "regional"
+    },
+    {
+      "iata": "WF",
+      "icao": "WIF",
+      "name": "Wideroe",
+      "country": "NO",
+      "alliance": "none",
+      "carrierType": "regional"
+    },
+    {
+      "iata": "AA",
+      "icao": "AAL",
+      "name": "American Airlines",
+      "country": "US",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "DL",
+      "icao": "DAL",
+      "name": "Delta Air Lines",
+      "country": "US",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "UA",
+      "icao": "UAL",
+      "name": "United Airlines",
+      "country": "US",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AS",
+      "icao": "ASA",
+      "name": "Alaska Airlines",
+      "country": "US",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "WN",
+      "icao": "SWA",
+      "name": "Southwest Airlines",
+      "country": "US",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "B6",
+      "icao": "JBU",
+      "name": "JetBlue Airways",
+      "country": "US",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "NK",
+      "icao": "NKS",
+      "name": "Spirit Airlines",
+      "country": "US",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "F9",
+      "icao": "FFT",
+      "name": "Frontier Airlines",
+      "country": "US",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "AC",
+      "icao": "ACA",
+      "name": "Air Canada",
+      "country": "CA",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "WS",
+      "icao": "WJA",
+      "name": "WestJet",
+      "country": "CA",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "AM",
+      "icao": "AMX",
+      "name": "Aeromexico",
+      "country": "MX",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "LA",
+      "icao": "LAN",
+      "name": "LATAM Airlines",
+      "country": "CL",
+      "alliance": "none",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AV",
+      "icao": "AVA",
+      "name": "Avianca",
+      "country": "CO",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "CM",
+      "icao": "CMP",
+      "name": "Copa Airlines",
+      "country": "PA",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AR",
+      "icao": "ARG",
+      "name": "Aerolineas Argentinas",
+      "country": "AR",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "EK",
+      "icao": "UAE",
+      "name": "Emirates",
+      "country": "AE",
+      "alliance": "none",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "EY",
+      "icao": "ETD",
+      "name": "Etihad Airways",
+      "country": "AE",
+      "alliance": "none",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "FZ",
+      "icao": "FDB",
+      "name": "flydubai",
+      "country": "AE",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "G9",
+      "icao": "ABY",
+      "name": "Air Arabia",
+      "country": "AE",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "QR",
+      "icao": "QTR",
+      "name": "Qatar Airways",
+      "country": "QA",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "SV",
+      "icao": "SVA",
+      "name": "Saudia",
+      "country": "SA",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "WY",
+      "icao": "OMA",
+      "name": "Oman Air",
+      "country": "OM",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "RJ",
+      "icao": "RJA",
+      "name": "Royal Jordanian",
+      "country": "JO",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "ET",
+      "icao": "ETH",
+      "name": "Ethiopian Airlines",
+      "country": "ET",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "MS",
+      "icao": "MSR",
+      "name": "EgyptAir",
+      "country": "EG",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AT",
+      "icao": "RAM",
+      "name": "Royal Air Maroc",
+      "country": "MA",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "KQ",
+      "icao": "KQA",
+      "name": "Kenya Airways",
+      "country": "KE",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "SQ",
+      "icao": "SIA",
+      "name": "Singapore Airlines",
+      "country": "SG",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "TR",
+      "icao": "TGW",
+      "name": "Scoot",
+      "country": "SG",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "CX",
+      "icao": "CPA",
+      "name": "Cathay Pacific",
+      "country": "HK",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "NH",
+      "icao": "ANA",
+      "name": "All Nippon Airways",
+      "country": "JP",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "JL",
+      "icao": "JAL",
+      "name": "Japan Airlines",
+      "country": "JP",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "KE",
+      "icao": "KAL",
+      "name": "Korean Air",
+      "country": "KR",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "TG",
+      "icao": "THA",
+      "name": "Thai Airways",
+      "country": "TH",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "MH",
+      "icao": "MAS",
+      "name": "Malaysia Airlines",
+      "country": "MY",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AK",
+      "icao": "AXM",
+      "name": "AirAsia",
+      "country": "MY",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "VN",
+      "icao": "HVN",
+      "name": "Vietnam Airlines",
+      "country": "VN",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "GA",
+      "icao": "GIA",
+      "name": "Garuda Indonesia",
+      "country": "ID",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "BR",
+      "icao": "EVA",
+      "name": "EVA Air",
+      "country": "TW",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "CA",
+      "icao": "CCA",
+      "name": "Air China",
+      "country": "CN",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "MU",
+      "icao": "CES",
+      "name": "China Eastern Airlines",
+      "country": "CN",
+      "alliance": "skyteam",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "CZ",
+      "icao": "CSN",
+      "name": "China Southern Airlines",
+      "country": "CN",
+      "alliance": "none",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "AI",
+      "icao": "AIC",
+      "name": "Air India",
+      "country": "IN",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "6E",
+      "icao": "IGO",
+      "name": "IndiGo",
+      "country": "IN",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "QF",
+      "icao": "QFA",
+      "name": "Qantas",
+      "country": "AU",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "JQ",
+      "icao": "JST",
+      "name": "Jetstar Airways",
+      "country": "AU",
+      "alliance": "none",
+      "carrierType": "low-cost"
+    },
+    {
+      "iata": "NZ",
+      "icao": "ANZ",
+      "name": "Air New Zealand",
+      "country": "NZ",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    }
+  ]
+}

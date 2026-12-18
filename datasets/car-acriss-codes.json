@@ -1,0 +1,548 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/car-acriss-codes.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "ACRISS / SIPP Car Classification Code",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "ACRISS Car Classification Code Matrix",
+      "url": "https://www.acriss.org/car-codes/"
+    }
+  ],
+  "description": "Official 4-character ACRISS (Association of Car Rental Industry Systems Standards) / SIPP vehicle classification matrix covering Position 1 (Category), Position 2 (Type), Position 3 (Transmission/Drive), and Position 4 (Fuel/Air Conditioning), plus common decoded composite codes.",
+  "positions": {
+    "category": [
+      {
+        "code": "M",
+        "name": "Mini"
+      },
+      {
+        "code": "N",
+        "name": "Mini Elite"
+      },
+      {
+        "code": "E",
+        "name": "Economy"
+      },
+      {
+        "code": "H",
+        "name": "Economy Elite"
+      },
+      {
+        "code": "C",
+        "name": "Compact"
+      },
+      {
+        "code": "D",
+        "name": "Compact Elite"
+      },
+      {
+        "code": "I",
+        "name": "Intermediate"
+      },
+      {
+        "code": "J",
+        "name": "Intermediate Elite"
+      },
+      {
+        "code": "S",
+        "name": "Standard"
+      },
+      {
+        "code": "R",
+        "name": "Standard Elite"
+      },
+      {
+        "code": "F",
+        "name": "Fullsize"
+      },
+      {
+        "code": "G",
+        "name": "Fullsize Elite"
+      },
+      {
+        "code": "P",
+        "name": "Premium"
+      },
+      {
+        "code": "U",
+        "name": "Premium Elite"
+      },
+      {
+        "code": "L",
+        "name": "Luxury"
+      },
+      {
+        "code": "W",
+        "name": "Luxury Elite"
+      },
+      {
+        "code": "O",
+        "name": "Oversize"
+      },
+      {
+        "code": "X",
+        "name": "Special"
+      }
+    ],
+    "type": [
+      {
+        "code": "B",
+        "name": "2-3 Door"
+      },
+      {
+        "code": "C",
+        "name": "2/4 Door"
+      },
+      {
+        "code": "D",
+        "name": "4-5 Door"
+      },
+      {
+        "code": "W",
+        "name": "Wagon / Estate"
+      },
+      {
+        "code": "V",
+        "name": "Passenger Van"
+      },
+      {
+        "code": "L",
+        "name": "Limousine / Sedan"
+      },
+      {
+        "code": "S",
+        "name": "Sport"
+      },
+      {
+        "code": "T",
+        "name": "Convertible"
+      },
+      {
+        "code": "F",
+        "name": "SUV"
+      },
+      {
+        "code": "J",
+        "name": "Open Air All Terrain"
+      },
+      {
+        "code": "X",
+        "name": "Special"
+      },
+      {
+        "code": "P",
+        "name": "Pick up (Single/Extended Cab, 2-Door)"
+      },
+      {
+        "code": "Q",
+        "name": "Pick up (Double Cab, 4-Door)"
+      },
+      {
+        "code": "Z",
+        "name": "Special Offer Car"
+      },
+      {
+        "code": "E",
+        "name": "Coupe"
+      },
+      {
+        "code": "M",
+        "name": "Monospace"
+      },
+      {
+        "code": "R",
+        "name": "Recreational Vehicle"
+      },
+      {
+        "code": "H",
+        "name": "Motor Home"
+      },
+      {
+        "code": "Y",
+        "name": "2 Wheel Vehicle"
+      },
+      {
+        "code": "N",
+        "name": "Roadster"
+      },
+      {
+        "code": "G",
+        "name": "Crossover"
+      },
+      {
+        "code": "K",
+        "name": "Commercial Van / Truck"
+      }
+    ],
+    "transmissionDrive": [
+      {
+        "code": "M",
+        "name": "Manual Unspecified Drive",
+        "transmission": "manual",
+        "drive": "unspecified"
+      },
+      {
+        "code": "N",
+        "name": "Manual 4WD",
+        "transmission": "manual",
+        "drive": "4wd"
+      },
+      {
+        "code": "C",
+        "name": "Manual AWD",
+        "transmission": "manual",
+        "drive": "awd"
+      },
+      {
+        "code": "A",
+        "name": "Auto Unspecified Drive",
+        "transmission": "automatic",
+        "drive": "unspecified"
+      },
+      {
+        "code": "B",
+        "name": "Auto 4WD",
+        "transmission": "automatic",
+        "drive": "4wd"
+      },
+      {
+        "code": "D",
+        "name": "Auto AWD",
+        "transmission": "automatic",
+        "drive": "awd"
+      }
+    ],
+    "fuelAirCon": [
+      {
+        "code": "R",
+        "name": "Unspecified Fuel/Power With Air",
+        "fuel": "unspecified",
+        "airConditioning": true
+      },
+      {
+        "code": "N",
+        "name": "Unspecified Fuel/Power Without Air",
+        "fuel": "unspecified",
+        "airConditioning": false
+      },
+      {
+        "code": "D",
+        "name": "Diesel Air",
+        "fuel": "diesel",
+        "airConditioning": true
+      },
+      {
+        "code": "Q",
+        "name": "Diesel No Air",
+        "fuel": "diesel",
+        "airConditioning": false
+      },
+      {
+        "code": "H",
+        "name": "Hybrid Air",
+        "fuel": "hybrid",
+        "airConditioning": true
+      },
+      {
+        "code": "I",
+        "name": "Hybrid Plug-in Air",
+        "fuel": "plug-in-hybrid",
+        "airConditioning": true
+      },
+      {
+        "code": "E",
+        "name": "Electric (Range <= 250mi / 400km) Air",
+        "fuel": "electric",
+        "airConditioning": true
+      },
+      {
+        "code": "C",
+        "name": "Electric Plus (Range > 250mi / 400km) Air",
+        "fuel": "electric",
+        "airConditioning": true
+      },
+      {
+        "code": "L",
+        "name": "LPG / Compressed Gas Air",
+        "fuel": "lpg",
+        "airConditioning": true
+      },
+      {
+        "code": "S",
+        "name": "LPG / Compressed Gas No Air",
+        "fuel": "lpg",
+        "airConditioning": false
+      },
+      {
+        "code": "A",
+        "name": "Hydrogen Air",
+        "fuel": "hydrogen",
+        "airConditioning": true
+      },
+      {
+        "code": "B",
+        "name": "Hydrogen No Air",
+        "fuel": "hydrogen",
+        "airConditioning": false
+      },
+      {
+        "code": "M",
+        "name": "Multi Fuel / Power Air",
+        "fuel": "multi-fuel",
+        "airConditioning": true
+      },
+      {
+        "code": "F",
+        "name": "Multi Fuel / Power No Air",
+        "fuel": "multi-fuel",
+        "airConditioning": false
+      },
+      {
+        "code": "V",
+        "name": "Petrol Air",
+        "fuel": "petrol",
+        "airConditioning": true
+      },
+      {
+        "code": "Z",
+        "name": "Petrol No Air",
+        "fuel": "petrol",
+        "airConditioning": false
+      },
+      {
+        "code": "U",
+        "name": "Ethanol Air",
+        "fuel": "ethanol",
+        "airConditioning": true
+      },
+      {
+        "code": "X",
+        "name": "Ethanol No Air",
+        "fuel": "ethanol",
+        "airConditioning": false
+      }
+    ]
+  },
+  "items": [
+    {
+      "code": "MCMR",
+      "category": "Mini",
+      "type": "2/4 Door",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Fiat 500", "Toyota Aygo"]
+    },
+    {
+      "code": "MDMR",
+      "category": "Mini",
+      "type": "4-5 Door",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Hyundai i10", "Kia Picanto"]
+    },
+    {
+      "code": "ECMR",
+      "category": "Economy",
+      "type": "2/4 Door",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Volkswagen Polo", "Renault Clio"]
+    },
+    {
+      "code": "ECAR",
+      "category": "Economy",
+      "type": "2/4 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Mitsubishi Mirage", "Nissan Versa"]
+    },
+    {
+      "code": "EDMR",
+      "category": "Economy",
+      "type": "4-5 Door",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Opel Corsa", "Ford Fiesta"]
+    },
+    {
+      "code": "EDAR",
+      "category": "Economy",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Toyota Yaris", "Peugeot 208"]
+    },
+    {
+      "code": "ECAE",
+      "category": "Economy",
+      "type": "2/4 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Electric (Range <= 250mi / 400km) Air",
+      "exampleModels": ["Renault Zoe", "Peugeot e-208"]
+    },
+    {
+      "code": "CDMR",
+      "category": "Compact",
+      "type": "4-5 Door",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Volkswagen Golf", "Ford Focus"]
+    },
+    {
+      "code": "CDAR",
+      "category": "Compact",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Toyota Corolla", "Nissan Sentra"]
+    },
+    {
+      "code": "CWMR",
+      "category": "Compact",
+      "type": "Wagon / Estate",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Skoda Octavia Combi", "Ford Focus Estate"]
+    },
+    {
+      "code": "CFAR",
+      "category": "Compact",
+      "type": "SUV",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Volkswagen T-Roc", "Hyundai Kona"]
+    },
+    {
+      "code": "IDMR",
+      "category": "Intermediate",
+      "type": "4-5 Door",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Skoda Octavia", "Peugeot 3008"]
+    },
+    {
+      "code": "IDAR",
+      "category": "Intermediate",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Hyundai Elantra", "Toyota Corolla"]
+    },
+    {
+      "code": "IDAH",
+      "category": "Intermediate",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Hybrid Air",
+      "exampleModels": ["Toyota Prius", "Toyota Corolla Hybrid"]
+    },
+    {
+      "code": "IFAR",
+      "category": "Intermediate",
+      "type": "SUV",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Toyota RAV4", "Nissan Qashqai"]
+    },
+    {
+      "code": "SDAR",
+      "category": "Standard",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Volkswagen Jetta", "Mazda 6"]
+    },
+    {
+      "code": "SFAR",
+      "category": "Standard",
+      "type": "SUV",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Ford Edge", "Hyundai Santa Fe"]
+    },
+    {
+      "code": "FDAR",
+      "category": "Fullsize",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Toyota Camry", "Chevrolet Malibu"]
+    },
+    {
+      "code": "FFAR",
+      "category": "Fullsize",
+      "type": "SUV",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Chevrolet Tahoe", "Ford Expedition"]
+    },
+    {
+      "code": "PDAR",
+      "category": "Premium",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["BMW 3 Series", "Audi A4"]
+    },
+    {
+      "code": "PFAR",
+      "category": "Premium",
+      "type": "SUV",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["BMW X3", "Volvo XC60"]
+    },
+    {
+      "code": "LDAR",
+      "category": "Luxury",
+      "type": "4-5 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Mercedes-Benz E-Class", "BMW 5 Series"]
+    },
+    {
+      "code": "LFAR",
+      "category": "Luxury",
+      "type": "SUV",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Mercedes-Benz GLE", "Range Rover Velar"]
+    },
+    {
+      "code": "MVAR",
+      "category": "Mini",
+      "type": "Passenger Van",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Chrysler Pacifica", "Volkswagen Touran"]
+    },
+    {
+      "code": "FVMR",
+      "category": "Fullsize",
+      "type": "Passenger Van",
+      "transmissionDrive": "Manual Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Mercedes-Benz Vito 9-Seater", "Ford Transit Custom"]
+    },
+    {
+      "code": "STAR",
+      "category": "Standard",
+      "type": "Convertible",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Unspecified Fuel/Power With Air",
+      "exampleModels": ["Ford Mustang Convertible", "BMW 4 Series Convertible"]
+    },
+    {
+      "code": "ICAC",
+      "category": "Intermediate",
+      "type": "2/4 Door",
+      "transmissionDrive": "Auto Unspecified Drive",
+      "fuelAirCon": "Electric Plus (Range > 250mi / 400km) Air",
+      "exampleModels": ["Tesla Model 3", "Polestar 2"]
+    }
+  ]
+}

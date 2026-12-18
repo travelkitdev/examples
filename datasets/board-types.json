@@ -1,0 +1,106 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/board-types.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-17",
+  "standard": "OpenTravel Alliance (OTA) Meal Plan Type (MPT) & Supplier Aliases",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "OpenTravel Alliance Specifications & Code Lists",
+      "url": "https://opentravel.org/specifications/"
+    },
+    {
+      "label": "Hotelbeds Content API Documentation",
+      "url": "https://developer.hotelbeds.com/documentation/hotels/content-api/"
+    }
+  ],
+  "description": "Standardized hospitality meal plan / board basis codes with common supplier aliases (Hotelbeds, Expedia, Booking.com, OTA/OpenTravel).",
+  "items": [
+    {
+      "code": "RO",
+      "name": "Room Only",
+      "description": "Accommodation only; no meals included.",
+      "mealsIncluded": [],
+      "aliases": ["ROOM_ONLY", "EP", "EUROPEAN_PLAN", "AO", "OB", "NO_MEAL", "ONLY_BED"]
+    },
+    {
+      "code": "SC",
+      "name": "Self Catering",
+      "description": "Accommodation with kitchen or kitchenette facilities; no meals provided.",
+      "mealsIncluded": [],
+      "aliases": ["SELF_CATERING", "KITCHENETTE"]
+    },
+    {
+      "code": "BB",
+      "name": "Bed and Breakfast",
+      "description": "Accommodation plus daily breakfast.",
+      "mealsIncluded": ["breakfast"],
+      "aliases": ["BED_AND_BREAKFAST", "B&B", "BP", "BREAKFAST_INCLUDED"]
+    },
+    {
+      "code": "CB",
+      "name": "Continental Breakfast",
+      "description": "Accommodation plus light continental breakfast (pastry, coffee/tea, juice).",
+      "mealsIncluded": ["continental_breakfast"],
+      "aliases": ["CONTINENTAL_BREAKFAST", "CP", "CONTINENTAL_PLAN"]
+    },
+    {
+      "code": "AB",
+      "name": "American Breakfast",
+      "description": "Accommodation plus full hot American-style breakfast.",
+      "mealsIncluded": ["american_breakfast"],
+      "aliases": ["AMERICAN_BREAKFAST", "FULL_BREAKFAST", "ENGLISH_BREAKFAST", "EB"]
+    },
+    {
+      "code": "HB",
+      "name": "Half Board",
+      "description": "Breakfast plus one main meal per day (typically dinner; sometimes lunch by choice).",
+      "mealsIncluded": ["breakfast", "dinner"],
+      "aliases": ["HALF_BOARD", "MAP", "MODIFIED_AMERICAN_PLAN", "MP"]
+    },
+    {
+      "code": "HB+",
+      "name": "Half Board Plus",
+      "description": "Half board plus selected house drinks during dinner.",
+      "mealsIncluded": ["breakfast", "dinner", "selected_drinks"],
+      "aliases": ["HALF_BOARD_PLUS", "HBP"]
+    },
+    {
+      "code": "FB",
+      "name": "Full Board",
+      "description": "Breakfast, lunch and dinner included daily; drinks usually excluded.",
+      "mealsIncluded": ["breakfast", "lunch", "dinner"],
+      "aliases": ["FULL_BOARD", "AP", "AMERICAN_PLAN", "FP"]
+    },
+    {
+      "code": "FB+",
+      "name": "Full Board Plus",
+      "description": "Full board plus selected drinks with meals.",
+      "mealsIncluded": ["breakfast", "lunch", "dinner", "selected_drinks"],
+      "aliases": ["FULL_BOARD_PLUS", "FBP"]
+    },
+    {
+      "code": "AI",
+      "name": "All Inclusive",
+      "description": "All daily meals, snacks and local/house alcoholic and non-alcoholic beverages included.",
+      "mealsIncluded": ["breakfast", "lunch", "dinner", "snacks", "local_drinks"],
+      "aliases": ["ALL_INCLUSIVE", "TI", "TODO_INCLUIDO", "ALL_INC"]
+    },
+    {
+      "code": "SAI",
+      "name": "Soft All Inclusive",
+      "description": "All meals, snacks and non-alcoholic beverages included (alcohol excluded).",
+      "mealsIncluded": ["breakfast", "lunch", "dinner", "snacks", "soft_drinks"],
+      "aliases": ["SOFT_ALL_INCLUSIVE", "ALCOHOL_FREE_ALL_INCLUSIVE"]
+    },
+    {
+      "code": "UAI",
+      "name": "Ultra All Inclusive",
+      "description": "All inclusive plus premium/imported beverages, a-la-carte dining or 24-hour F&B access.",
+      "mealsIncluded": ["breakfast", "lunch", "dinner", "snacks", "premium_drinks", "a_la_carte"],
+      "aliases": ["ULTRA_ALL_INCLUSIVE", "UALL", "LUXURY_ALL_INCLUSIVE", "AI+"]
+    }
+  ]
+}

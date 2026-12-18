@@ -1,0 +1,157 @@
+{
+  "slug": "flight-distribution",
+  "name": "Flight Distribution, NDC, GDS & Ticketing",
+  "tagline": "Air distribution mechanics across GDS/EDIFACT, IATA NDC Offer & Order, PNR vs e-ticket lifecycles and post-booking servicing.",
+  "summary": "Domain context for AI agents and engineers integrating flight APIs (Amadeus, Duffel, Sabre, Kiwi, airline NDC). Clarifies the critical separation between search offers, confirmed orders, PNR reservations and issued e-tickets, plus multi-segment itinerary modeling.",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-12",
+  "license": "CC-BY-4.0",
+  "audience": "AI coding agents, flight-booking engineers, NDC & aviation architects",
+  "categories": [
+    "flights",
+    "travel-data"
+  ],
+  "glossary": [
+    {
+      "term": "GDS",
+      "slug": "gds",
+      "shortLabel": "Global Distribution System",
+      "definition": "Legacy and modern global reservation networks (Amadeus, Sabre, Travelport) connecting airline schedules, fares and seat inventory to travel sellers."
+    },
+    {
+      "term": "NDC",
+      "slug": "ndc",
+      "shortLabel": "New Distribution Capability",
+      "definition": "An IATA API standard enabling airlines to construct dynamic flight offers, branded fare families and ancillaries directly under Offer & Order management."
+    },
+    {
+      "term": "Offer",
+      "slug": "offer",
+      "shortLabel": "Sellable commercial proposal",
+      "definition": "A time-bound, sellable commercial proposal combining flights, fare conditions, baggage allowances, seller identity and price before purchase."
+    },
+    {
+      "term": "Order",
+      "slug": "order",
+      "shortLabel": "Post-purchase commercial state",
+      "definition": "The post-purchase commercial record tracking flights, passengers, paid ancillaries, payment status and servicing actions in modern Offer & Order models."
+    },
+    {
+      "term": "PNR",
+      "slug": "pnr",
+      "shortLabel": "Passenger Name Record",
+      "definition": "An airline/GDS reservation record holding passenger details and booked itinerary segments; a PNR alone does NOT guarantee an e-ticket has been issued."
+    },
+    {
+      "term": "Ticket",
+      "slug": "ticket",
+      "shortLabel": "Air transport document",
+      "definition": "The 13-digit electronic air transport document (e-ticket) conferring the actual right to fly; an order or PNR can exist before ticketing completes."
+    },
+    {
+      "term": "Ticketing",
+      "slug": "ticketing",
+      "shortLabel": "Ticket issuance lifecycle",
+      "definition": "The operational lifecycle turning a confirmed flight order or held PNR into issued e-ticket coupons and subsequently managing voids, exchanges and refunds."
+    },
+    {
+      "term": "Itinerary",
+      "slug": "itinerary",
+      "shortLabel": "Flight journey",
+      "definition": "A complete passenger journey made of one or more directional legs and underlying flight segments."
+    },
+    {
+      "term": "Leg",
+      "slug": "leg",
+      "shortLabel": "Journey direction",
+      "definition": "One origin-to-destination direction within an itinerary (e.g. outbound or return); a single leg may consist of multiple connecting segments."
+    },
+    {
+      "term": "Segment",
+      "slug": "segment",
+      "shortLabel": "Flight operation",
+      "definition": "A single physical flight operation between one departure airport and arrival airport; marketing carrier and operating carrier may differ on codeshares."
+    },
+    {
+      "term": "Fare Family",
+      "slug": "fare-family",
+      "shortLabel": "Bundled fare product",
+      "definition": "A branded airline tariff bundle (e.g. Light, Classic, Flex) grouping checked bags, seat selection, change fees and refundability rules."
+    },
+    {
+      "term": "Servicing",
+      "slug": "servicing",
+      "shortLabel": "Post-booking change lifecycle",
+      "definition": "Post-purchase airline operations covering schedule changes, voluntary reissues, involuntary rebooking, cancellations, voids and refunds."
+    }
+  ],
+  "businessRules": [
+    {
+      "id": "FD-01",
+      "title": "Never treat a PNR record locator as a confirmed ticket",
+      "rule": "Track `orderState`, `pnrLocator` and `ticketNumbers[]` independently; only mark a flight booking fulfilled once 13-digit e-ticket numbers are confirmed per passenger.",
+      "rationale": "A held PNR expires automatically if ticketing fails before the airline's Ticketing Time Limit (TTL), leaving travelers stranded at the airport."
+    },
+    {
+      "id": "FD-02",
+      "title": "Reprice and validate offer expiry immediately before order creation",
+      "rule": "Always call the supplier's offer-reprice endpoint and check `offerExpiresAt` before capturing funds or committing an order.",
+      "rationale": "Airline inventory classes (RBDs) sell out in seconds; booking an expired or stale offer fails or charges a mismatched fare."
+    },
+    {
+      "id": "FD-03",
+      "title": "Distinguish marketing carrier from operating carrier on every segment",
+      "rule": "Store both `marketingCarrier` (flight number sold) and `operatingCarrier` (metal flown) on every segment, and surface operating carrier clearly to travelers.",
+      "rationale": "Baggage rules, check-in desks, terminal gates and EU261/SHY-YOLCU passenger-rights liability depend on the operating carrier."
+    },
+    {
+      "id": "FD-04",
+      "title": "Use local airport timezones + IANA zones for every departure and arrival",
+      "rule": "Never compute flight duration or connection layovers by subtracting naive local timestamps; convert via airport IANA timezones to UTC first.",
+      "rationale": "Cross-timezone flights and DST transitions produce negative or off-by-1-hour connection calculations if computed in local clock time."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "mistake": "Modeling flights as flat `(origin, destination, price)` tuples without legs, segments and fare families.",
+      "consequence": "Breaks round-trips, multi-city connections, codeshares, baggage inclusion comparisons and passenger-rights distance calculations.",
+      "fix": "Use a hierarchical `Itinerary -> Leg[] -> Segment[]` model paired with explicit `FareFamily` and baggage allowances."
+    },
+    {
+      "mistake": "Comparing Basic Economy / Light fares against Classic fares by headline price alone.",
+      "consequence": "Users book a 'cheaper' fare that becomes more expensive once mandatory cabin or checked baggage is added.",
+      "fix": "Normalize cabin bag, checked bag, change fee and refundability attributes alongside total price."
+    },
+    {
+      "mistake": "Combining separate non-interline tickets without warning about self-transfer risk.",
+      "consequence": "If the first flight is delayed, the second airline treats the traveler as a no-show with zero rebooking protection.",
+      "fix": "Flag virtual interlining / self-transfer itineraries explicitly and enforce generous minimum connection buffers."
+    }
+  ],
+  "relatedSchemas": [
+    "flight",
+    "offer",
+    "ancillary",
+    "booking"
+  ],
+  "relatedDatasets": [
+    "airlines",
+    "airports-major",
+    "metro-area-codes",
+    "cabin-classes",
+    "passenger-rights-rules"
+  ],
+  "relatedSkills": [
+    "flight-offer-normalizer",
+    "ndc-offer-order-designer",
+    "connection-time-checker",
+    "eu261-shy-yolcu-claims"
+  ],
+  "sources": [
+    {
+      "label": "TravelKit IATA NDC Standard Guide",
+      "url": "https://travelkit.dev/standards/iata-ndc",
+      "role": "Overview of IATA NDC Offer & Order architecture and adoption"
+    }
+  ]
+}

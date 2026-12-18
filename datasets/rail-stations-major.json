@@ -1,0 +1,536 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/rail-stations-major.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "UIC / UK National Rail CRS / Amtrak / JR",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "UIC International Union of Railways",
+      "url": "https://uic.org/"
+    },
+    {
+      "label": "UK National Rail Station Codes",
+      "url": "https://www.nationalrail.co.uk/"
+    },
+    {
+      "label": "Amtrak Stations",
+      "url": "https://www.amtrak.com/"
+    }
+  ],
+  "description": "Major international intercity and high-speed rail stations across Europe (UIC), the United Kingdom (CRS), the United States (Amtrak), and Japan (Shinkansen/JR) with WGS 84 coordinates and nearest major airport IATA code.",
+  "items": [
+    {
+      "code": "8727100",
+      "codeSystem": "UIC",
+      "name": "Paris Gare du Nord",
+      "city": "Paris",
+      "country": "FR",
+      "lat": 48.8809,
+      "lon": 2.3553,
+      "nearestAirportIata": "CDG"
+    },
+    {
+      "code": "8768600",
+      "codeSystem": "UIC",
+      "name": "Paris Gare de Lyon",
+      "city": "Paris",
+      "country": "FR",
+      "lat": 48.8443,
+      "lon": 2.3744,
+      "nearestAirportIata": "ORY"
+    },
+    {
+      "code": "8739100",
+      "codeSystem": "UIC",
+      "name": "Paris Montparnasse",
+      "city": "Paris",
+      "country": "FR",
+      "lat": 48.8412,
+      "lon": 2.3205,
+      "nearestAirportIata": "ORY"
+    },
+    {
+      "code": "8772319",
+      "codeSystem": "UIC",
+      "name": "Lyon Part-Dieu",
+      "city": "Lyon",
+      "country": "FR",
+      "lat": 45.7606,
+      "lon": 4.8594,
+      "nearestAirportIata": "LYS"
+    },
+    {
+      "code": "8775100",
+      "codeSystem": "UIC",
+      "name": "Marseille Saint-Charles",
+      "city": "Marseille",
+      "country": "FR",
+      "lat": 43.3027,
+      "lon": 5.3804,
+      "nearestAirportIata": "MRS"
+    },
+    {
+      "code": "8758100",
+      "codeSystem": "UIC",
+      "name": "Bordeaux Saint-Jean",
+      "city": "Bordeaux",
+      "country": "FR",
+      "lat": 44.8258,
+      "lon": -0.5567,
+      "nearestAirportIata": "BOD"
+    },
+    {
+      "code": "8011160",
+      "codeSystem": "UIC",
+      "name": "Berlin Hauptbahnhof",
+      "city": "Berlin",
+      "country": "DE",
+      "lat": 52.5251,
+      "lon": 13.3694,
+      "nearestAirportIata": "BER"
+    },
+    {
+      "code": "8000105",
+      "codeSystem": "UIC",
+      "name": "Frankfurt (Main) Hauptbahnhof",
+      "city": "Frankfurt",
+      "country": "DE",
+      "lat": 50.1071,
+      "lon": 8.6638,
+      "nearestAirportIata": "FRA"
+    },
+    {
+      "code": "8000261",
+      "codeSystem": "UIC",
+      "name": "Munchen Hauptbahnhof",
+      "city": "Munich",
+      "country": "DE",
+      "lat": 48.1402,
+      "lon": 11.5583,
+      "nearestAirportIata": "MUC"
+    },
+    {
+      "code": "8002549",
+      "codeSystem": "UIC",
+      "name": "Hamburg Hauptbahnhof",
+      "city": "Hamburg",
+      "country": "DE",
+      "lat": 53.553,
+      "lon": 10.0067,
+      "nearestAirportIata": "HAM"
+    },
+    {
+      "code": "8000207",
+      "codeSystem": "UIC",
+      "name": "Koln Hauptbahnhof",
+      "city": "Cologne",
+      "country": "DE",
+      "lat": 50.9432,
+      "lon": 6.9587,
+      "nearestAirportIata": "CGN"
+    },
+    {
+      "code": "8308409",
+      "codeSystem": "UIC",
+      "name": "Roma Termini",
+      "city": "Rome",
+      "country": "IT",
+      "lat": 41.9009,
+      "lon": 12.502,
+      "nearestAirportIata": "FCO"
+    },
+    {
+      "code": "8301700",
+      "codeSystem": "UIC",
+      "name": "Milano Centrale",
+      "city": "Milan",
+      "country": "IT",
+      "lat": 45.4859,
+      "lon": 9.2043,
+      "nearestAirportIata": "LIN"
+    },
+    {
+      "code": "8306421",
+      "codeSystem": "UIC",
+      "name": "Firenze Santa Maria Novella",
+      "city": "Florence",
+      "country": "IT",
+      "lat": 43.7764,
+      "lon": 11.2479,
+      "nearestAirportIata": "FLR"
+    },
+    {
+      "code": "8302593",
+      "codeSystem": "UIC",
+      "name": "Venezia Santa Lucia",
+      "city": "Venice",
+      "country": "IT",
+      "lat": 45.4411,
+      "lon": 12.321,
+      "nearestAirportIata": "VCE"
+    },
+    {
+      "code": "8309218",
+      "codeSystem": "UIC",
+      "name": "Napoli Centrale",
+      "city": "Naples",
+      "country": "IT",
+      "lat": 40.8529,
+      "lon": 14.2729,
+      "nearestAirportIata": "NAP"
+    },
+    {
+      "code": "7160000",
+      "codeSystem": "UIC",
+      "name": "Madrid Puerta de Atocha",
+      "city": "Madrid",
+      "country": "ES",
+      "lat": 40.4065,
+      "lon": -3.6895,
+      "nearestAirportIata": "MAD"
+    },
+    {
+      "code": "7171801",
+      "codeSystem": "UIC",
+      "name": "Barcelona Sants",
+      "city": "Barcelona",
+      "country": "ES",
+      "lat": 41.379,
+      "lon": 2.1401,
+      "nearestAirportIata": "BCN"
+    },
+    {
+      "code": "7151003",
+      "codeSystem": "UIC",
+      "name": "Sevilla Santa Justa",
+      "city": "Seville",
+      "country": "ES",
+      "lat": 37.3921,
+      "lon": -5.9756,
+      "nearestAirportIata": "SVQ"
+    },
+    {
+      "code": "8814001",
+      "codeSystem": "UIC",
+      "name": "Bruxelles-Midi / Brussel-Zuid",
+      "city": "Brussels",
+      "country": "BE",
+      "lat": 50.8357,
+      "lon": 4.3365,
+      "nearestAirportIata": "BRU"
+    },
+    {
+      "code": "8821006",
+      "codeSystem": "UIC",
+      "name": "Antwerpen-Centraal",
+      "city": "Antwerp",
+      "country": "BE",
+      "lat": 51.2172,
+      "lon": 4.4211,
+      "nearestAirportIata": "BRU"
+    },
+    {
+      "code": "8400058",
+      "codeSystem": "UIC",
+      "name": "Amsterdam Centraal",
+      "city": "Amsterdam",
+      "country": "NL",
+      "lat": 52.3791,
+      "lon": 4.9003,
+      "nearestAirportIata": "AMS"
+    },
+    {
+      "code": "8400530",
+      "codeSystem": "UIC",
+      "name": "Rotterdam Centraal",
+      "city": "Rotterdam",
+      "country": "NL",
+      "lat": 51.9244,
+      "lon": 4.4692,
+      "nearestAirportIata": "RTM"
+    },
+    {
+      "code": "8503000",
+      "codeSystem": "UIC",
+      "name": "Zurich HB",
+      "city": "Zurich",
+      "country": "CH",
+      "lat": 47.3779,
+      "lon": 8.5402,
+      "nearestAirportIata": "ZRH"
+    },
+    {
+      "code": "8501008",
+      "codeSystem": "UIC",
+      "name": "Geneve Cornavin",
+      "city": "Geneva",
+      "country": "CH",
+      "lat": 46.2102,
+      "lon": 6.1424,
+      "nearestAirportIata": "GVA"
+    },
+    {
+      "code": "8500010",
+      "codeSystem": "UIC",
+      "name": "Basel SBB",
+      "city": "Basel",
+      "country": "CH",
+      "lat": 47.5474,
+      "lon": 7.5896,
+      "nearestAirportIata": "BSL"
+    },
+    {
+      "code": "8103000",
+      "codeSystem": "UIC",
+      "name": "Wien Hauptbahnhof",
+      "city": "Vienna",
+      "country": "AT",
+      "lat": 48.1852,
+      "lon": 16.3765,
+      "nearestAirportIata": "VIE"
+    },
+    {
+      "code": "8100002",
+      "codeSystem": "UIC",
+      "name": "Salzburg Hauptbahnhof",
+      "city": "Salzburg",
+      "country": "AT",
+      "lat": 47.8131,
+      "lon": 13.0457,
+      "nearestAirportIata": "SZG"
+    },
+    {
+      "code": "5457076",
+      "codeSystem": "UIC",
+      "name": "Praha hlavni nadrazi",
+      "city": "Prague",
+      "country": "CZ",
+      "lat": 50.0831,
+      "lon": 14.4352,
+      "nearestAirportIata": "PRG"
+    },
+    {
+      "code": "5100065",
+      "codeSystem": "UIC",
+      "name": "Warszawa Centralna",
+      "city": "Warsaw",
+      "country": "PL",
+      "lat": 52.2289,
+      "lon": 21.0033,
+      "nearestAirportIata": "WAW"
+    },
+    {
+      "code": "5510017",
+      "codeSystem": "UIC",
+      "name": "Budapest Keleti",
+      "city": "Budapest",
+      "country": "HU",
+      "lat": 47.5003,
+      "lon": 19.0838,
+      "nearestAirportIata": "BUD"
+    },
+    {
+      "code": "7400001",
+      "codeSystem": "UIC",
+      "name": "Stockholm Central",
+      "city": "Stockholm",
+      "country": "SE",
+      "lat": 59.3301,
+      "lon": 18.0581,
+      "nearestAirportIata": "ARN"
+    },
+    {
+      "code": "8600626",
+      "codeSystem": "UIC",
+      "name": "Kobenhavn H",
+      "city": "Copenhagen",
+      "country": "DK",
+      "lat": 55.6728,
+      "lon": 12.5646,
+      "nearestAirportIata": "CPH"
+    },
+    {
+      "code": "STP",
+      "codeSystem": "CRS",
+      "name": "London St Pancras International",
+      "city": "London",
+      "country": "GB",
+      "lat": 51.5319,
+      "lon": -0.1263,
+      "nearestAirportIata": "LHR"
+    },
+    {
+      "code": "KGX",
+      "codeSystem": "CRS",
+      "name": "London King's Cross",
+      "city": "London",
+      "country": "GB",
+      "lat": 51.532,
+      "lon": -0.1233,
+      "nearestAirportIata": "LHR"
+    },
+    {
+      "code": "EUS",
+      "codeSystem": "CRS",
+      "name": "London Euston",
+      "city": "London",
+      "country": "GB",
+      "lat": 51.5282,
+      "lon": -0.1337,
+      "nearestAirportIata": "LHR"
+    },
+    {
+      "code": "PAD",
+      "codeSystem": "CRS",
+      "name": "London Paddington",
+      "city": "London",
+      "country": "GB",
+      "lat": 51.5154,
+      "lon": -0.1755,
+      "nearestAirportIata": "LHR"
+    },
+    {
+      "code": "EDB",
+      "codeSystem": "CRS",
+      "name": "Edinburgh Waverley",
+      "city": "Edinburgh",
+      "country": "GB",
+      "lat": 55.952,
+      "lon": -3.1899,
+      "nearestAirportIata": "EDI"
+    },
+    {
+      "code": "MAN",
+      "codeSystem": "CRS",
+      "name": "Manchester Piccadilly",
+      "city": "Manchester",
+      "country": "GB",
+      "lat": 53.4774,
+      "lon": -2.2309,
+      "nearestAirportIata": "MAN"
+    },
+    {
+      "code": "NYP",
+      "codeSystem": "AMTRAK",
+      "name": "New York Penn Station",
+      "city": "New York",
+      "country": "US",
+      "lat": 40.7506,
+      "lon": -73.9935,
+      "nearestAirportIata": "LGA"
+    },
+    {
+      "code": "WAS",
+      "codeSystem": "AMTRAK",
+      "name": "Washington Union Station",
+      "city": "Washington, D.C.",
+      "country": "US",
+      "lat": 38.8971,
+      "lon": -77.0063,
+      "nearestAirportIata": "DCA"
+    },
+    {
+      "code": "BOS",
+      "codeSystem": "AMTRAK",
+      "name": "Boston South Station",
+      "city": "Boston",
+      "country": "US",
+      "lat": 42.3519,
+      "lon": -71.0552,
+      "nearestAirportIata": "BOS"
+    },
+    {
+      "code": "PHL",
+      "codeSystem": "AMTRAK",
+      "name": "Philadelphia 30th Street Station",
+      "city": "Philadelphia",
+      "country": "US",
+      "lat": 39.9557,
+      "lon": -75.182,
+      "nearestAirportIata": "PHL"
+    },
+    {
+      "code": "CHI",
+      "codeSystem": "AMTRAK",
+      "name": "Chicago Union Station",
+      "city": "Chicago",
+      "country": "US",
+      "lat": 41.8787,
+      "lon": -87.6403,
+      "nearestAirportIata": "MDW"
+    },
+    {
+      "code": "LAX",
+      "codeSystem": "AMTRAK",
+      "name": "Los Angeles Union Station",
+      "city": "Los Angeles",
+      "country": "US",
+      "lat": 34.0562,
+      "lon": -118.2365,
+      "nearestAirportIata": "LAX"
+    },
+    {
+      "code": "JR-TYO",
+      "codeSystem": "JR",
+      "name": "Tokyo Station",
+      "city": "Tokyo",
+      "country": "JP",
+      "lat": 35.6812,
+      "lon": 139.7671,
+      "nearestAirportIata": "HND"
+    },
+    {
+      "code": "JR-SGW",
+      "codeSystem": "JR",
+      "name": "Shinagawa Station",
+      "city": "Tokyo",
+      "country": "JP",
+      "lat": 35.6285,
+      "lon": 139.7388,
+      "nearestAirportIata": "HND"
+    },
+    {
+      "code": "JR-KYO",
+      "codeSystem": "JR",
+      "name": "Kyoto Station",
+      "city": "Kyoto",
+      "country": "JP",
+      "lat": 34.9858,
+      "lon": 135.7588,
+      "nearestAirportIata": "ITM"
+    },
+    {
+      "code": "JR-SOP",
+      "codeSystem": "JR",
+      "name": "Shin-Osaka Station",
+      "city": "Osaka",
+      "country": "JP",
+      "lat": 34.7335,
+      "lon": 135.5002,
+      "nearestAirportIata": "ITM"
+    },
+    {
+      "code": "JR-NGO",
+      "codeSystem": "JR",
+      "name": "Nagoya Station",
+      "city": "Nagoya",
+      "country": "JP",
+      "lat": 35.1709,
+      "lon": 136.8815,
+      "nearestAirportIata": "NGO"
+    },
+    {
+      "code": "JR-HKT",
+      "codeSystem": "JR",
+      "name": "Hakata Station",
+      "city": "Fukuoka",
+      "country": "JP",
+      "lat": 33.5897,
+      "lon": 130.4207,
+      "nearestAirportIata": "FUK"
+    }
+  ]
+}

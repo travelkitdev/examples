@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/cancellation-policy.json",
+  "title": "TravelKit Cancellation policy (v1)",
+  "type": "object",
+  "description": "What cancelling costs, and until when. `penalties` lists charges by time window; a time no window covers is free to cancel only when `refundable` is true. `text` keeps the source's own wording, which wins when it disagrees with the structured fields.",
+  "required": [
+    "refundable",
+    "penalties"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "refundable": {
+      "type": "boolean",
+      "description": "False when no part of the price is ever refunded on cancellation."
+    },
+    "freeCancellationUntil": {
+      "$ref": "common.json#/$defs/DateTime",
+      "description": "Last instant at which cancelling costs nothing, when the source states one."
+    },
+    "penalties": {
+      "type": "array",
+      "description": "Cancellation charges by time window, earliest window first.",
+      "items": {
+        "$ref": "#/$defs/PenaltyWindow"
+      }
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 5000,
+      "description": "The source's policy text, verbatim."
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "PenaltyWindow": {
+      "type": "object",
+      "description": "A charge that applies when cancelling between `from` (inclusive) and `until` (exclusive). An omitted bound is open.",
+      "required": [
+        "charge"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "common.json#/$defs/DateTime"
+        },
+        "until": {
+          "$ref": "common.json#/$defs/DateTime"
+        },
+        "charge": {
+          "$ref": "#/$defs/Charge"
+        }
+      }
+    },
+    "Charge": {
+      "description": "The cancellation charge: a fixed amount, a percentage of the total price, or a number of nights (hotels).",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "amount"
+            },
+            "amount": {
+              "$ref": "common.json#/$defs/Money"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "percent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "percent"
+            },
+            "percent": {
+              "$ref": "common.json#/$defs/Decimal",
+              "description": "0 to 100, as a decimal string."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "nights"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "nights"
+            },
+            "nights": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "refundable": true,
+      "freeCancellationUntil": "2026-12-10T18:00:00+03:00",
+      "penalties": [
+        {
+          "from": "2026-12-10T18:00:00+03:00",
+          "until": "2026-12-12T14:00:00+03:00",
+          "charge": {
+            "type": "nights",
+            "nights": 1
+          }
+        },
+        {
+          "from": "2026-12-12T14:00:00+03:00",
+          "charge": {
+            "type": "percent",
+            "percent": "100"
+          }
+        }
+      ],
+      "text": "Free cancellation until 10 Dec 18:00 local time. Later cancellations are charged the first night; no-shows are charged in full."
+    },
+    {
+      "refundable": false,
+      "penalties": [
+        {
+          "charge": {
+            "type": "percent",
+            "percent": "100"
+          }
+        }
+      ]
+    }
+  ]
+}

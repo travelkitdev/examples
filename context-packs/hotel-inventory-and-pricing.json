@@ -1,0 +1,155 @@
+{
+  "slug": "hotel-inventory-and-pricing",
+  "name": "Hotel Inventory, Room Types & Pricing",
+  "tagline": "Normalized semantics for room types, rate plans, occupancy pricing, stay restrictions, taxes and offer comparison.",
+  "summary": "Domain context for AI agents and developers normalizing hotel offers across multiple suppliers. Prevents the most common hotel-pricing bugs: base vs total price confusion, child-age occupancy errors, stay restriction violations (CTA/CTD/MinLOS) and inaccurate room-level comparisons.",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-12",
+  "license": "CC-BY-4.0",
+  "audience": "AI coding agents, hotel search engineers, revenue & rate-normalization developers",
+  "categories": [
+    "lodging",
+    "travel-data"
+  ],
+  "glossary": [
+    {
+      "term": "Room Type",
+      "slug": "room-type",
+      "shortLabel": "Accommodation product",
+      "definition": "The physical accommodation class within a hotel (e.g. Standard King, Junior Suite); stable identity and bed/occupancy semantics matter more than marketing titles."
+    },
+    {
+      "term": "Rate Plan",
+      "slug": "rate-plan",
+      "shortLabel": "Commercial rate rules",
+      "definition": "Commercial rules attached to a room type governing cancellation deadlines, board/meal inclusions, payment timing, promotions and guest eligibility."
+    },
+    {
+      "term": "Occupancy Pricing",
+      "slug": "occupancy-pricing",
+      "shortLabel": "Guest-dependent pricing",
+      "definition": "A pricing model where room prices change based on adult count, child count and exact child ages rather than a flat per-room nightly rate."
+    },
+    {
+      "term": "Base Rate",
+      "slug": "base-rate",
+      "shortLabel": "Pre-tax/base price",
+      "definition": "The underlying room price before taxes, city/tourist levies and mandatory resort fees; displaying it as the final payable total causes severe price-accuracy failures."
+    },
+    {
+      "term": "Total Price",
+      "slug": "total-price",
+      "shortLabel": "All-in payable price",
+      "definition": "The full mandatory amount payable by the traveler across the entire stay including taxes and mandatory fees, distinguishing online prepaid charges from pay-at-property fees."
+    },
+    {
+      "term": "Derived Rate",
+      "slug": "derived-rate",
+      "shortLabel": "Parent-based pricing rule",
+      "definition": "A rate plan whose price is calculated dynamically from a parent rate plan using a fixed amount or percentage offset (such as non-refundable -10% off BAR)."
+    },
+    {
+      "term": "Conditional Rate",
+      "slug": "conditional-rate",
+      "shortLabel": "Eligibility-restricted offer",
+      "definition": "A restricted rate plan available only when the user satisfies loyalty membership, mobile device, point-of-sale geography or closed-user-group rules."
+    },
+    {
+      "term": "CTA",
+      "slug": "cta",
+      "shortLabel": "Closed to Arrival",
+      "definition": "A stay restriction forbidding check-in on a specific calendar date even when the room remains available for guests already staying through that date."
+    },
+    {
+      "term": "CTD",
+      "slug": "ctd",
+      "shortLabel": "Closed to Departure",
+      "definition": "A stay restriction forbidding check-out on a specific calendar date."
+    },
+    {
+      "term": "MinLOS",
+      "slug": "minlos",
+      "shortLabel": "Minimum Length of Stay",
+      "definition": "A restriction requiring a stay to span at least N consecutive nights for a given arrival date and rate plan."
+    },
+    {
+      "term": "Offer Fingerprint",
+      "slug": "offer-fingerprint",
+      "shortLabel": "Comparable offer identity",
+      "definition": "A deterministic comparison key capturing property, normalized room class, occupancy, board basis, cancellation tier and currency so equivalent offers can be grouped."
+    },
+    {
+      "term": "Stale Price",
+      "slug": "stale-price",
+      "shortLabel": "Outdated rate",
+      "definition": "A cached or feed rate that has drifted from live supplier state, creating post-click mismatch and checkout failures."
+    }
+  ],
+  "businessRules": [
+    {
+      "id": "HP-01",
+      "title": "Always normalize taxes and mandatory property fees into total stay price",
+      "rule": "Store `baseAmount`, `taxesIncluded`, `mandatoryFeesPayableAtProperty`, `totalStayAmount`, `currency` and `nights` separately, and sort comparisons by all-in `totalStayAmount`.",
+      "rationale": "Suppliers mix per-night pre-tax quotes with multi-night all-in quotes; raw numeric comparison systematically ranks fee-heavy offers unfairly at the top."
+    },
+    {
+      "id": "HP-02",
+      "title": "Pass exact child ages on every search and reprice call",
+      "rule": "Never collapse children into an adult count or omit ages; propagate exact `childAges: number[]` through search, cache keys, deep links and booking.",
+      "rationale": "Child age cutoffs vary by property (e.g. 0–5 free, 6–11 half-board supplement, 12+ adult rate); wrong ages cause invalid quotes or check-in surcharges."
+    },
+    {
+      "id": "HP-03",
+      "title": "Evaluate stay restrictions on check-in/out boundaries, not just nightly availability",
+      "rule": "Check `CTA` on check-in date, `CTD` on check-out date, and `MinLOS`/`MaxLOS` against total stay length before declaring a rate plan sellable.",
+      "rationale": "A room with >0 inventory on every night is still unbookable if arrival falls on a CTA date or stay length is below MinLOS."
+    },
+    {
+      "id": "HP-04",
+      "title": "Normalize cancellation deadlines to UTC with hotel-local reference",
+      "rule": "Convert supplier cancellation cutoffs into ISO-8601 timestamps with explicit timezone offsets and apply a safety buffer before advertising 'Free cancellation'.",
+      "rationale": "Hotel policies frequently state '24 hours before 15:00 local property time'; ignoring property timezone causes unexpected no-show penalties."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "mistake": "Multiplying a 1-night quote by `nights` to estimate a multi-night stay.",
+      "consequence": "Misses weekday/weekend rate spikes, length-of-stay discounts, MinLOS rules and per-stay fixed cleaning/resort fees.",
+      "fix": "Always query and cache rates for the exact `(checkIn, checkOut, occupancy)` tuple."
+    },
+    {
+      "mistake": "Comparing room offers solely by supplier marketing room name.",
+      "consequence": "'Deluxe Double Room' from Supplier A (Room Only, Non-Refundable) gets ranked against 'Deluxe Double Room' from Supplier B (Breakfast Included, Free Cancellation).",
+      "fix": "Compute a structured Offer Fingerprint using normalized room class, bed type, board code (RO/BB/HB/FB/AI), occupancy and cancellation tier."
+    },
+    {
+      "mistake": "Ignoring currency minor units and floating-point arithmetic.",
+      "consequence": "Rounding errors on zero-decimal currencies (JPY, KRW) or multi-night splits trigger payment mismatches.",
+      "fix": "Store monetary amounts as integer minor units or fixed-precision strings with explicit ISO-4217 currency codes."
+    }
+  ],
+  "relatedSchemas": [
+    "room",
+    "rate",
+    "cancellation-policy",
+    "offer"
+  ],
+  "relatedDatasets": [
+    "board-types",
+    "room-types",
+    "cancellation-policies",
+    "currencies"
+  ],
+  "relatedSkills": [
+    "room-mapping",
+    "rate-normalizer",
+    "cancellation-policy-parser"
+  ],
+  "sources": [
+    {
+      "label": "TravelKit Reference Datasets: Board Types & Room Types",
+      "url": "https://travelkit.dev/datasets/reference/board-types",
+      "role": "CC BY 4.0 lookup tables for standardized meal plans and room categories"
+    }
+  ]
+}

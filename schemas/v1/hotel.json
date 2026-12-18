@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/hotel.json",
+  "title": "TravelKit Hotel (v1)",
+  "type": "object",
+  "description": "A lodging property: identity, location and static facts, without prices.",
+  "required": [
+    "id",
+    "name",
+    "address"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "chain": {
+      "$ref": "common.json#/$defs/Code",
+      "description": "The hotel chain or brand, when the source states one."
+    },
+    "address": {
+      "$ref": "common.json#/$defs/Address"
+    },
+    "location": {
+      "$ref": "common.json#/$defs/GeoPoint"
+    },
+    "timeZone": {
+      "$ref": "common.json#/$defs/TimeZone"
+    },
+    "rating": {
+      "type": "object",
+      "description": "A star or class rating with the system that issued it. Rating systems differ by country and source, so the system is required.",
+      "required": [
+        "value",
+        "system"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Who issued the rating (e.g. the source provider id or a national body)."
+        }
+      }
+    },
+    "checkInTime": {
+      "$ref": "common.json#/$defs/LocalTime",
+      "description": "Earliest check-in time, local."
+    },
+    "checkOutTime": {
+      "$ref": "common.json#/$defs/LocalTime",
+      "description": "Latest check-out time, local."
+    },
+    "amenities": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/Code"
+      }
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "language": {
+      "$ref": "common.json#/$defs/LanguageTag",
+      "description": "Language of the free-text fields."
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "id": "htl_8f2c1a",
+      "references": [
+        {
+          "system": "provider:example-bedbank",
+          "value": "H-104233"
+        }
+      ],
+      "name": "Example Bosphorus Hotel",
+      "address": {
+        "lines": [
+          "Example Caddesi 1"
+        ],
+        "city": "Istanbul",
+        "postalCode": "34000",
+        "countryCode": "TR"
+      },
+      "location": {
+        "latitude": 41.0422,
+        "longitude": 29.0083
+      },
+      "timeZone": "Europe/Istanbul",
+      "rating": {
+        "value": 4,
+        "max": 5,
+        "system": "provider:example-bedbank"
+      },
+      "checkInTime": "14:00",
+      "checkOutTime": "12:00",
+      "amenities": [
+        {
+          "name": "Free Wi-Fi"
+        },
+        {
+          "name": "Airport shuttle",
+          "code": "SHUTTLE",
+          "system": "provider:example-bedbank"
+        }
+      ],
+      "language": "en"
+    }
+  ]
+}

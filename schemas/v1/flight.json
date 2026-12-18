@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/flight.json",
+  "title": "TravelKit Flight (v1)",
+  "type": "object",
+  "description": "One flight segment operated under a single marketing flight number (optionally including intermediate technical/through-flight stops). Multi-segment journeys and connections are lists of segments inside Offer.flight.slices.",
+  "required": [
+    "marketingCarrier",
+    "flightNumber",
+    "departure",
+    "arrival"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "marketingCarrier": {
+      "$ref": "common.json#/$defs/AirlineCode"
+    },
+    "flightNumber": {
+      "type": "string",
+      "pattern": "^[0-9]{1,4}[A-Z]?$",
+      "description": "The flight number without the airline designator (`123` for XX 123): one to four digits, optionally followed by a one-letter suffix."
+    },
+    "operatingCarrier": {
+      "$ref": "common.json#/$defs/AirlineCode",
+      "description": "The airline that operates the aircraft, when it differs (codeshare)."
+    },
+    "operatingFlightNumber": {
+      "type": "string",
+      "pattern": "^[0-9]{1,4}[A-Z]?$"
+    },
+    "departure": {
+      "type": "object",
+      "required": [
+        "airport",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "airport": {
+          "$ref": "common.json#/$defs/AirportCode"
+        },
+        "terminal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "at": {
+          "$ref": "common.json#/$defs/DateTime",
+          "description": "Scheduled time with the airport's local UTC offset."
+        }
+      }
+    },
+    "arrival": {
+      "type": "object",
+      "required": [
+        "airport",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "airport": {
+          "$ref": "common.json#/$defs/AirportCode"
+        },
+        "terminal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "at": {
+          "$ref": "common.json#/$defs/DateTime",
+          "description": "Scheduled time with the airport's local UTC offset."
+        }
+      }
+    },
+    "duration": {
+      "$ref": "common.json#/$defs/Duration"
+    },
+    "aircraft": {
+      "$ref": "common.json#/$defs/Code",
+      "description": "Aircraft type as the source states it."
+    },
+    "cabin": {
+      "enum": [
+        "economy",
+        "premium-economy",
+        "business",
+        "first"
+      ]
+    },
+    "bookingClass": {
+      "type": "string",
+      "pattern": "^[A-Z]$",
+      "description": "The one-letter reservation booking designator, when the source states it."
+    },
+    "stops": {
+      "type": "array",
+      "description": "Intermediate stops without a change of flight number.",
+      "items": {
+        "type": "object",
+        "required": [
+          "airport"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "airport": {
+            "$ref": "common.json#/$defs/AirportCode"
+          },
+          "duration": {
+            "$ref": "common.json#/$defs/Duration"
+          }
+        }
+      }
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "id": "seg_1",
+      "marketingCarrier": "XX",
+      "flightNumber": "123",
+      "departure": {
+        "airport": "IST",
+        "at": "2026-12-12T08:15:00+03:00"
+      },
+      "arrival": {
+        "airport": "LHR",
+        "terminal": "2",
+        "at": "2026-12-12T10:10:00+00:00"
+      },
+      "duration": "PT4H55M",
+      "cabin": "economy",
+      "bookingClass": "Y"
+    }
+  ]
+}

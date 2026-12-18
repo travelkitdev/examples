@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/offer.json",
+  "title": "TravelKit Offer (v1)",
+  "type": "object",
+  "description": "A priced, time-limited proposal from one seller that can be turned into a Booking. `kind` decides which of `flight` or `hotel` is present.",
+  "required": [
+    "id",
+    "kind",
+    "seller",
+    "price",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "kind": {
+      "enum": [
+        "flight",
+        "hotel"
+      ]
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "seller": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Who sells the offer. Use a TravelKit provider id (`provider:<slug>`) when one exists."
+    },
+    "price": {
+      "$ref": "common.json#/$defs/Price"
+    },
+    "createdAt": {
+      "$ref": "common.json#/$defs/DateTime"
+    },
+    "expiresAt": {
+      "$ref": "common.json#/$defs/DateTime",
+      "description": "After this instant the offer can no longer be booked as priced."
+    },
+    "cancellationPolicy": {
+      "$ref": "cancellation-policy.json"
+    },
+    "flight": {
+      "type": "object",
+      "required": [
+        "passengers",
+        "slices"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "passengers": {
+          "type": "object",
+          "description": "How many travellers of each type the price covers.",
+          "required": [
+            "adults"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "adults": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "children": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "infants": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "slices": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The journey's directional parts, e.g. outbound and return. Each slice is one or more connecting segments.",
+          "items": {
+            "type": "object",
+            "required": [
+              "segments"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "segments": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "flight.json"
+                }
+              }
+            }
+          }
+        },
+        "fareBrand": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "The airline's fare family name, as the source states it."
+        },
+        "baggage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "quantity"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "carry-on",
+                  "checked"
+                ]
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxWeightKg": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "hotel": {
+      "type": "object",
+      "required": [
+        "rate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hotel": {
+          "$ref": "hotel.json"
+        },
+        "room": {
+          "$ref": "room.json"
+        },
+        "rate": {
+          "$ref": "rate.json"
+        }
+      }
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "kind": {
+          "const": "flight"
+        },
+        "flight": true,
+        "hotel": false
+      },
+      "required": [
+        "flight"
+      ]
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "hotel"
+        },
+        "hotel": true,
+        "flight": false
+      },
+      "required": [
+        "hotel"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false,
+  "examples": [
+    {
+      "id": "off_flt_77",
+      "kind": "flight",
+      "seller": "provider:example-airline",
+      "price": {
+        "total": {
+          "amount": "286.40",
+          "currency": "EUR"
+        },
+        "base": {
+          "amount": "190.00",
+          "currency": "EUR"
+        },
+        "taxes": [
+          {
+            "description": "Taxes, fees and charges",
+            "amount": {
+              "amount": "96.40",
+              "currency": "EUR"
+            },
+            "included": true
+          }
+        ]
+      },
+      "createdAt": "2026-11-26T12:00:00Z",
+      "expiresAt": "2026-11-26T12:20:00Z",
+      "cancellationPolicy": {
+        "refundable": false,
+        "penalties": []
+      },
+      "flight": {
+        "passengers": {
+          "adults": 1
+        },
+        "slices": [
+          {
+            "segments": [
+              {
+                "marketingCarrier": "XX",
+                "flightNumber": "123",
+                "departure": {
+                  "airport": "IST",
+                  "at": "2026-12-12T08:15:00+03:00"
+                },
+                "arrival": {
+                  "airport": "LHR",
+                  "terminal": "2",
+                  "at": "2026-12-12T10:10:00+00:00"
+                },
+                "cabin": "economy"
+              }
+            ]
+          }
+        ],
+        "fareBrand": "Light",
+        "baggage": [
+          {
+            "type": "carry-on",
+            "quantity": 1,
+            "maxWeightKg": 8
+          }
+        ]
+      }
+    }
+  ]
+}

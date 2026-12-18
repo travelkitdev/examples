@@ -1,0 +1,155 @@
+{
+  "slug": "travel-payments",
+  "name": "Travel Payments, Settlement & Booking Safety",
+  "tagline": "Commercial models (Agency vs Merchant), authorization/capture/void/refund lifecycles, idempotency and distributed sagas.",
+  "summary": "Domain context for AI agents and engineers building checkout, payment orchestration, B2B VCC settlement and cancellation flows in travel. Covers Merchant of Record liability, unknown-outcome timeouts, idempotency keys and compensating rollback actions.",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-12",
+  "license": "CC-BY-4.0",
+  "audience": "AI coding agents, fintech & travel-payments engineers, booking-flow architects",
+  "categories": [
+    "payments",
+    "lodging",
+    "flights"
+  ],
+  "glossary": [
+    {
+      "term": "Agency Model",
+      "slug": "agency-model",
+      "shortLabel": "Supplier payment model",
+      "definition": "A commercial model where the traveler pays the travel supplier directly (or at property) and the intermediary earns a commission."
+    },
+    {
+      "term": "Merchant Model",
+      "slug": "merchant-model",
+      "shortLabel": "Reseller payment model",
+      "definition": "A commercial model where the intermediary collects full payment from the traveler and settles a contracted net amount to the supplier (often via VCC or bank transfer)."
+    },
+    {
+      "term": "Merchant of Record",
+      "slug": "merchant-of-record",
+      "shortLabel": "Payment-liability entity",
+      "definition": "The legal entity processing the traveler's payment through its own merchant account and carrying primary liability for chargebacks, refunds and payment compliance."
+    },
+    {
+      "term": "Seller of Record",
+      "slug": "seller-of-record",
+      "shortLabel": "Contractual seller entity",
+      "definition": "The entity named as contractual seller to the traveler, carrying consumer-law and tax obligations that may differ from the payment processor."
+    },
+    {
+      "term": "Authorization",
+      "slug": "authorization",
+      "shortLabel": "Payment approval hold",
+      "definition": "A temporary hold reserving funds on a customer payment method before supplier booking confirmation completes."
+    },
+    {
+      "term": "Capture",
+      "slug": "capture",
+      "shortLabel": "Payment fund collection",
+      "definition": "Submitting a previously authorized hold for financial settlement, ideally only after supplier booking and ticketing are confirmed."
+    },
+    {
+      "term": "Void",
+      "slug": "void",
+      "shortLabel": "Pre-settlement reversal",
+      "definition": "Reversing an authorization or issued airline ticket before daily settlement closes; faster and cheaper than a post-settlement refund."
+    },
+    {
+      "term": "Refund",
+      "slug": "refund",
+      "shortLabel": "Post-payment reversal",
+      "definition": "Full or partial return of already-settled funds back to the traveler; must reconcile against supplier cancellation penalties and FX differences."
+    },
+    {
+      "term": "Reconciliation",
+      "slug": "reconciliation",
+      "shortLabel": "Commercial matching",
+      "definition": "Continuous matching of bookings, modifications, cancellations, supplier invoices, VCC charges and customer payments across ledgers."
+    },
+    {
+      "term": "Idempotency Key",
+      "slug": "idempotency-key",
+      "shortLabel": "Duplicate-operation guard",
+      "definition": "A stable client-generated request key ensuring network retries never create duplicate bookings, duplicate card charges or double refunds."
+    },
+    {
+      "term": "Unknown Outcome",
+      "slug": "unknown-outcome",
+      "shortLabel": "Indeterminate transaction state",
+      "definition": "A timeout or connection drop during a booking or payment call where the upstream action may have succeeded despite no HTTP response returning."
+    },
+    {
+      "term": "Saga",
+      "slug": "saga",
+      "shortLabel": "Distributed transaction workflow",
+      "definition": "A multi-step orchestration pattern (e.g. authorize payment → book hotel → book flight → capture) where each step pairs with an explicit compensating rollback action."
+    }
+  ],
+  "businessRules": [
+    {
+      "id": "TP-01",
+      "title": "Authorize first, book supplier, then capture",
+      "rule": "Use two-step payment flows (`authorize` → `supplier.book` → `capture`) so failed supplier confirmations can immediately `void` the authorization instead of incurring refund delays and processing fees.",
+      "rationale": "Travel supplier inventory frequently sells out during checkout; single-step charge-then-book creates needless refunds and customer support tickets."
+    },
+    {
+      "id": "TP-02",
+      "title": "Never blindly retry a booking timeout without querying upstream status",
+      "rule": "Treat any HTTP 5xx or socket timeout on `POST /bookings` as an `UNKNOWN_OUTCOME`: first query supplier status by your `idempotencyKey` or client reference before retrying or voiding payment.",
+      "rationale": "Blind retries on non-idempotent travel supplier APIs routinely create duplicate non-refundable hotel reservations or double-ticketed flights."
+    },
+    {
+      "id": "TP-03",
+      "title": "Scope single-use Virtual Credit Cards (VCC) tightly to supplier settlement",
+      "rule": "Set each B2B VCC's exact credit limit, allowed currency, valid-from/expiry activation window (e.g. check-in date) and merchant category code (MCC).",
+      "rationale": "Unscoped VCCs expose the merchant to overcharging, early billing before cancellation deadlines, and fraud."
+    },
+    {
+      "id": "TP-04",
+      "title": "Separate customer refund state from supplier refund state",
+      "rule": "Model `customerPaymentState` and `supplierSettlementState` as distinct state machines linked by a reconciliation ledger.",
+      "rationale": "Airline BSP/ARC refunds can take weeks while consumer protection laws (e.g. EU261 / US DOT) mandate rapid customer refunds within 7 days."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "mistake": "Assuming an HTTP 504 timeout from a supplier booking endpoint means the reservation failed.",
+      "consequence": "The system voids the user's card or retries the booking while the supplier actually confirmed the original reservation — creating uncollectible debt or duplicate bookings.",
+      "fix": "Transition the booking to `PENDING_RECONCILIATION`, poll supplier status using the client reference, and run compensating cancellation if confirmed unexpectedly."
+    },
+    {
+      "mistake": "Confusing `void` with `refund` in airline ticketing and card settlement.",
+      "consequence": "Missing same-day airline void windows turns a free cancellation into a non-refundable fare loss.",
+      "fix": "Track settlement cutoff timestamps explicitly and invoke `void` whenever within the pre-settlement window."
+    },
+    {
+      "mistake": "Storing raw PAN/CVV payment card numbers inside agent transcripts, logs or booking databases.",
+      "consequence": "Immediate PCI-DSS violation and severe breach exposure.",
+      "fix": "Use PSP tokenization, hosted payment fields or delegated payment mandates; redact all PAN-like patterns before logging."
+    }
+  ],
+  "relatedSchemas": [
+    "booking",
+    "cancellation-policy",
+    "webhook-event",
+    "error"
+  ],
+  "relatedDatasets": [
+    "currencies",
+    "cancellation-policies",
+    "travel-error-codes"
+  ],
+  "relatedSkills": [
+    "travel-payments-vcc-architect",
+    "ai-travel-booking-safety",
+    "currency-conversion-handler"
+  ],
+  "sources": [
+    {
+      "label": "TravelKit Cookbook: Autonomous AI Travel Booking — HITL & Idempotency",
+      "url": "https://travelkit.dev/cookbook/autonomous-ai-travel-booking-hitl-and-idempotency",
+      "role": "Production booking safety and idempotency implementation pattern"
+    }
+  ]
+}

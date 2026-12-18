@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/car-rental.json",
+  "title": "TravelKit Car rental (v1)",
+  "type": "object",
+  "description": "A car rental offer or reservation: ACRISS/SIPP vehicle classification, pickup and drop-off locations and times, mileage and fuel policies, insurance/CDW coverages, security deposit, and pricing.",
+  "required": [
+    "id",
+    "supplier",
+    "vehicle",
+    "pickup",
+    "dropoff",
+    "price"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "supplier": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "Supplier code (e.g. GDS 2-character rental company code)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "vehicle": {
+      "type": "object",
+      "required": [
+        "acrissCode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "acrissCode": {
+          "type": "string",
+          "pattern": "^[A-Z]{4}$",
+          "description": "4-letter ACRISS / SIPP vehicle classification code (e.g. `CDAR`, `IFAR`)."
+        },
+        "exampleModel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Representative vehicle model (`or similar` unless `modelGuaranteed` is true)."
+        },
+        "modelGuaranteed": {
+          "type": "boolean"
+        },
+        "transmission": {
+          "enum": [
+            "automatic",
+            "manual"
+          ]
+        },
+        "fuelType": {
+          "enum": [
+            "petrol",
+            "diesel",
+            "hybrid",
+            "plug-in-hybrid",
+            "electric",
+            "lpg",
+            "hydrogen",
+            "unspecified"
+          ]
+        },
+        "airConditioning": {
+          "type": "boolean"
+        },
+        "seats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "doors": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6
+        },
+        "baggageCapacity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "large": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "small": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "pickup": {
+      "$ref": "#/$defs/RentalStation"
+    },
+    "dropoff": {
+      "$ref": "#/$defs/RentalStation"
+    },
+    "mileagePolicy": {
+      "type": "object",
+      "required": [
+        "unlimited"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unlimited": {
+          "type": "boolean"
+        },
+        "includedDistance": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "km",
+            "mi"
+          ]
+        },
+        "perPeriod": {
+          "enum": [
+            "day",
+            "rental"
+          ]
+        },
+        "excessFeePerUnit": {
+          "$ref": "common.json#/$defs/Money"
+        }
+      }
+    },
+    "fuelPolicy": {
+      "enum": [
+        "full-to-full",
+        "same-to-same",
+        "full-to-empty",
+        "prepaid-full",
+        "charge-included"
+      ],
+      "description": "Fuel or EV charge return policy."
+    },
+    "coverages": {
+      "type": "array",
+      "description": "Included or optional insurance and waiver coverages (CDW, TP, SLI, glass/tire).",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "included"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "CDW",
+              "LDW",
+              "TP",
+              "SLI",
+              "TPL",
+              "PAI",
+              "SCDW",
+              "GLASS_TIRE",
+              "ROADSIDE",
+              "OTHER"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "included": {
+            "type": "boolean"
+          },
+          "excess": {
+            "$ref": "common.json#/$defs/Money",
+            "description": "Maximum deductible/excess liability borne by the renter."
+          },
+          "price": {
+            "$ref": "common.json#/$defs/Money",
+            "description": "Additional cost when `included` is false."
+          }
+        }
+      }
+    },
+    "deposit": {
+      "type": "object",
+      "description": "Security hold required at the rental counter.",
+      "required": [
+        "amount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "common.json#/$defs/Money"
+        },
+        "creditCardRequired": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "driverRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minAge": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 30
+        },
+        "youngDriverFeeUnderAge": {
+          "type": "integer",
+          "minimum": 18,
+          "maximum": 30
+        },
+        "minLicenseYears": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "price": {
+      "$ref": "common.json#/$defs/Price"
+    },
+    "cancellationPolicy": {
+      "$ref": "cancellation-policy.json"
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "RentalStation": {
+      "type": "object",
+      "required": [
+        "at",
+        "locationType"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stationCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "airport": {
+          "$ref": "common.json#/$defs/AirportCode"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "locationType": {
+          "enum": [
+            "in-terminal",
+            "shuttle",
+            "meet-and-greet",
+            "downtown",
+            "rail-station",
+            "delivery"
+          ]
+        },
+        "address": {
+          "$ref": "common.json#/$defs/Address"
+        },
+        "location": {
+          "$ref": "common.json#/$defs/GeoPoint"
+        },
+        "at": {
+          "$ref": "common.json#/$defs/DateTime",
+          "description": "Local pickup or drop-off timestamp with UTC offset."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "car_muc_401",
+      "supplier": {
+        "code": "SX",
+        "name": "Example Mobility GmbH"
+      },
+      "vehicle": {
+        "acrissCode": "CDAR",
+        "exampleModel": "Volkswagen Golf or similar",
+        "modelGuaranteed": false,
+        "transmission": "automatic",
+        "fuelType": "petrol",
+        "airConditioning": true,
+        "seats": 5,
+        "doors": 5,
+        "baggageCapacity": {
+          "large": 2,
+          "small": 2
+        }
+      },
+      "pickup": {
+        "stationCode": "MUCT01",
+        "airport": "MUC",
+        "name": "Munich Airport Terminal 2",
+        "locationType": "in-terminal",
+        "at": "2026-12-12T10:00:00+01:00"
+      },
+      "dropoff": {
+        "stationCode": "MUCT01",
+        "airport": "MUC",
+        "name": "Munich Airport Terminal 2",
+        "locationType": "in-terminal",
+        "at": "2026-12-16T10:00:00+01:00"
+      },
+      "mileagePolicy": {
+        "unlimited": true
+      },
+      "fuelPolicy": "full-to-full",
+      "coverages": [
+        {
+          "code": "CDW",
+          "name": "Collision Damage Waiver",
+          "included": true,
+          "excess": {
+            "amount": "950.00",
+            "currency": "EUR"
+          }
+        },
+        {
+          "code": "TP",
+          "name": "Theft Protection",
+          "included": true,
+          "excess": {
+            "amount": "950.00",
+            "currency": "EUR"
+          }
+        }
+      ],
+      "deposit": {
+        "amount": {
+          "amount": "300.00",
+          "currency": "EUR"
+        },
+        "creditCardRequired": true
+      },
+      "driverRequirements": {
+        "minAge": 21,
+        "youngDriverFeeUnderAge": 25,
+        "minLicenseYears": 1
+      },
+      "price": {
+        "total": {
+          "amount": "244.80",
+          "currency": "EUR"
+        }
+      },
+      "cancellationPolicy": {
+        "refundable": true,
+        "freeCancellationUntil": "2026-12-11T10:00:00+01:00",
+        "penalties": []
+      }
+    }
+  ]
+}

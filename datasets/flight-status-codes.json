@@ -1,0 +1,190 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/flight-status-codes.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA AIRIMP / GDS PNR Status Codes & Operational Flight States",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "IATA Standard Schedules Information Manual (SSIM)",
+      "url": "https://www.iata.org/en/publications/manuals/ssim/"
+    },
+    {
+      "label": "OpenTravel Alliance Specifications",
+      "url": "https://opentravel.org/specifications/"
+    }
+  ],
+  "description": "Standard operational flight states and IATA/GDS PNR segment action/status codes (HK, HL, TK, UC, UN, HX, etc.) used when parsing reservations and handling schedule disruptions.",
+  "items": [
+    {
+      "code": "SCHEDULED",
+      "scope": "operational",
+      "label": "Scheduled",
+      "actionRequired": false,
+      "description": "Flight is planned to operate as published with no reported delay or disruption."
+    },
+    {
+      "code": "BOARDING",
+      "scope": "operational",
+      "label": "Boarding",
+      "actionRequired": false,
+      "description": "Passengers are actively boarding at the departure gate."
+    },
+    {
+      "code": "DEPARTED",
+      "scope": "operational",
+      "label": "Departed / Off-Blocks",
+      "actionRequired": false,
+      "description": "Aircraft has pushed back from the gate and/or taken off."
+    },
+    {
+      "code": "IN_AIR",
+      "scope": "operational",
+      "label": "En Route / In Air",
+      "actionRequired": false,
+      "description": "Flight is airborne between origin and destination."
+    },
+    {
+      "code": "LANDED",
+      "scope": "operational",
+      "label": "Landed / Arrived",
+      "actionRequired": false,
+      "description": "Aircraft has touched down or arrived at the destination gate."
+    },
+    {
+      "code": "DELAYED",
+      "scope": "operational",
+      "label": "Delayed",
+      "actionRequired": true,
+      "description": "Estimated departure or arrival is later than scheduled; evaluate MCT and passenger-rights thresholds."
+    },
+    {
+      "code": "DIVERTED",
+      "scope": "operational",
+      "label": "Diverted",
+      "actionRequired": true,
+      "description": "Flight has been routed to an alternate airport; triggers disruption and duty-of-care handling."
+    },
+    {
+      "code": "CANCELLED",
+      "scope": "operational",
+      "label": "Cancelled",
+      "actionRequired": true,
+      "description": "Flight will not operate; traveler is eligible for rerouting or full refund under applicable regulations."
+    },
+    {
+      "code": "HK",
+      "scope": "gds-pnr",
+      "label": "Holds Confirmed",
+      "actionRequired": false,
+      "description": "Confirmed air segment held in the PNR (note: PNR confirmed does not guarantee e-ticket issuance)."
+    },
+    {
+      "code": "HL",
+      "scope": "gds-pnr",
+      "label": "Have Waitlisted",
+      "actionRequired": true,
+      "description": "Segment is on the airline waitlist and not yet confirmed."
+    },
+    {
+      "code": "HN",
+      "scope": "gds-pnr",
+      "label": "Have Requested / Need",
+      "actionRequired": true,
+      "description": "Segment or SSR has been requested from the carrier and awaits confirmation."
+    },
+    {
+      "code": "KK",
+      "scope": "gds-pnr",
+      "label": "Confirming",
+      "actionRequired": true,
+      "description": "Carrier confirmed a previously requested/waitlisted segment; acknowledge to convert to HK."
+    },
+    {
+      "code": "KL",
+      "scope": "gds-pnr",
+      "label": "Confirming from Waitlist",
+      "actionRequired": true,
+      "description": "Waitlisted seat cleared by airline; must be accepted/updated to HK before TTL."
+    },
+    {
+      "code": "TK",
+      "scope": "gds-pnr",
+      "label": "Schedule Change (Confirmed)",
+      "actionRequired": true,
+      "description": "Airline changed flight times on a confirmed segment; review connection MCT and notify traveler."
+    },
+    {
+      "code": "TL",
+      "scope": "gds-pnr",
+      "label": "Schedule Change (Waitlisted)",
+      "actionRequired": true,
+      "description": "Airline changed times on a waitlisted segment."
+    },
+    {
+      "code": "UC",
+      "scope": "gds-pnr",
+      "label": "Unable — Flight Closed / Not Operating",
+      "actionRequired": true,
+      "description": "Carrier rejected the booking request because the flight/class is closed."
+    },
+    {
+      "code": "UN",
+      "scope": "gds-pnr",
+      "label": "Unable — Does Not Operate",
+      "actionRequired": true,
+      "description": "Airline cancelled the flight from its schedule; requires involuntary rebooking or refund."
+    },
+    {
+      "code": "NO",
+      "scope": "gds-pnr",
+      "label": "No Action Taken",
+      "actionRequired": true,
+      "description": "Carrier took no action on the request; remove or re-request segment."
+    },
+    {
+      "code": "HX",
+      "scope": "gds-pnr",
+      "label": "Have Cancelled (by Airline)",
+      "actionRequired": true,
+      "description": "Airline cancelled the segment (commonly due to expired ticketing time limit or duplicate PNR)."
+    },
+    {
+      "code": "WK",
+      "scope": "gds-pnr",
+      "label": "Was Confirmed (Old Schedule)",
+      "actionRequired": true,
+      "description": "Previous schedule of a segment replaced by a paired SC/TK schedule-change segment."
+    },
+    {
+      "code": "WL",
+      "scope": "gds-pnr",
+      "label": "Was Waitlisted",
+      "actionRequired": true,
+      "description": "Previous waitlisted segment replaced by a schedule change."
+    },
+    {
+      "code": "SC",
+      "scope": "gds-pnr",
+      "label": "Schedule Change (New Segment)",
+      "actionRequired": true,
+      "description": "New replacement flight segment proposed by airline after a schedule change."
+    },
+    {
+      "code": "RR",
+      "scope": "gds-pnr",
+      "label": "Reconfirmed",
+      "actionRequired": false,
+      "description": "Passenger or agency explicitly reconfirmed the flight segment with the operating carrier."
+    },
+    {
+      "code": "XX",
+      "scope": "gds-pnr",
+      "label": "Cancel Segment",
+      "actionRequired": false,
+      "description": "Segment cancelled by agency or traveler."
+    }
+  ]
+}

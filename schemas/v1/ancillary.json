@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/ancillary.json",
+  "title": "TravelKit Ancillary (v1)",
+  "type": "object",
+  "description": "An optional or bundled travel add-on attached to an offer or booking: checked baggage, carry-on upgrade, seat selection, lounge pass, airport fast-track, travel eSIM, or airport transfer.",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "price"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "type": {
+      "enum": [
+        "checked-bag",
+        "carry-on",
+        "seat-selection",
+        "lounge-pass",
+        "fast-track",
+        "esim",
+        "transfer",
+        "meal",
+        "priority-boarding",
+        "wifi",
+        "travel-insurance",
+        "other"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "ssrCode": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{4}$",
+      "description": "Optional IATA 4-character SSR code (e.g. `VGML`, `PETC`, `BIKE`)."
+    },
+    "included": {
+      "type": "boolean",
+      "description": "True when bundled in the base offer price rather than charged separately."
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "travelerId": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "segmentId": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "baggage": {
+      "type": "object",
+      "description": "Baggage dimensions and weight limits when `type` is `checked-bag` or `carry-on`.",
+      "additionalProperties": false,
+      "properties": {
+        "maxWeightKg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxDimensionsCm": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "length": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "seat": {
+      "type": "object",
+      "description": "Seat attributes when `type` is `seat-selection`.",
+      "required": [
+        "designator"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "designator": {
+          "type": "string",
+          "pattern": "^[0-9]{1,3}[A-Z]$",
+          "description": "Seat number such as `14A`."
+        },
+        "characteristics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "window",
+              "aisle",
+              "middle",
+              "extra-legroom",
+              "exit-row",
+              "bulkhead",
+              "bassinet",
+              "front-cabin"
+            ]
+          }
+        }
+      }
+    },
+    "lounge": {
+      "type": "object",
+      "description": "Airport lounge access details when `type` is `lounge-pass`.",
+      "additionalProperties": false,
+      "properties": {
+        "airport": {
+          "$ref": "common.json#/$defs/AirportCode"
+        },
+        "terminal": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "loungeName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "maxStayDuration": {
+          "$ref": "common.json#/$defs/Duration"
+        }
+      }
+    },
+    "esim": {
+      "type": "object",
+      "description": "Data plan details when `type` is `esim`.",
+      "additionalProperties": false,
+      "properties": {
+        "coverageCountries": {
+          "type": "array",
+          "items": {
+            "$ref": "common.json#/$defs/CountryCode"
+          }
+        },
+        "dataGb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unlimitedData": {
+          "type": "boolean"
+        },
+        "validityDays": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "transfer": {
+      "type": "object",
+      "description": "Ground transfer details when `type` is `transfer`.",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "private-car",
+            "shared-shuttle",
+            "van",
+            "rail-express",
+            "water-taxi"
+          ]
+        },
+        "pickupName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "dropoffName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pickupAt": {
+          "$ref": "common.json#/$defs/DateTime"
+        },
+        "maxPassengers": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "price": {
+      "$ref": "common.json#/$defs/Price"
+    },
+    "cancellationPolicy": {
+      "$ref": "cancellation-policy.json"
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "id": "anc_bag_23kg_01",
+      "type": "checked-bag",
+      "name": "23 kg Checked Baggage",
+      "included": false,
+      "quantity": 1,
+      "travelerId": "pax_1",
+      "segmentId": "seg_1",
+      "baggage": {
+        "maxWeightKg": 23,
+        "maxDimensionsCm": {
+          "length": 90,
+          "width": 75,
+          "height": 43
+        }
+      },
+      "price": {
+        "total": {
+          "amount": "35.00",
+          "currency": "EUR"
+        }
+      }
+    },
+    {
+      "id": "anc_esim_eu_10gb",
+      "type": "esim",
+      "name": "Europe Regional 10 GB eSIM (30 Days)",
+      "included": false,
+      "quantity": 1,
+      "esim": {
+        "coverageCountries": [
+          "DE",
+          "FR",
+          "IT",
+          "ES",
+          "NL"
+        ],
+        "dataGb": 10,
+        "unlimitedData": false,
+        "validityDays": 30
+      },
+      "price": {
+        "total": {
+          "amount": "18.00",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}

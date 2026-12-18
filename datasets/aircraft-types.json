@@ -1,0 +1,318 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/aircraft-types.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA / ICAO Aircraft Type Designators",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "ICAO Doc 8643 Aircraft Type Designators",
+      "url": "https://www.icao.int/publications/DOC8643/Pages/Search.aspx"
+    },
+    {
+      "label": "IATA Airline and Location Code Search (verification reference only — non-redistributed)",
+      "url": "https://www.iata.org/en/publications/directories/code-search/"
+    }
+  ],
+  "description": "Common commercial passenger aircraft types with IATA 3-character equipment codes, ICAO 4-character type designators, manufacturer, body class, and typical seating range.",
+  "items": [
+    {
+      "iata": "319",
+      "icao": "A319",
+      "name": "Airbus A319",
+      "manufacturer": "Airbus",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [124, 156]
+    },
+    {
+      "iata": "320",
+      "icao": "A320",
+      "name": "Airbus A320ceo",
+      "manufacturer": "Airbus",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [150, 180]
+    },
+    {
+      "iata": "32N",
+      "icao": "A20N",
+      "name": "Airbus A320neo",
+      "manufacturer": "Airbus",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [150, 186]
+    },
+    {
+      "iata": "321",
+      "icao": "A321",
+      "name": "Airbus A321ceo",
+      "manufacturer": "Airbus",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [185, 220]
+    },
+    {
+      "iata": "32Q",
+      "icao": "A21N",
+      "name": "Airbus A321neo",
+      "manufacturer": "Airbus",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [180, 240]
+    },
+    {
+      "iata": "221",
+      "icao": "BCS1",
+      "name": "Airbus A220-100",
+      "manufacturer": "Airbus",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [100, 135]
+    },
+    {
+      "iata": "223",
+      "icao": "BCS3",
+      "name": "Airbus A220-300",
+      "manufacturer": "Airbus",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [120, 160]
+    },
+    {
+      "iata": "332",
+      "icao": "A332",
+      "name": "Airbus A330-200",
+      "manufacturer": "Airbus",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [210, 290]
+    },
+    {
+      "iata": "333",
+      "icao": "A333",
+      "name": "Airbus A330-300",
+      "manufacturer": "Airbus",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [250, 335]
+    },
+    {
+      "iata": "339",
+      "icao": "A339",
+      "name": "Airbus A330-900neo",
+      "manufacturer": "Airbus",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [260, 310]
+    },
+    {
+      "iata": "346",
+      "icao": "A346",
+      "name": "Airbus A340-600",
+      "manufacturer": "Airbus",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [280, 380]
+    },
+    {
+      "iata": "359",
+      "icao": "A359",
+      "name": "Airbus A350-900",
+      "manufacturer": "Airbus",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [280, 350]
+    },
+    {
+      "iata": "351",
+      "icao": "A35K",
+      "name": "Airbus A350-1000",
+      "manufacturer": "Airbus",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [330, 410]
+    },
+    {
+      "iata": "388",
+      "icao": "A388",
+      "name": "Airbus A380-800",
+      "manufacturer": "Airbus",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [460, 615]
+    },
+    {
+      "iata": "73G",
+      "icao": "B737",
+      "name": "Boeing 737-700",
+      "manufacturer": "Boeing",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [126, 149]
+    },
+    {
+      "iata": "738",
+      "icao": "B738",
+      "name": "Boeing 737-800",
+      "manufacturer": "Boeing",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [160, 189]
+    },
+    {
+      "iata": "739",
+      "icao": "B739",
+      "name": "Boeing 737-900ER",
+      "manufacturer": "Boeing",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [178, 215]
+    },
+    {
+      "iata": "7M8",
+      "icao": "B38M",
+      "name": "Boeing 737 MAX 8",
+      "manufacturer": "Boeing",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [162, 189]
+    },
+    {
+      "iata": "7M9",
+      "icao": "B39M",
+      "name": "Boeing 737 MAX 9",
+      "manufacturer": "Boeing",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [178, 204]
+    },
+    {
+      "iata": "752",
+      "icao": "B752",
+      "name": "Boeing 757-200",
+      "manufacturer": "Boeing",
+      "bodyType": "narrow-body",
+      "typicalSeatsRange": [169, 200]
+    },
+    {
+      "iata": "763",
+      "icao": "B763",
+      "name": "Boeing 767-300ER",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [210, 269]
+    },
+    {
+      "iata": "764",
+      "icao": "B764",
+      "name": "Boeing 767-400ER",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [238, 245]
+    },
+    {
+      "iata": "772",
+      "icao": "B772",
+      "name": "Boeing 777-200ER",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [270, 340]
+    },
+    {
+      "iata": "77L",
+      "icao": "B77L",
+      "name": "Boeing 777-200LR",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [260, 317]
+    },
+    {
+      "iata": "77W",
+      "icao": "B77W",
+      "name": "Boeing 777-300ER",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [300, 400]
+    },
+    {
+      "iata": "788",
+      "icao": "B788",
+      "name": "Boeing 787-8 Dreamliner",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [210, 250]
+    },
+    {
+      "iata": "789",
+      "icao": "B789",
+      "name": "Boeing 787-9 Dreamliner",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [250, 300]
+    },
+    {
+      "iata": "781",
+      "icao": "B78X",
+      "name": "Boeing 787-10 Dreamliner",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [300, 336]
+    },
+    {
+      "iata": "748",
+      "icao": "B748",
+      "name": "Boeing 747-8 Intercontinental",
+      "manufacturer": "Boeing",
+      "bodyType": "wide-body",
+      "typicalSeatsRange": [360, 410]
+    },
+    {
+      "iata": "E75",
+      "icao": "E75L",
+      "name": "Embraer E175",
+      "manufacturer": "Embraer",
+      "bodyType": "regional",
+      "typicalSeatsRange": [76, 88]
+    },
+    {
+      "iata": "E90",
+      "icao": "E190",
+      "name": "Embraer E190",
+      "manufacturer": "Embraer",
+      "bodyType": "regional",
+      "typicalSeatsRange": [96, 114]
+    },
+    {
+      "iata": "E95",
+      "icao": "E195",
+      "name": "Embraer E195",
+      "manufacturer": "Embraer",
+      "bodyType": "regional",
+      "typicalSeatsRange": [108, 124]
+    },
+    {
+      "iata": "295",
+      "icao": "E295",
+      "name": "Embraer E195-E2",
+      "manufacturer": "Embraer",
+      "bodyType": "regional",
+      "typicalSeatsRange": [120, 146]
+    },
+    {
+      "iata": "CR7",
+      "icao": "CRJ7",
+      "name": "Bombardier CRJ700",
+      "manufacturer": "Bombardier / MHIRJ",
+      "bodyType": "regional",
+      "typicalSeatsRange": [66, 78]
+    },
+    {
+      "iata": "CR9",
+      "icao": "CRJ9",
+      "name": "Bombardier CRJ900",
+      "manufacturer": "Bombardier / MHIRJ",
+      "bodyType": "regional",
+      "typicalSeatsRange": [76, 90]
+    },
+    {
+      "iata": "AT7",
+      "icao": "AT76",
+      "name": "ATR 72-600",
+      "manufacturer": "ATR",
+      "bodyType": "turboprop",
+      "typicalSeatsRange": [68, 78]
+    },
+    {
+      "iata": "DH4",
+      "icao": "DH8D",
+      "name": "De Havilland Dash 8-400 (Q400)",
+      "manufacturer": "De Havilland Canada",
+      "bodyType": "turboprop",
+      "typicalSeatsRange": [70, 82]
+    }
+  ]
+}

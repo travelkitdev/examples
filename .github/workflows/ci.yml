@@ -1,0 +1,151 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Verify JSON syntax, Travel JSON Schemas, fixtures, and dataset cross-integrity
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            function walk(d) {
+              return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+                e.name === ".git" || e.name === "node_modules"
+                  ? []
+                  : e.isDirectory()
+                    ? walk(path.join(d, e.name))
+                    : e.name.endsWith(".json")
+                      ? [path.join(d, e.name)]
+                      : [],
+              );
+            }
+            const files = walk(".");
+            for (const f of files) JSON.parse(fs.readFileSync(f, "utf8"));
+
+            // 1. Validate v1 Travel JSON Schemas structure & index consistency
+            const schemaDir = "schemas/v1";
+            const schemaIndex = JSON.parse(fs.readFileSync(path.join(schemaDir, "index.json"), "utf8"));
+            if (!Array.isArray(schemaIndex.schemas) || schemaIndex.schemas.length < 14) {
+              throw new Error("schemas/v1/index.json missing schema entries");
+            }
+            const schemaIds = new Set();
+            for (const entry of schemaIndex.schemas) {
+              const file = path.join(schemaDir, `${entry.name}.json`);
+              const s = JSON.parse(fs.readFileSync(file, "utf8"));
+              if (s.$schema !== "https://json-schema.org/draft/2020-12/schema") {
+                throw new Error(`${file}: unexpected $schema ${s.$schema}`);
+              }
+              if (typeof s.$id !== "string" || !s.$id.startsWith("https://travelkit.dev/schemas/v1/")) {
+                throw new Error(`${file}: invalid $id ${s.$id}`);
+              }
+              const isObjectSchema = s.type === "object" && typeof s.properties === "object";
+              const isDefsLibrary = typeof s.$defs === "object" && s.$defs !== null;
+              if (!isObjectSchema && !isDefsLibrary) {
+                throw new Error(`${file}: expected object schema with properties or $defs library`);
+              }
+              if (schemaIds.has(s.$id)) throw new Error(`Duplicate $id: ${s.$id}`);
+              schemaIds.add(s.$id);
+            }
+
+            // 2. Validate fixtures structure against declared schema files
+            const fixtureFiles = walk("fixtures");
+            for (const f of fixtureFiles) {
+              const doc = JSON.parse(fs.readFileSync(f, "utf8"));
+              if (typeof doc !== "object" || doc === null) {
+                throw new Error(`${f}: fixture must be a JSON object`);
+              }
+              if (typeof doc.$schema === "string" && doc.$schema.startsWith("https://travelkit.dev/schemas/v1/")) {
+                if (!schemaIds.has(doc.$schema)) {
+                  throw new Error(`${f}: references unknown schema ${doc.$schema}`);
+                }
+              }
+            }
+
+            // 3. Validate reference dataset cross-consistency
+            const countries = JSON.parse(fs.readFileSync("datasets/countries.json", "utf8")).items;
+            const currencies = new Set(JSON.parse(fs.readFileSync("datasets/currencies.json", "utf8")).items.map((c) => c.code));
+            const metros = new Set(JSON.parse(fs.readFileSync("datasets/metro-area-codes.json", "utf8")).items.map((m) => m.metroCode));
+            const airports = JSON.parse(fs.readFileSync("datasets/airports-major.json", "utf8")).items;
+            const countryIso2 = new Set(countries.map((c) => c.iso2));
+            for (const req of ["RU", "FM", "US", "TR", "GB", "FR"]) {
+              if (!countryIso2.has(req)) throw new Error(`countries.json missing ${req}`);
+            }
+            for (const c of countries) {
+              if (c.currency && !currencies.has(c.currency)) {
+                throw new Error(`countries.json ${c.iso2} references unknown currency ${c.currency}`);
+              }
+            }
+            for (const a of airports) {
+              if (a.metroCode && a.metroCode !== a.iata && !metros.has(a.metroCode)) {
+                throw new Error(`airports-major.json ${a.iata} references unknown multi-airport metroCode ${a.metroCode}`);
+              }
+            }
+            console.log(`OK: ${files.length} JSON files, ${schemaIds.size} schemas, ${fixtureFiles.length} fixtures, and dataset cross-references valid.`);
+          '
+
+      - name: Validate fixtures against Travel JSON Schemas v1 (Ajv Draft 2020-12)
+        run: |
+          mkdir -p /tmp/tk-schema-check
+          npm --prefix /tmp/tk-schema-check install --no-save ajv@8.17.1 ajv-formats@3.0.1
+          NODE_PATH=/tmp/tk-schema-check/node_modules node -e '
+            const fs = require("fs"), path = require("path");
+            const Ajv2020 = require("ajv/dist/2020").default;
+            const addFormats = require("ajv-formats");
+            const ajv = new Ajv2020({ allErrors: true, strict: false });
+            addFormats(ajv);
+            for (const f of fs.readdirSync("schemas/v1").filter((x) => x.endsWith(".json") && x !== "index.json")) {
+              ajv.addSchema(JSON.parse(fs.readFileSync(path.join("schemas/v1", f), "utf8")));
+            }
+            const schemaByFixture = {
+              "flight-offer.json": "https://travelkit.dev/schemas/v1/offer.json",
+              "hotel-offer.json": "https://travelkit.dev/schemas/v1/offer.json",
+            };
+            for (const f of fs.readdirSync("fixtures").filter((x) => x.endsWith(".json"))) {
+              const doc = JSON.parse(fs.readFileSync(path.join("fixtures", f), "utf8"));
+              const schemaId = doc.$schema || schemaByFixture[f];
+              if (!schemaId) throw new Error(`No schema mapped for fixtures/${f}`);
+              const validate = ajv.getSchema(schemaId);
+              if (!validate) throw new Error(`Unknown schema ${schemaId} for fixtures/${f}`);
+              if (!validate(doc)) {
+                throw new Error(`fixtures/${f} failed ${schemaId}: ${JSON.stringify(validate.errors, null, 2)}`);
+              }
+            }
+            console.log("OK: all fixtures pass Travel JSON Schema v1 validation.");
+          '
+
+      - name: Syntax-check integration starters
+        run: |
+          for f in integrations/*/*.mjs; do
+            node --check "$f"
+          done
+          for f in integrations/*/*.py; do
+            python3 -m py_compile "$f"
+          done
+          echo "OK: all integration starters pass syntax checks"
+
+      - name: Run agent template tests
+        run: |
+          for d in agents/*; do
+            if [ -f "$d/package.json" ]; then
+              echo "Testing $d..."
+              (cd "$d" && npm test)
+            fi
+          done

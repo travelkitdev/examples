@@ -1,0 +1,118 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/visa-types.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-17",
+  "standard": "TravelKit International Entry & Visa Taxonomy",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "European Commission — Visa Policy",
+      "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en"
+    },
+    {
+      "label": "US Department of State — Visa Categories",
+      "url": "https://travel.state.gov/content/travel/en/us-visas.html"
+    }
+  ],
+  "description": "Normalized visa and travel-authorization requirement categories used across visa-checking APIs, compliance checks and AI travel assistants. Always verify live nationality-specific rules against official government sources.",
+  "items": [
+    {
+      "code": "VISA_FREE",
+      "name": "Visa-Free Entry",
+      "preDepartureAction": false,
+      "onlineApplication": false,
+      "typicalLeadDays": 0,
+      "description": "Traveler may enter for short tourist/business stays with a valid passport (check passport validity and return-ticket rules)."
+    },
+    {
+      "code": "ETA",
+      "name": "Electronic Travel Authorization (ETA / ESTA)",
+      "preDepartureAction": true,
+      "onlineApplication": true,
+      "typicalLeadDays": 3,
+      "description": "Pre-departure digital screening required for visa-exempt nationals (e.g. US ESTA, UK ETA, Canada eTA; for EU ETIAS, check travel-europe.europa.eu for current operational status)."
+    },
+    {
+      "code": "EVISA",
+      "name": "Electronic Visa (eVisa)",
+      "preDepartureAction": true,
+      "onlineApplication": true,
+      "typicalLeadDays": 7,
+      "description": "Full visa applied for and issued electronically online before departure without an embassy visit."
+    },
+    {
+      "code": "VISA_ON_ARRIVAL",
+      "name": "Visa on Arrival (VoA)",
+      "preDepartureAction": false,
+      "onlineApplication": false,
+      "typicalLeadDays": 0,
+      "description": "Visa issued at the port of entry upon arrival; confirm accepted payment currency, photos and eligible entry ports."
+    },
+    {
+      "code": "EMBASSY_VISA",
+      "name": "Embassy / Sticker Visa",
+      "preDepartureAction": true,
+      "onlineApplication": false,
+      "typicalLeadDays": 30,
+      "description": "Requires submitting passport, biometrics or supporting documents to a consulate, embassy or visa application center before travel."
+    },
+    {
+      "code": "SCHENGEN_TYPE_C",
+      "name": "Schengen Short-Stay Visa (Type C)",
+      "preDepartureAction": true,
+      "onlineApplication": false,
+      "typicalLeadDays": 30,
+      "description": "Uniform short-stay visa permitting up to 90 days within any rolling 180-day period across the Schengen Area."
+    },
+    {
+      "code": "AIRPORT_TRANSIT_VISA",
+      "name": "Airport Transit Visa (ATV)",
+      "preDepartureAction": true,
+      "onlineApplication": false,
+      "typicalLeadDays": 21,
+      "description": "Required by certain nationalities even to remain airside in the international transit zone without passing immigration."
+    },
+    {
+      "code": "TRANSIT_VISA",
+      "name": "Landside Transit Visa",
+      "preDepartureAction": true,
+      "onlineApplication": true,
+      "typicalLeadDays": 10,
+      "description": "Short-duration visa required when changing terminals/airports, collecting bags on self-transfers or entering the country during a layover."
+    },
+    {
+      "code": "BUSINESS_VISA",
+      "name": "Business / Conference Visa",
+      "preDepartureAction": true,
+      "onlineApplication": false,
+      "typicalLeadDays": 21,
+      "description": "Entry authorization for meetings, trade fairs or non-remunerated commercial visits; often requires an official invitation letter."
+    },
+    {
+      "code": "DIGITAL_NOMAD_VISA",
+      "name": "Remote Work / Digital Nomad Visa",
+      "preDepartureAction": true,
+      "onlineApplication": true,
+      "typicalLeadDays": 45,
+      "description": "Medium-to-long-stay authorization for remote workers employed outside the host country, subject to income and insurance thresholds."
+    },
+    {
+      "code": "WORKING_HOLIDAY",
+      "name": "Working Holiday Visa",
+      "preDepartureAction": true,
+      "onlineApplication": true,
+      "typicalLeadDays": 30,
+      "description": "Bilateral youth mobility visa allowing combined travel and temporary local employment within age and quota limits."
+    },
+    {
+      "code": "ENTRY_RESTRICTED",
+      "name": "Entry Restricted / Travel Ban",
+      "preDepartureAction": true,
+      "onlineApplication": false,
+      "typicalLeadDays": 60,
+      "description": "Entry is prohibited or restricted to special diplomatic/humanitarian permits; confirm directly with carrier and foreign ministry."
+    }
+  ]
+}

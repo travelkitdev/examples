@@ -1,0 +1,86 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/passenger-types.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA / ATPCO Passenger Type Codes (PTC)",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "ATPCO Fare & Passenger Type Standards (reference specification — non-redistributed)",
+      "url": "https://www.atpco.net/"
+    },
+    {
+      "label": "IATA NDC Standards",
+      "url": "https://www.iata.org/en/programs/airline-distribution/retailing/ndc/"
+    }
+  ],
+  "description": "Standard IATA Passenger Type Codes (PTC) used across airline GDS, NDC and OTA booking APIs.",
+  "items": [
+    {
+      "code": "ADT",
+      "name": "Adult",
+      "minAge": 12,
+      "maxAge": null,
+      "occupiesSeat": true,
+      "notes": "Standard adult fare passenger (age 12+ on most airlines)."
+    },
+    {
+      "code": "CHD",
+      "name": "Child",
+      "minAge": 2,
+      "maxAge": 11,
+      "occupiesSeat": true,
+      "notes": "Accompanied child occupying a dedicated seat; exact upper bound varies by airline/rail operator."
+    },
+    {
+      "code": "INF",
+      "name": "Infant (lap)",
+      "minAge": 0,
+      "maxAge": 1,
+      "occupiesSeat": false,
+      "notes": "Under 2 years old on travel date, travelling on an adult's lap (typically 1 lap infant per adult)."
+    },
+    {
+      "code": "INS",
+      "name": "Infant with seat",
+      "minAge": 0,
+      "maxAge": 1,
+      "occupiesSeat": true,
+      "notes": "Under 2 years old occupying a paid seat (usually requires an approved child restraint device)."
+    },
+    {
+      "code": "YTH",
+      "name": "Youth",
+      "minAge": 12,
+      "maxAge": 25,
+      "occupiesSeat": true,
+      "notes": "Youth fare category where offered by airline or rail operator."
+    },
+    {
+      "code": "STU",
+      "name": "Student",
+      "minAge": 16,
+      "maxAge": 30,
+      "occupiesSeat": true,
+      "notes": "Student fare category; usually requires proof of enrollment at check-in."
+    },
+    {
+      "code": "SRC",
+      "name": "Senior Citizen",
+      "minAge": 60,
+      "maxAge": null,
+      "occupiesSeat": true,
+      "notes": "Senior discount category (threshold is commonly 60, 62 or 65 depending on carrier)."
+    },
+    {
+      "code": "MIL",
+      "name": "Military",
+      "minAge": 18,
+      "maxAge": null,
+      "occupiesSeat": true,
+      "notes": "Active military fare where supported by carrier."
+    }
+  ]
+}

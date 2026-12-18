@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/activity.json",
+  "title": "TravelKit Activity (v1)",
+  "type": "object",
+  "description": "A bookable tour, attraction, experience, or timed-entry ticket: schedule, meeting point, duration, inclusions, exclusions, price, and cancellation terms.",
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "destination",
+    "price"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "kind": {
+      "enum": [
+        "tour",
+        "attraction",
+        "timed-entry",
+        "experience",
+        "day-trip",
+        "show",
+        "pass"
+      ],
+      "description": "High-level classification of the activity."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "destination": {
+      "type": "object",
+      "required": [
+        "city",
+        "countryCode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "countryCode": {
+          "$ref": "common.json#/$defs/CountryCode"
+        },
+        "timeZone": {
+          "$ref": "common.json#/$defs/TimeZone"
+        }
+      }
+    },
+    "meetingPoint": {
+      "type": "object",
+      "description": "Where participants meet or enter the venue.",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "address": {
+          "$ref": "common.json#/$defs/Address"
+        },
+        "location": {
+          "$ref": "common.json#/$defs/GeoPoint"
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "hotelPickupIncluded": {
+          "type": "boolean"
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "description": "Selected date/time slot for timed-entry tickets or scheduled tours.",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "$ref": "common.json#/$defs/Date"
+        },
+        "startTime": {
+          "$ref": "common.json#/$defs/LocalTime"
+        },
+        "startsAt": {
+          "$ref": "common.json#/$defs/DateTime"
+        },
+        "endsAt": {
+          "$ref": "common.json#/$defs/DateTime"
+        }
+      }
+    },
+    "duration": {
+      "$ref": "common.json#/$defs/Duration"
+    },
+    "languages": {
+      "type": "array",
+      "description": "Guide or audio-guide languages available.",
+      "items": {
+        "$ref": "common.json#/$defs/LanguageTag"
+      }
+    },
+    "ticketDelivery": {
+      "enum": [
+        "mobile-qr",
+        "voucher-print",
+        "box-office-pickup",
+        "guide-handover"
+      ]
+    },
+    "instantConfirmation": {
+      "type": "boolean"
+    },
+    "participants": {
+      "type": "object",
+      "required": [
+        "adults"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "adults": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "children": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "infants": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seniors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "inclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "accessibility": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/Code"
+      }
+    },
+    "price": {
+      "$ref": "common.json#/$defs/Price"
+    },
+    "cancellationPolicy": {
+      "$ref": "cancellation-policy.json"
+    },
+    "language": {
+      "$ref": "common.json#/$defs/LanguageTag",
+      "description": "Language of the free-text fields."
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "id": "act_colosseum_01",
+      "references": [
+        {
+          "system": "provider:example-activities",
+          "value": "ACT-99210"
+        }
+      ],
+      "name": "Colosseum, Roman Forum & Palatine Hill Timed-Entry Guided Tour",
+      "kind": "timed-entry",
+      "destination": {
+        "city": "Rome",
+        "countryCode": "IT",
+        "timeZone": "Europe/Rome"
+      },
+      "meetingPoint": {
+        "name": "Largo Gaetana Agnesi (above Colosseo Metro)",
+        "address": {
+          "lines": [
+            "Largo Gaetana Agnesi"
+          ],
+          "city": "Rome",
+          "postalCode": "00184",
+          "countryCode": "IT"
+        },
+        "location": {
+          "latitude": 41.8913,
+          "longitude": 12.4916
+        },
+        "instructions": "Arrive 20 minutes prior to entry with matching government photo ID.",
+        "hotelPickupIncluded": false
+      },
+      "schedule": {
+        "date": "2026-12-15",
+        "startTime": "09:30",
+        "startsAt": "2026-12-15T09:30:00+01:00"
+      },
+      "duration": "PT3H",
+      "languages": [
+        "en",
+        "it"
+      ],
+      "ticketDelivery": "mobile-qr",
+      "instantConfirmation": true,
+      "participants": {
+        "adults": 2
+      },
+      "inclusions": [
+        "Reserved timed-entry admission to Colosseum",
+        "Licensed art-historian guide",
+        "Headsets for groups over 6"
+      ],
+      "exclusions": [
+        "Hotel pickup and drop-off",
+        "Food and drinks"
+      ],
+      "price": {
+        "total": {
+          "amount": "118.00",
+          "currency": "EUR"
+        }
+      },
+      "cancellationPolicy": {
+        "refundable": true,
+        "freeCancellationUntil": "2026-12-14T09:30:00+01:00",
+        "penalties": [
+          {
+            "from": "2026-12-14T09:30:00+01:00",
+            "charge": {
+              "type": "percent",
+              "percent": "100"
+            }
+          }
+        ]
+      },
+      "language": "en"
+    }
+  ]
+}

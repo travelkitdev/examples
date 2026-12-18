@@ -1,0 +1,74 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/cabin-classes.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA Airline Cabin Classes & Booking Class Conventions",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "IATA NDC & Modern Airline Retailing",
+      "url": "https://www.iata.org/en/programs/airline-distribution/retailing/ndc/"
+    },
+    {
+      "label": "Duffel API Offer Requests Schema",
+      "url": "https://duffel.com/docs/api/offer-requests/schema"
+    }
+  ],
+  "description": "Standardized airline cabin classes with typical IATA booking class (RBD) letters and major API enum mappings (Duffel, Amadeus, Sabre, NDC). Note: RBD letters are carrier-specific and intentionally overlap across cabins (for example S across Economy/Premium Economy and P across Premium Economy/First); never infer cabin solely from a booking class letter without checking the operating carrier's fare table.",
+  "items": [
+    {
+      "code": "economy",
+      "iataCabinCode": "Y",
+      "name": "Economy",
+      "typicalBookingClasses": ["Y", "B", "M", "H", "K", "L", "Q", "V", "S", "N", "O", "G", "T"],
+      "supplierMappings": {
+        "duffel": "economy",
+        "amadeus": "ECONOMY",
+        "sabre": "Y",
+        "ndc": "Economy",
+        "travelkitSchema": "economy"
+      }
+    },
+    {
+      "code": "premium_economy",
+      "iataCabinCode": "W",
+      "name": "Premium Economy",
+      "typicalBookingClasses": ["W", "S", "P", "E", "R"],
+      "supplierMappings": {
+        "duffel": "premium_economy",
+        "amadeus": "PREMIUM_ECONOMY",
+        "sabre": "S",
+        "ndc": "PremiumEconomy",
+        "travelkitSchema": "premium-economy"
+      }
+    },
+    {
+      "code": "business",
+      "iataCabinCode": "C",
+      "name": "Business",
+      "typicalBookingClasses": ["J", "C", "D", "I", "Z"],
+      "supplierMappings": {
+        "duffel": "business",
+        "amadeus": "BUSINESS",
+        "sabre": "C",
+        "ndc": "Business",
+        "travelkitSchema": "business"
+      }
+    },
+    {
+      "code": "first",
+      "iataCabinCode": "F",
+      "name": "First",
+      "typicalBookingClasses": ["F", "A", "P"],
+      "supplierMappings": {
+        "duffel": "first",
+        "amadeus": "FIRST",
+        "sabre": "F",
+        "ndc": "First",
+        "travelkitSchema": "first"
+      }
+    }
+  ]
+}

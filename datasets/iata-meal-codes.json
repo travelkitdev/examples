@@ -1,0 +1,150 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/iata-meal-codes.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA SSR Special Meal Codes (AIRIMP)",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "IATA Publications & Passenger Services Manuals (AIRIMP, reference specification — non-redistributed)",
+      "url": "https://www.iata.org/en/publications/manuals/"
+    }
+  ],
+  "description": "Standard IATA 4-letter Special Service Request (SSR) airline meal codes with category and dietary requirements. Most carriers require special meal requests at least 24-48 hours before departure.",
+  "items": [
+    {
+      "code": "VGML",
+      "name": "Vegetarian Vegan Meal",
+      "category": "vegetarian",
+      "dietaryNotes": "Strictly plant-based; excludes meat, poultry, seafood, dairy, eggs, and honey."
+    },
+    {
+      "code": "VLML",
+      "name": "Vegetarian Lacto-Ovo Meal",
+      "category": "vegetarian",
+      "dietaryNotes": "Excludes meat, poultry, and seafood; may contain dairy products and eggs."
+    },
+    {
+      "code": "VOML",
+      "name": "Vegetarian Oriental Meal",
+      "category": "vegetarian",
+      "dietaryNotes": "Chinese/East Asian-style vegan meal without meat, fish, eggs, or dairy."
+    },
+    {
+      "code": "AVML",
+      "name": "Asian Vegetarian Meal",
+      "category": "vegetarian",
+      "dietaryNotes": "South Asian/Indian-style spiced vegetarian meal; excludes meat, fish, and eggs; may include dairy."
+    },
+    {
+      "code": "VJML",
+      "name": "Vegetarian Jain Meal",
+      "category": "religious",
+      "dietaryNotes": "Strict Jain vegetarian meal; excludes all animal products, dairy (varies by carrier), and root vegetables such as onion, garlic, potato, and carrot."
+    },
+    {
+      "code": "KSML",
+      "name": "Kosher Meal",
+      "category": "religious",
+      "dietaryNotes": "Prepared under rabbinical supervision in accordance with Jewish dietary law (Kashrut), served sealed."
+    },
+    {
+      "code": "MOML",
+      "name": "Muslim / Halal Meal",
+      "category": "religious",
+      "dietaryNotes": "Prepared in accordance with Islamic dietary law (Halal); excludes pork, alcohol, and non-halal meat."
+    },
+    {
+      "code": "HNML",
+      "name": "Hindu Non-Vegetarian Meal",
+      "category": "religious",
+      "dietaryNotes": "Indian-style meal that excludes beef, veal, and pork; may contain lamb, poultry, fish, and dairy."
+    },
+    {
+      "code": "JNML",
+      "name": "Jain Meal (Legacy Alias)",
+      "category": "religious",
+      "dietaryNotes": "Legacy/carrier-specific alias for VJML; excludes animal products and root vegetables."
+    },
+    {
+      "code": "GFML",
+      "name": "Gluten-Intolerant / Gluten-Free Meal",
+      "category": "medical",
+      "dietaryNotes": "Excludes wheat, barley, rye, oats, and gluten-containing derivatives; may not guarantee zero cross-contamination on all carriers."
+    },
+    {
+      "code": "DBML",
+      "name": "Diabetic Meal",
+      "category": "medical",
+      "dietaryNotes": "Low-sugar, complex-carbohydrate meal designed for passengers managing blood glucose levels."
+    },
+    {
+      "code": "LFML",
+      "name": "Low-Fat / Low-Cholesterol Meal",
+      "category": "medical",
+      "dietaryNotes": "Low in saturated fat and cholesterol; avoids fried foods, rich sauces, and fatty meats."
+    },
+    {
+      "code": "LCML",
+      "name": "Low-Calorie Meal",
+      "category": "medical",
+      "dietaryNotes": "Calorie-controlled meal high in fiber and lean protein, avoiding heavy sauces and sugars."
+    },
+    {
+      "code": "LSML",
+      "name": "Low-Sodium / Low-Salt Meal",
+      "category": "medical",
+      "dietaryNotes": "Prepared without added salt, MSG, or high-sodium processed ingredients."
+    },
+    {
+      "code": "NLML",
+      "name": "Non-Lactose Meal",
+      "category": "medical",
+      "dietaryNotes": "Excludes milk, cream, butter, cheese, yogurt, and other lactose-containing dairy products."
+    },
+    {
+      "code": "BLML",
+      "name": "Bland Meal",
+      "category": "medical",
+      "dietaryNotes": "Soft, easily digestible foods avoiding spices, fried dishes, caffeine, and acidic ingredients."
+    },
+    {
+      "code": "CHML",
+      "name": "Child Meal",
+      "category": "age",
+      "dietaryNotes": "Child-friendly meal typically intended for passengers aged 2 to 11 years."
+    },
+    {
+      "code": "BBML",
+      "name": "Baby / Infant Meal",
+      "category": "age",
+      "dietaryNotes": "Commercial jarred baby food and/or purees for infants under 2 years old."
+    },
+    {
+      "code": "FPML",
+      "name": "Fruit Platter Meal",
+      "category": "preference",
+      "dietaryNotes": "Fresh seasonal whole or sliced fruits only; no cooked dishes or dairy."
+    },
+    {
+      "code": "RVML",
+      "name": "Raw Vegetarian Meal",
+      "category": "vegetarian",
+      "dietaryNotes": "Uncooked raw vegetables, salads, and fresh fruits only."
+    },
+    {
+      "code": "SFML",
+      "name": "Seafood Meal",
+      "category": "preference",
+      "dietaryNotes": "Fish and/or shellfish dishes; excludes land-animal meat and poultry."
+    },
+    {
+      "code": "SPML",
+      "name": "Special Meal (Free-Text Specification)",
+      "category": "other",
+      "dietaryNotes": "Custom special dietary request requiring free-text details in the PNR; availability varies significantly by airline."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/travel-error-codes.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "TravelKit Normalized Travel API Error Taxonomy (v1)",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "TravelKit v1 Travel Error Schema",
+      "url": "https://travelkit.dev/schemas/v1/error.json"
+    },
+    {
+      "label": "RFC 9457 — Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457"
+    }
+  ],
+  "description": "Normalized supplier-agnostic travel API integration error taxonomy for flights, hotels, rail, car rentals, and activities. Maps disparate GDS, NDC, bedbank, and OTA errors into deterministic retry and agent-handling semantics.",
+  "items": [
+    {
+      "code": "OFFER_EXPIRED",
+      "httpStatus": 410,
+      "retryable": false,
+      "category": "pricing",
+      "description": "The quoted offer TTL elapsed before reprice or booking confirmation.",
+      "recommendedAgentAction": "Re-run search to fetch a fresh offer and present the updated price to the traveler for confirmation."
+    },
+    {
+      "code": "FARE_CHANGED",
+      "httpStatus": 409,
+      "retryable": false,
+      "category": "pricing",
+      "description": "Airfare or total price changed between shopping and reprice/order creation.",
+      "recommendedAgentAction": "Surface the exact old vs. new total price and ask the traveler for explicit re-confirmation before booking."
+    },
+    {
+      "code": "PRICE_EXPIRED",
+      "httpStatus": 409,
+      "retryable": false,
+      "category": "pricing",
+      "description": "Hotel rate, activity quote, or ancillaries price is no longer valid at check-rate time.",
+      "recommendedAgentAction": "Re-check live rate availability and request traveler approval if the total amount increased."
+    },
+    {
+      "code": "INVENTORY_SOLD_OUT",
+      "httpStatus": 409,
+      "retryable": false,
+      "category": "availability",
+      "description": "Requested seats, room allotment, vehicle class, or timed-entry slots are no longer available.",
+      "recommendedAgentAction": "Refresh availability and present the closest alternative dates, fare classes, or properties."
+    },
+    {
+      "code": "SCHEDULE_CHANGED",
+      "httpStatus": 409,
+      "retryable": false,
+      "category": "availability",
+      "description": "Carrier or operator altered departure/arrival times since the offer was constructed.",
+      "recommendedAgentAction": "Show the updated timetable and verify connection feasibility with the traveler."
+    },
+    {
+      "code": "MINIMUM_CONNECTION_TIME",
+      "httpStatus": 422,
+      "retryable": false,
+      "category": "validation",
+      "description": "Connection between segments violates airport or carrier Minimum Connection Time (MCT).",
+      "recommendedAgentAction": "Reject the itinerary and offer an alternative connection with sufficient layover buffer."
+    },
+    {
+      "code": "INVALID_PASSENGER_NAME",
+      "httpStatus": 422,
+      "retryable": false,
+      "category": "validation",
+      "description": "Passenger name contains unsupported characters, exceeds carrier length limits, or fails MRZ formatting.",
+      "recommendedAgentAction": "Ask the traveler to confirm their exact passport machine-readable name (ASCII letters, no punctuation)."
+    },
+    {
+      "code": "PASSENGER_AGE_MISMATCH",
+      "httpStatus": 422,
+      "retryable": false,
+      "category": "validation",
+      "description": "Date of birth does not match the booked passenger type code (ADT/CHD/INF) on the travel date.",
+      "recommendedAgentAction": "Correct the passenger type based on age at the final travel segment and re-price the offer."
+    },
+    {
+      "code": "PASSPORT_EXPIRY_INSUFFICIENT",
+      "httpStatus": 422,
+      "retryable": false,
+      "category": "compliance",
+      "description": "Passport expires too soon relative to destination entry rules (commonly 3 or 6 months beyond return).",
+      "recommendedAgentAction": "Warn the traveler immediately and do not finalize booking until a valid travel document is confirmed."
+    },
+    {
+      "code": "MISSING_APIS_DATA",
+      "httpStatus": 422,
+      "retryable": false,
+      "category": "compliance",
+      "description": "Required Advance Passenger Information (passport number, nationality, DOB, or destination address) is missing.",
+      "recommendedAgentAction": "Collect only the missing mandatory document fields from the traveler before retrying order creation."
+    },
+    {
+      "code": "UNSUPPORTED_CURRENCY",
+      "httpStatus": 400,
+      "retryable": false,
+      "category": "validation",
+      "description": "Requested settlement or display currency is not supported by the supplier or merchant account.",
+      "recommendedAgentAction": "Retry search/pricing in the supplier's supported billing currency and disclose any FX conversion."
+    },
+    {
+      "code": "INVALID_LOCATION_CODE",
+      "httpStatus": 400,
+      "retryable": false,
+      "category": "validation",
+      "description": "Airport, metro, rail station, or destination identifier is unknown or inactive.",
+      "recommendedAgentAction": "Resolve the destination against reference datasets and retry with a valid canonical code."
+    },
+    {
+      "code": "DUPLICATE_BOOKING",
+      "httpStatus": 409,
+      "retryable": false,
+      "category": "booking",
+      "description": "Supplier detected an identical active reservation for the same traveler and dates/segments.",
+      "recommendedAgentAction": "Retrieve and show the existing confirmation rather than creating a second reservation."
+    },
+    {
+      "code": "BOOKING_NOT_FOUND",
+      "httpStatus": 404,
+      "retryable": false,
+      "category": "booking",
+      "description": "Booking ID or supplier PNR/confirmation reference does not exist or is inaccessible.",
+      "recommendedAgentAction": "Verify the booking reference and last name with the traveler before retrying."
+    },
+    {
+      "code": "CANCELLATION_WINDOW_PASSED",
+      "httpStatus": 409,
+      "retryable": false,
+      "category": "cancellation",
+      "description": "Free-cancellation deadline has passed or the booking is now inside a non-cancellable window.",
+      "recommendedAgentAction": "Display the exact penalty amount and require explicit confirmation before proceeding with paid cancellation."
+    },
+    {
+      "code": "BOOKING_ALREADY_CANCELLED",
+      "httpStatus": 409,
+      "retryable": false,
+      "category": "cancellation",
+      "description": "Booking was already cancelled; no further cancellation action is needed.",
+      "recommendedAgentAction": "Return the existing cancellation confirmation and refund status idempotently."
+    },
+    {
+      "code": "PAYMENT_AUTHORIZATION_FAILED",
+      "httpStatus": 402,
+      "retryable": false,
+      "category": "payment",
+      "description": "Card issuer or payment processor declined authorization (insufficient funds, AVS/CVV mismatch, or fraud rule).",
+      "recommendedAgentAction": "Do not auto-retry the same card; prompt the traveler to use another payment method or contact their bank."
+    },
+    {
+      "code": "PAYMENT_3DS_REQUIRED",
+      "httpStatus": 402,
+      "retryable": false,
+      "category": "payment",
+      "description": "Strong Customer Authentication (3-D Secure) challenge is required to complete payment.",
+      "recommendedAgentAction": "Hand off the 3DS authentication URL to the traveler's browser and await completion."
+    },
+    {
+      "code": "TICKETING_FAILED",
+      "httpStatus": 502,
+      "retryable": true,
+      "category": "booking",
+      "description": "PNR was created or held, but e-ticket issuance failed at the carrier or BSP/ARC.",
+      "recommendedAgentAction": "Do NOT create a duplicate booking; inspect existing PNR status and escalate or retry ticketing with the same idempotency key."
+    },
+    {
+      "code": "SUPPLIER_TIMEOUT",
+      "httpStatus": 504,
+      "retryable": true,
+      "category": "supplier",
+      "description": "Upstream GDS, airline, bedbank, or OTA did not respond within the timeout budget.",
+      "recommendedAgentAction": "Safe to retry read/search calls with backoff; for booking mutations, first query order status by idempotency key to avoid double-booking."
+    },
+    {
+      "code": "SUPPLIER_UNAVAILABLE",
+      "httpStatus": 503,
+      "retryable": true,
+      "category": "supplier",
+      "description": "Upstream travel supplier returned a 5xx error or is in scheduled maintenance.",
+      "recommendedAgentAction": "Retry with exponential backoff or fail over to an alternate supplier if configured."
+    },
+    {
+      "code": "RATE_LIMITED",
+      "httpStatus": 429,
+      "retryable": true,
+      "category": "supplier",
+      "description": "Supplier API quota or look-to-book ratio limit was exceeded.",
+      "recommendedAgentAction": "Honor Retry-After header, back off, and serve cached static/search results where permitted."
+    },
+    {
+      "code": "AUTHENTICATION_FAILED",
+      "httpStatus": 401,
+      "retryable": false,
+      "category": "auth",
+      "description": "API credentials, OAuth token, or PCC/office ID authentication was rejected.",
+      "recommendedAgentAction": "Refresh OAuth credentials once; if still rejected, halt and alert operators rather than retrying."
+    },
+    {
+      "code": "UNSUPPORTED_ANCILLARY",
+      "httpStatus": 422,
+      "retryable": false,
+      "category": "validation",
+      "description": "Requested baggage, seat, meal, or SSR is unavailable for the selected fare brand or operating carrier.",
+      "recommendedAgentAction": "Inform the traveler which ancillary is unavailable and offer booking without it or upgrading the fare family."
+    }
+  ]
+}

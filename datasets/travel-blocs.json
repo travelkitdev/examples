@@ -1,0 +1,187 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/travel-blocs.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "ISO 3166-1 alpha-2 Regional Travel Blocs",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "European Commission — Schengen Area",
+      "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en"
+    },
+    {
+      "label": "ISO 3166 Country Codes",
+      "url": "https://www.iso.org/iso-3166-country-codes.html"
+    }
+  ],
+  "description": "Major cross-border travel, passport-free movement, and customs/entry blocs with ISO 3166-1 alpha-2 member lists and practical travel/visa significance notes.",
+  "items": [
+    {
+      "code": "SCHENGEN",
+      "name": "Schengen Area",
+      "members": [
+        "AT",
+        "BE",
+        "BG",
+        "CH",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "HU",
+        "IS",
+        "IT",
+        "LI",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "SE",
+        "SI",
+        "SK"
+      ],
+      "travelSignificance": "29 European states operating a single external border with no routine internal passport controls. Short-stay visitors (visa-free or Type C Schengen visa) share a single 90-days-in-any-180-days rolling stay limit across the entire zone. Includes non-EU states CH, IS, LI, NO; excludes EU states CY and IE."
+    },
+    {
+      "code": "EU",
+      "name": "European Union",
+      "members": [
+        "AT",
+        "BE",
+        "BG",
+        "CY",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "HU",
+        "IE",
+        "IT",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SE",
+        "SI",
+        "SK"
+      ],
+      "travelSignificance": "27 member states sharing freedom of movement for EU citizens (national ID card accepted), EU261 air passenger rights, EU Roam Like at Home mobile roaming, and European Health Insurance Card (EHIC) coverage."
+    },
+    {
+      "code": "EEA",
+      "name": "European Economic Area",
+      "members": [
+        "AT",
+        "BE",
+        "BG",
+        "CY",
+        "CZ",
+        "DE",
+        "DK",
+        "EE",
+        "ES",
+        "FI",
+        "FR",
+        "GR",
+        "HR",
+        "HU",
+        "IE",
+        "IS",
+        "IT",
+        "LI",
+        "LT",
+        "LU",
+        "LV",
+        "MT",
+        "NL",
+        "NO",
+        "PL",
+        "PT",
+        "RO",
+        "SE",
+        "SI",
+        "SK"
+      ],
+      "travelSignificance": "All 27 EU member states plus Iceland, Liechtenstein, and Norway. Extends free movement of persons, EU261 passenger rights, and EU/EEA roaming rules across all 30 states."
+    },
+    {
+      "code": "CTA",
+      "name": "Common Travel Area",
+      "members": ["GB", "IE"],
+      "travelSignificance": "Open-border travel arrangement between the United Kingdom, Ireland, and the Crown Dependencies (Jersey, Guernsey, Isle of Man). British and Irish citizens travel freely without visas; third-country nationals still need separate UK ETA/visa and Irish visa unless eligible under the British-Irish Visa Scheme (BIVS)."
+    },
+    {
+      "code": "GCC",
+      "name": "Gulf Cooperation Council",
+      "members": ["AE", "BH", "KW", "OM", "QA", "SA"],
+      "travelSignificance": "GCC citizens can travel across member states with national ID cards; GCC residents often qualify for simplified e-visas across neighboring GCC states. Unified GCC Grand Tours tourist visa framework has been approved for regional multi-country tourism."
+    },
+    {
+      "code": "MERCOSUR",
+      "name": "Southern Common Market (Mercosur)",
+      "members": ["AR", "BO", "BR", "PY", "UY"],
+      "travelSignificance": "Citizens of full member states (and several associate members such as CL, CO, EC, PE) may cross borders for tourism using a valid national identity card instead of a passport, with facilitated residence agreements."
+    },
+    {
+      "code": "ASEAN",
+      "name": "Association of Southeast Asian Nations",
+      "members": ["BN", "ID", "KH", "LA", "MM", "MY", "PH", "SG", "TH", "TL", "VN"],
+      "travelSignificance": "Most ASEAN member states grant bilateral or bloc-wide visa-free short stays (typically 14-30 days) to ASEAN passport holders, streamlining intra-Southeast Asian air and overland travel."
+    },
+    {
+      "code": "ECOWAS",
+      "name": "Economic Community of West African States",
+      "members": ["BJ", "CI", "CV", "GH", "GM", "GN", "GW", "LR", "NG", "SL", "SN", "TG"],
+      "travelSignificance": "Protocol on Free Movement grants ECOWAS citizens visa-free entry and stays up to 90 days across member states using an ECOWAS travel certificate or national passport."
+    },
+    {
+      "code": "CARICOM",
+      "name": "Caribbean Community",
+      "members": [
+        "AG",
+        "BB",
+        "BS",
+        "BZ",
+        "DM",
+        "GD",
+        "GY",
+        "HT",
+        "JM",
+        "KN",
+        "LC",
+        "MS",
+        "SR",
+        "TT",
+        "VC"
+      ],
+      "travelSignificance": "CARICOM Single Market and Economy (CSME) participating states provide automatic 6-month entry for CARICOM nationals and simplified regional mobility across the Caribbean."
+    },
+    {
+      "code": "USMCA",
+      "name": "United States-Mexico-Canada Agreement",
+      "members": ["CA", "MX", "US"],
+      "travelSignificance": "North American trade area with harmonized business-visitor categories (TN professional visas, B-1 business entries) and trusted-traveler programs (NEXUS, SENTRI, Global Entry) for expedited border crossings; tourist visa rules remain national."
+    }
+  ]
+}

@@ -1,0 +1,1079 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/currencies.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "ISO 4217",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "ISO 4217 Currency Codes",
+      "url": "https://www.iso.org/iso-4217-currency-codes.html"
+    },
+    {
+      "label": "SIX ISO 4217 Maintenance Agency",
+      "url": "https://www.six-group.com/en/products-services/financial-information/data-standards.html"
+    }
+  ],
+  "description": "Active global travel currencies with ISO 4217 code, numeric code, symbol and minor unit precision (0, 2 or 3 decimal places). Always store travel amounts as decimal strings or integer minor units — never binary floats.",
+  "items": [
+    {
+      "code": "AED",
+      "numeric": "784",
+      "name": "UAE Dirham",
+      "symbol": "د.إ",
+      "minorUnits": 2
+    },
+    {
+      "code": "AFN",
+      "numeric": "971",
+      "name": "Afghan Afghani",
+      "symbol": "؋",
+      "minorUnits": 2
+    },
+    {
+      "code": "ALL",
+      "numeric": "008",
+      "name": "Albanian Lek",
+      "symbol": "L",
+      "minorUnits": 2
+    },
+    {
+      "code": "AMD",
+      "numeric": "051",
+      "name": "Armenian Dram",
+      "symbol": "֏",
+      "minorUnits": 2
+    },
+    {
+      "code": "AOA",
+      "numeric": "973",
+      "name": "Angolan Kwanza",
+      "symbol": "Kz",
+      "minorUnits": 2
+    },
+    {
+      "code": "ARS",
+      "numeric": "032",
+      "name": "Argentine Peso",
+      "symbol": "$",
+      "minorUnits": 2
+    },
+    {
+      "code": "AUD",
+      "numeric": "036",
+      "name": "Australian Dollar",
+      "symbol": "A$",
+      "minorUnits": 2
+    },
+    {
+      "code": "AWG",
+      "numeric": "533",
+      "name": "Aruban Florin",
+      "symbol": "ƒ",
+      "minorUnits": 2
+    },
+    {
+      "code": "AZN",
+      "numeric": "944",
+      "name": "Azerbaijani Manat",
+      "symbol": "₼",
+      "minorUnits": 2
+    },
+    {
+      "code": "BAM",
+      "numeric": "977",
+      "name": "Bosnia-Herzegovina Convertible Mark",
+      "symbol": "KM",
+      "minorUnits": 2
+    },
+    {
+      "code": "BBD",
+      "numeric": "052",
+      "name": "Barbadian Dollar",
+      "symbol": "Bds$",
+      "minorUnits": 2
+    },
+    {
+      "code": "BDT",
+      "numeric": "050",
+      "name": "Bangladeshi Taka",
+      "symbol": "৳",
+      "minorUnits": 2
+    },
+    {
+      "code": "BHD",
+      "numeric": "048",
+      "name": "Bahraini Dinar",
+      "symbol": ".د.ب",
+      "minorUnits": 3
+    },
+    {
+      "code": "BIF",
+      "numeric": "108",
+      "name": "Burundian Franc",
+      "symbol": "FBu",
+      "minorUnits": 0
+    },
+    {
+      "code": "BMD",
+      "numeric": "060",
+      "name": "Bermudian Dollar",
+      "symbol": "$",
+      "minorUnits": 2
+    },
+    {
+      "code": "BND",
+      "numeric": "096",
+      "name": "Brunei Dollar",
+      "symbol": "B$",
+      "minorUnits": 2
+    },
+    {
+      "code": "BOB",
+      "numeric": "068",
+      "name": "Bolivian Boliviano",
+      "symbol": "Bs.",
+      "minorUnits": 2
+    },
+    {
+      "code": "BRL",
+      "numeric": "986",
+      "name": "Brazilian Real",
+      "symbol": "R$",
+      "minorUnits": 2
+    },
+    {
+      "code": "BSD",
+      "numeric": "044",
+      "name": "Bahamian Dollar",
+      "symbol": "B$",
+      "minorUnits": 2
+    },
+    {
+      "code": "BTN",
+      "numeric": "064",
+      "name": "Bhutanese Ngultrum",
+      "symbol": "Nu.",
+      "minorUnits": 2
+    },
+    {
+      "code": "BWP",
+      "numeric": "072",
+      "name": "Botswana Pula",
+      "symbol": "P",
+      "minorUnits": 2
+    },
+    {
+      "code": "BYN",
+      "numeric": "933",
+      "name": "Belarusian Ruble",
+      "symbol": "Br",
+      "minorUnits": 2
+    },
+    {
+      "code": "BZD",
+      "numeric": "084",
+      "name": "Belize Dollar",
+      "symbol": "BZ$",
+      "minorUnits": 2
+    },
+    {
+      "code": "CAD",
+      "numeric": "124",
+      "name": "Canadian Dollar",
+      "symbol": "CA$",
+      "minorUnits": 2
+    },
+    {
+      "code": "CDF",
+      "numeric": "976",
+      "name": "Congolese Franc",
+      "symbol": "FC",
+      "minorUnits": 2
+    },
+    {
+      "code": "CHF",
+      "numeric": "756",
+      "name": "Swiss Franc",
+      "symbol": "CHF",
+      "minorUnits": 2
+    },
+    {
+      "code": "CLP",
+      "numeric": "152",
+      "name": "Chilean Peso",
+      "symbol": "$",
+      "minorUnits": 0
+    },
+    {
+      "code": "CNY",
+      "numeric": "156",
+      "name": "Chinese Yuan Renminbi",
+      "symbol": "¥",
+      "minorUnits": 2
+    },
+    {
+      "code": "COP",
+      "numeric": "170",
+      "name": "Colombian Peso",
+      "symbol": "$",
+      "minorUnits": 2
+    },
+    {
+      "code": "CRC",
+      "numeric": "188",
+      "name": "Costa Rican Colon",
+      "symbol": "₡",
+      "minorUnits": 2
+    },
+    {
+      "code": "CUP",
+      "numeric": "192",
+      "name": "Cuban Peso",
+      "symbol": "$",
+      "minorUnits": 2
+    },
+    {
+      "code": "CVE",
+      "numeric": "132",
+      "name": "Cabo Verde Escudo",
+      "symbol": "$",
+      "minorUnits": 2
+    },
+    {
+      "code": "CZK",
+      "numeric": "203",
+      "name": "Czech Koruna",
+      "symbol": "Kč",
+      "minorUnits": 2
+    },
+    {
+      "code": "DJF",
+      "numeric": "262",
+      "name": "Djiboutian Franc",
+      "symbol": "Fdj",
+      "minorUnits": 0
+    },
+    {
+      "code": "DKK",
+      "numeric": "208",
+      "name": "Danish Krone",
+      "symbol": "kr",
+      "minorUnits": 2
+    },
+    {
+      "code": "DOP",
+      "numeric": "214",
+      "name": "Dominican Peso",
+      "symbol": "RD$",
+      "minorUnits": 2
+    },
+    {
+      "code": "DZD",
+      "numeric": "012",
+      "name": "Algerian Dinar",
+      "symbol": "د.ج",
+      "minorUnits": 2
+    },
+    {
+      "code": "EGP",
+      "numeric": "818",
+      "name": "Egyptian Pound",
+      "symbol": "E£",
+      "minorUnits": 2
+    },
+    {
+      "code": "ERN",
+      "numeric": "232",
+      "name": "Eritrean Nakfa",
+      "symbol": "Nfk",
+      "minorUnits": 2
+    },
+    {
+      "code": "ETB",
+      "numeric": "230",
+      "name": "Ethiopian Birr",
+      "symbol": "Br",
+      "minorUnits": 2
+    },
+    {
+      "code": "EUR",
+      "numeric": "978",
+      "name": "Euro",
+      "symbol": "€",
+      "minorUnits": 2
+    },
+    {
+      "code": "FJD",
+      "numeric": "242",
+      "name": "Fijian Dollar",
+      "symbol": "FJ$",
+      "minorUnits": 2
+    },
+    {
+      "code": "GBP",
+      "numeric": "826",
+      "name": "British Pound Sterling",
+      "symbol": "£",
+      "minorUnits": 2
+    },
+    {
+      "code": "GEL",
+      "numeric": "981",
+      "name": "Georgian Lari",
+      "symbol": "₾",
+      "minorUnits": 2
+    },
+    {
+      "code": "GHS",
+      "numeric": "936",
+      "name": "Ghanaian Cedi",
+      "symbol": "₵",
+      "minorUnits": 2
+    },
+    {
+      "code": "GIP",
+      "numeric": "292",
+      "name": "Gibraltar Pound",
+      "symbol": "£",
+      "minorUnits": 2
+    },
+    {
+      "code": "GMD",
+      "numeric": "270",
+      "name": "Gambian Dalasi",
+      "symbol": "D",
+      "minorUnits": 2
+    },
+    {
+      "code": "GNF",
+      "numeric": "324",
+      "name": "Guinean Franc",
+      "symbol": "FG",
+      "minorUnits": 0
+    },
+    {
+      "code": "GTQ",
+      "numeric": "320",
+      "name": "Guatemalan Quetzal",
+      "symbol": "Q",
+      "minorUnits": 2
+    },
+    {
+      "code": "GYD",
+      "numeric": "328",
+      "name": "Guyanese Dollar",
+      "symbol": "G$",
+      "minorUnits": 2
+    },
+    {
+      "code": "HKD",
+      "numeric": "344",
+      "name": "Hong Kong Dollar",
+      "symbol": "HK$",
+      "minorUnits": 2
+    },
+    {
+      "code": "HNL",
+      "numeric": "340",
+      "name": "Honduran Lempira",
+      "symbol": "L",
+      "minorUnits": 2
+    },
+    {
+      "code": "HTG",
+      "numeric": "332",
+      "name": "Haitian Gourde",
+      "symbol": "G",
+      "minorUnits": 2
+    },
+    {
+      "code": "HUF",
+      "numeric": "348",
+      "name": "Hungarian Forint",
+      "symbol": "Ft",
+      "minorUnits": 2
+    },
+    {
+      "code": "IDR",
+      "numeric": "360",
+      "name": "Indonesian Rupiah",
+      "symbol": "Rp",
+      "minorUnits": 2
+    },
+    {
+      "code": "ILS",
+      "numeric": "376",
+      "name": "Israeli New Shekel",
+      "symbol": "₪",
+      "minorUnits": 2
+    },
+    {
+      "code": "INR",
+      "numeric": "356",
+      "name": "Indian Rupee",
+      "symbol": "₹",
+      "minorUnits": 2
+    },
+    {
+      "code": "IQD",
+      "numeric": "368",
+      "name": "Iraqi Dinar",
+      "symbol": "ع.د",
+      "minorUnits": 3
+    },
+    {
+      "code": "IRR",
+      "numeric": "364",
+      "name": "Iranian Rial",
+      "symbol": "﷼",
+      "minorUnits": 2
+    },
+    {
+      "code": "ISK",
+      "numeric": "352",
+      "name": "Icelandic Krona",
+      "symbol": "kr",
+      "minorUnits": 0
+    },
+    {
+      "code": "JMD",
+      "numeric": "388",
+      "name": "Jamaican Dollar",
+      "symbol": "J$",
+      "minorUnits": 2
+    },
+    {
+      "code": "JOD",
+      "numeric": "400",
+      "name": "Jordanian Dinar",
+      "symbol": "JD",
+      "minorUnits": 3
+    },
+    {
+      "code": "JPY",
+      "numeric": "392",
+      "name": "Japanese Yen",
+      "symbol": "¥",
+      "minorUnits": 0
+    },
+    {
+      "code": "KES",
+      "numeric": "404",
+      "name": "Kenyan Shilling",
+      "symbol": "KSh",
+      "minorUnits": 2
+    },
+    {
+      "code": "KGS",
+      "numeric": "417",
+      "name": "Kyrgyzstani Som",
+      "symbol": "с",
+      "minorUnits": 2
+    },
+    {
+      "code": "KHR",
+      "numeric": "116",
+      "name": "Cambodian Riel",
+      "symbol": "៛",
+      "minorUnits": 2
+    },
+    {
+      "code": "KMF",
+      "numeric": "174",
+      "name": "Comorian Franc",
+      "symbol": "CF",
+      "minorUnits": 0
+    },
+    {
+      "code": "KPW",
+      "numeric": "408",
+      "name": "North Korean Won",
+      "symbol": "₩",
+      "minorUnits": 2
+    },
+    {
+      "code": "KRW",
+      "numeric": "410",
+      "name": "South Korean Won",
+      "symbol": "₩",
+      "minorUnits": 0
+    },
+    {
+      "code": "KWD",
+      "numeric": "414",
+      "name": "Kuwaiti Dinar",
+      "symbol": "د.ك",
+      "minorUnits": 3
+    },
+    {
+      "code": "KYD",
+      "numeric": "136",
+      "name": "Cayman Islands Dollar",
+      "symbol": "CI$",
+      "minorUnits": 2
+    },
+    {
+      "code": "KZT",
+      "numeric": "398",
+      "name": "Kazakhstani Tenge",
+      "symbol": "₸",
+      "minorUnits": 2
+    },
+    {
+      "code": "LAK",
+      "numeric": "418",
+      "name": "Lao Kip",
+      "symbol": "₭",
+      "minorUnits": 2
+    },
+    {
+      "code": "LBP",
+      "numeric": "422",
+      "name": "Lebanese Pound",
+      "symbol": "ل.ل",
+      "minorUnits": 2
+    },
+    {
+      "code": "LKR",
+      "numeric": "144",
+      "name": "Sri Lankan Rupee",
+      "symbol": "Rs",
+      "minorUnits": 2
+    },
+    {
+      "code": "LRD",
+      "numeric": "430",
+      "name": "Liberian Dollar",
+      "symbol": "L$",
+      "minorUnits": 2
+    },
+    {
+      "code": "LSL",
+      "numeric": "426",
+      "name": "Lesotho Loti",
+      "symbol": "L",
+      "minorUnits": 2
+    },
+    {
+      "code": "LYD",
+      "numeric": "434",
+      "name": "Libyan Dinar",
+      "symbol": "ل.د",
+      "minorUnits": 3
+    },
+    {
+      "code": "MAD",
+      "numeric": "504",
+      "name": "Moroccan Dirham",
+      "symbol": "MAD",
+      "minorUnits": 2
+    },
+    {
+      "code": "MDL",
+      "numeric": "498",
+      "name": "Moldovan Leu",
+      "symbol": "L",
+      "minorUnits": 2
+    },
+    {
+      "code": "MGA",
+      "numeric": "969",
+      "name": "Malagasy Ariary",
+      "symbol": "Ar",
+      "minorUnits": 2
+    },
+    {
+      "code": "MKD",
+      "numeric": "807",
+      "name": "Macedonian Denar",
+      "symbol": "ден",
+      "minorUnits": 2
+    },
+    {
+      "code": "MMK",
+      "numeric": "104",
+      "name": "Myanmar Kyat",
+      "symbol": "K",
+      "minorUnits": 2
+    },
+    {
+      "code": "MNT",
+      "numeric": "496",
+      "name": "Mongolian Tugrik",
+      "symbol": "₮",
+      "minorUnits": 2
+    },
+    {
+      "code": "MOP",
+      "numeric": "446",
+      "name": "Macanese Pataca",
+      "symbol": "MOP$",
+      "minorUnits": 2
+    },
+    {
+      "code": "MRU",
+      "numeric": "929",
+      "name": "Mauritanian Ouguiya",
+      "symbol": "UM",
+      "minorUnits": 2
+    },
+    {
+      "code": "MUR",
+      "numeric": "480",
+      "name": "Mauritian Rupee",
+      "symbol": "₨",
+      "minorUnits": 2
+    },
+    {
+      "code": "MVR",
+      "numeric": "462",
+      "name": "Maldivian Rufiyaa",
+      "symbol": "Rf",
+      "minorUnits": 2
+    },
+    {
+      "code": "MWK",
+      "numeric": "454",
+      "name": "Malawian Kwacha",
+      "symbol": "MK",
+      "minorUnits": 2
+    },
+    {
+      "code": "MXN",
+      "numeric": "484",
+      "name": "Mexican Peso",
+      "symbol": "MX$",
+      "minorUnits": 2
+    },
+    {
+      "code": "MYR",
+      "numeric": "458",
+      "name": "Malaysian Ringgit",
+      "symbol": "RM",
+      "minorUnits": 2
+    },
+    {
+      "code": "MZN",
+      "numeric": "943",
+      "name": "Mozambican Metical",
+      "symbol": "MT",
+      "minorUnits": 2
+    },
+    {
+      "code": "NAD",
+      "numeric": "516",
+      "name": "Namibian Dollar",
+      "symbol": "N$",
+      "minorUnits": 2
+    },
+    {
+      "code": "NGN",
+      "numeric": "566",
+      "name": "Nigerian Naira",
+      "symbol": "₦",
+      "minorUnits": 2
+    },
+    {
+      "code": "NIO",
+      "numeric": "558",
+      "name": "Nicaraguan Cordoba",
+      "symbol": "C$",
+      "minorUnits": 2
+    },
+    {
+      "code": "NOK",
+      "numeric": "578",
+      "name": "Norwegian Krone",
+      "symbol": "kr",
+      "minorUnits": 2
+    },
+    {
+      "code": "NPR",
+      "numeric": "524",
+      "name": "Nepalese Rupee",
+      "symbol": "₨",
+      "minorUnits": 2
+    },
+    {
+      "code": "NZD",
+      "numeric": "554",
+      "name": "New Zealand Dollar",
+      "symbol": "NZ$",
+      "minorUnits": 2
+    },
+    {
+      "code": "OMR",
+      "numeric": "512",
+      "name": "Omani Rial",
+      "symbol": "ر.ع.",
+      "minorUnits": 3
+    },
+    {
+      "code": "PAB",
+      "numeric": "590",
+      "name": "Panamanian Balboa",
+      "symbol": "B/.",
+      "minorUnits": 2
+    },
+    {
+      "code": "PEN",
+      "numeric": "604",
+      "name": "Peruvian Sol",
+      "symbol": "S/",
+      "minorUnits": 2
+    },
+    {
+      "code": "PGK",
+      "numeric": "598",
+      "name": "Papua New Guinean Kina",
+      "symbol": "K",
+      "minorUnits": 2
+    },
+    {
+      "code": "PHP",
+      "numeric": "608",
+      "name": "Philippine Peso",
+      "symbol": "₱",
+      "minorUnits": 2
+    },
+    {
+      "code": "PKR",
+      "numeric": "586",
+      "name": "Pakistani Rupee",
+      "symbol": "₨",
+      "minorUnits": 2
+    },
+    {
+      "code": "PLN",
+      "numeric": "985",
+      "name": "Polish Zloty",
+      "symbol": "zł",
+      "minorUnits": 2
+    },
+    {
+      "code": "PYG",
+      "numeric": "600",
+      "name": "Paraguayan Guarani",
+      "symbol": "₲",
+      "minorUnits": 0
+    },
+    {
+      "code": "QAR",
+      "numeric": "634",
+      "name": "Qatari Riyal",
+      "symbol": "ر.ق",
+      "minorUnits": 2
+    },
+    {
+      "code": "RON",
+      "numeric": "946",
+      "name": "Romanian Leu",
+      "symbol": "lei",
+      "minorUnits": 2
+    },
+    {
+      "code": "RSD",
+      "numeric": "941",
+      "name": "Serbian Dinar",
+      "symbol": "дин.",
+      "minorUnits": 2
+    },
+    {
+      "code": "RUB",
+      "numeric": "643",
+      "name": "Russian Ruble",
+      "symbol": "₽",
+      "minorUnits": 2
+    },
+    {
+      "code": "RWF",
+      "numeric": "646",
+      "name": "Rwandan Franc",
+      "symbol": "FRw",
+      "minorUnits": 0
+    },
+    {
+      "code": "SAR",
+      "numeric": "682",
+      "name": "Saudi Riyal",
+      "symbol": "﷼",
+      "minorUnits": 2
+    },
+    {
+      "code": "SBD",
+      "numeric": "090",
+      "name": "Solomon Islands Dollar",
+      "symbol": "SI$",
+      "minorUnits": 2
+    },
+    {
+      "code": "SCR",
+      "numeric": "690",
+      "name": "Seychellois Rupee",
+      "symbol": "₨",
+      "minorUnits": 2
+    },
+    {
+      "code": "SDG",
+      "numeric": "938",
+      "name": "Sudanese Pound",
+      "symbol": "ج.س.",
+      "minorUnits": 2
+    },
+    {
+      "code": "SEK",
+      "numeric": "752",
+      "name": "Swedish Krona",
+      "symbol": "kr",
+      "minorUnits": 2
+    },
+    {
+      "code": "SGD",
+      "numeric": "702",
+      "name": "Singapore Dollar",
+      "symbol": "S$",
+      "minorUnits": 2
+    },
+    {
+      "code": "SLE",
+      "numeric": "925",
+      "name": "Sierra Leonean Leone",
+      "symbol": "Le",
+      "minorUnits": 2
+    },
+    {
+      "code": "SOS",
+      "numeric": "706",
+      "name": "Somali Shilling",
+      "symbol": "Sh",
+      "minorUnits": 2
+    },
+    {
+      "code": "SRD",
+      "numeric": "968",
+      "name": "Surinamese Dollar",
+      "symbol": "$",
+      "minorUnits": 2
+    },
+    {
+      "code": "SSP",
+      "numeric": "728",
+      "name": "South Sudanese Pound",
+      "symbol": "£",
+      "minorUnits": 2
+    },
+    {
+      "code": "STN",
+      "numeric": "930",
+      "name": "Sao Tome and Principe Dobra",
+      "symbol": "Db",
+      "minorUnits": 2
+    },
+    {
+      "code": "SYP",
+      "numeric": "760",
+      "name": "Syrian Pound",
+      "symbol": "£S",
+      "minorUnits": 2
+    },
+    {
+      "code": "SZL",
+      "numeric": "748",
+      "name": "Swazi Lilangeni",
+      "symbol": "E",
+      "minorUnits": 2
+    },
+    {
+      "code": "THB",
+      "numeric": "764",
+      "name": "Thai Baht",
+      "symbol": "฿",
+      "minorUnits": 2
+    },
+    {
+      "code": "TJS",
+      "numeric": "972",
+      "name": "Tajikistani Somoni",
+      "symbol": "SM",
+      "minorUnits": 2
+    },
+    {
+      "code": "TMT",
+      "numeric": "934",
+      "name": "Turkmenistani Manat",
+      "symbol": "m",
+      "minorUnits": 2
+    },
+    {
+      "code": "TND",
+      "numeric": "788",
+      "name": "Tunisian Dinar",
+      "symbol": "د.ت",
+      "minorUnits": 3
+    },
+    {
+      "code": "TOP",
+      "numeric": "776",
+      "name": "Tongan Pa'anga",
+      "symbol": "T$",
+      "minorUnits": 2
+    },
+    {
+      "code": "TRY",
+      "numeric": "949",
+      "name": "Turkish Lira",
+      "symbol": "₺",
+      "minorUnits": 2
+    },
+    {
+      "code": "TTD",
+      "numeric": "780",
+      "name": "Trinidad and Tobago Dollar",
+      "symbol": "TT$",
+      "minorUnits": 2
+    },
+    {
+      "code": "TWD",
+      "numeric": "901",
+      "name": "New Taiwan Dollar",
+      "symbol": "NT$",
+      "minorUnits": 2
+    },
+    {
+      "code": "TZS",
+      "numeric": "834",
+      "name": "Tanzanian Shilling",
+      "symbol": "TSh",
+      "minorUnits": 2
+    },
+    {
+      "code": "UAH",
+      "numeric": "980",
+      "name": "Ukrainian Hryvnia",
+      "symbol": "₴",
+      "minorUnits": 2
+    },
+    {
+      "code": "UGX",
+      "numeric": "800",
+      "name": "Ugandan Shilling",
+      "symbol": "USh",
+      "minorUnits": 0
+    },
+    {
+      "code": "USD",
+      "numeric": "840",
+      "name": "US Dollar",
+      "symbol": "$",
+      "minorUnits": 2
+    },
+    {
+      "code": "UYU",
+      "numeric": "858",
+      "name": "Uruguayan Peso",
+      "symbol": "$U",
+      "minorUnits": 2
+    },
+    {
+      "code": "UZS",
+      "numeric": "860",
+      "name": "Uzbekistani Som",
+      "symbol": "so'm",
+      "minorUnits": 2
+    },
+    {
+      "code": "VES",
+      "numeric": "928",
+      "name": "Venezuelan Bolivar",
+      "symbol": "Bs.",
+      "minorUnits": 2
+    },
+    {
+      "code": "VND",
+      "numeric": "704",
+      "name": "Vietnamese Dong",
+      "symbol": "₫",
+      "minorUnits": 0
+    },
+    {
+      "code": "VUV",
+      "numeric": "548",
+      "name": "Vanuatu Vatu",
+      "symbol": "VT",
+      "minorUnits": 0
+    },
+    {
+      "code": "WST",
+      "numeric": "882",
+      "name": "Samoan Tala",
+      "symbol": "WS$",
+      "minorUnits": 2
+    },
+    {
+      "code": "XAF",
+      "numeric": "950",
+      "name": "Central African CFA Franc",
+      "symbol": "FCFA",
+      "minorUnits": 0
+    },
+    {
+      "code": "XCD",
+      "numeric": "951",
+      "name": "East Caribbean Dollar",
+      "symbol": "EC$",
+      "minorUnits": 2
+    },
+    {
+      "code": "XCG",
+      "numeric": "532",
+      "name": "Caribbean Guilder",
+      "symbol": "Cg",
+      "minorUnits": 2
+    },
+    {
+      "code": "XOF",
+      "numeric": "952",
+      "name": "West African CFA Franc",
+      "symbol": "CFA",
+      "minorUnits": 0
+    },
+    {
+      "code": "XPF",
+      "numeric": "953",
+      "name": "CFP Franc",
+      "symbol": "₣",
+      "minorUnits": 0
+    },
+    {
+      "code": "YER",
+      "numeric": "886",
+      "name": "Yemeni Rial",
+      "symbol": "﷼",
+      "minorUnits": 2
+    },
+    {
+      "code": "ZAR",
+      "numeric": "710",
+      "name": "South African Rand",
+      "symbol": "R",
+      "minorUnits": 2
+    },
+    {
+      "code": "ZMW",
+      "numeric": "967",
+      "name": "Zambian Kwacha",
+      "symbol": "ZK",
+      "minorUnits": 2
+    },
+    {
+      "code": "ZWG",
+      "numeric": "924",
+      "name": "Zimbabwe Gold",
+      "symbol": "ZiG",
+      "minorUnits": 2
+    }
+  ]
+}

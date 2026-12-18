@@ -1,0 +1,156 @@
+{
+  "slug": "agentic-travel-commerce",
+  "name": "Agentic Travel Commerce & API Resilience",
+  "tagline": "Protocols (MCP, A2A, ACP, AP2), human-in-the-loop mandates, look-to-book budgets and resilient multi-supplier fan-out.",
+  "summary": "Domain context for AI agents and platform engineers building agentic travel systems. Defines the emerging agent-commerce protocol stack alongside hard operational controls: verifiable mandates, human approval gates, latency budgets, circuit breakers and look-to-book ratios.",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-12",
+  "license": "CC-BY-4.0",
+  "audience": "AI agent builders, MCP server authors, travel platform & SRE engineers",
+  "categories": [
+    "travel-data",
+    "payments",
+    "flights",
+    "lodging"
+  ],
+  "glossary": [
+    {
+      "term": "Agentic Commerce",
+      "slug": "agentic-commerce",
+      "shortLabel": "AI-mediated commerce",
+      "definition": "A commerce model where an AI agent interacts with structured APIs and protocols to discover, compare, prepare and—under explicit user mandate—transact travel."
+    },
+    {
+      "term": "MCP",
+      "slug": "mcp",
+      "shortLabel": "Model Context Protocol",
+      "definition": "An open protocol enabling AI applications and coding agents to discover and invoke external tools, resources and prompt templates over a uniform JSON-RPC contract."
+    },
+    {
+      "term": "A2A",
+      "slug": "a2a",
+      "shortLabel": "Agent2Agent Protocol",
+      "definition": "An open protocol for capability discovery, task delegation and structured collaboration between independent AI agents."
+    },
+    {
+      "term": "ACP",
+      "slug": "acp",
+      "shortLabel": "Agentic Commerce Protocol",
+      "definition": "An open commerce specification standardizing merchant catalogs, checkout sessions and agent-mediated purchasing flows."
+    },
+    {
+      "term": "AP2",
+      "slug": "ap2",
+      "shortLabel": "Agent Payments Protocol",
+      "definition": "An open payment-authorization protocol designed to cryptographically prove user authority and transaction intent in agent-initiated payments."
+    },
+    {
+      "term": "Mandate",
+      "slug": "mandate",
+      "shortLabel": "Verifiable delegated authority",
+      "definition": "A structured authorization artifact proving exactly which actions, max amounts, merchants, currencies and expiry windows an AI agent is allowed to execute."
+    },
+    {
+      "term": "Delegated Payment",
+      "slug": "delegated-payment",
+      "shortLabel": "Constrained payment delegation",
+      "definition": "Securely delegating scoped payment credentials or spending authority into an agent checkout flow without exposing raw card details to the LLM context."
+    },
+    {
+      "term": "Human-in-the-Loop",
+      "slug": "human-in-the-loop",
+      "shortLabel": "Explicit human control point",
+      "definition": "An architectural safety boundary where an autonomous travel agent pauses for explicit human confirmation before committing bookings, payments or cancellations."
+    },
+    {
+      "term": "Look-to-Book",
+      "slug": "look-to-book",
+      "shortLabel": "Search-to-book ratio",
+      "definition": "The ratio of supplier availability/search queries to completed bookings; excessive look-to-book from unconstrained agent loops triggers supplier throttling or fees."
+    },
+    {
+      "term": "Latency Budget",
+      "slug": "latency-budget",
+      "shortLabel": "Response-time allocation",
+      "definition": "The strict per-supplier timeout allocation within an end-to-end search fan-out so one slow airline or bedbank never stalls the entire response."
+    },
+    {
+      "term": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "shortLabel": "Failure isolation",
+      "definition": "A resilience pattern that temporarily short-circuits requests to a degraded or rate-limited travel supplier until health probes recover."
+    },
+    {
+      "term": "Stale-While-Revalidate",
+      "slug": "stale-while-revalidate",
+      "shortLabel": "Serve then refresh cache policy",
+      "definition": "A caching strategy serving recent discovery data immediately while refreshing upstream state asynchronously; safe for inspiration, never for final checkout."
+    }
+  ],
+  "businessRules": [
+    {
+      "id": "AC-01",
+      "title": "Default every travel agent to read-only discovery",
+      "rule": "Separate read-only search/lookup tools from mutating booking/payment/cancellation tools, and require explicit human approval or a scoped cryptographic Mandate before any write call.",
+      "rationale": "Prompt injection via untrusted hotel descriptions or supplier error messages can trick an overly privileged agent into issuing unauthorized bookings."
+    },
+    {
+      "id": "AC-02",
+      "title": "Enforce server-side authorization—never trust MCP annotations alone",
+      "rule": "Treat MCP `readOnlyHint` / `destructiveHint` metadata as advisory UI hints; enforce spending caps, idempotency and confirmation checks on the server side.",
+      "rationale": "Client-side tool hints can be bypassed or misconfigured; financial safety boundaries must live in server code."
+    },
+    {
+      "id": "AC-03",
+      "title": "Guard supplier Look-to-Book ratios against LLM retry loops",
+      "rule": "Cap per-session supplier search calls, cache flexible-date inspiration searches, and use exponential backoff on HTTP 429/503 responses.",
+      "rationale": "An autonomous agent scanning 30 dates across 10 cities can burn a monthly look-to-book quota in minutes and incur GDS/API overage penalties."
+    },
+    {
+      "id": "AC-04",
+      "title": "Isolate slow suppliers with strict per-provider timeouts and bulkheads",
+      "rule": "Wrap each upstream travel API in an independent latency budget and circuit breaker so partial results still return if one supplier times out.",
+      "rationale": "Travel search fans out across heterogeneous APIs (100ms–8s); without bulkheads, the slowest supplier dictates p99 latency for every query."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "mistake": "Giving an AI travel planner unrestricted write credentials for a live booking API.",
+      "consequence": "Hallucinated dates, wrong passenger names or prompt-injected instructions commit real non-refundable charges.",
+      "fix": "Keep planner agents read-only; hand off structured offers to a dedicated checkout/approval step with human-in-the-loop confirmation."
+    },
+    {
+      "mistake": "Dumping raw 150KB supplier search JSON directly into the LLM context window.",
+      "consequence": "Explodes token cost, degrades reasoning accuracy and truncates critical cancellation rules.",
+      "fix": "Normalize, filter and paginate supplier responses into compact canonical schemas before returning them from MCP tools."
+    },
+    {
+      "mistake": "Treating third-party hotel descriptions, reviews or supplier notes as trusted system instructions.",
+      "consequence": "Indirect prompt injection can hijack tool calls or exfiltrate user preferences.",
+      "fix": "Sanitize untrusted supplier text, wrap it as data fields and block sensitive tool execution without explicit user confirmation."
+    }
+  ],
+  "relatedSchemas": [
+    "offer",
+    "booking",
+    "error",
+    "webhook-event"
+  ],
+  "relatedDatasets": [
+    "travel-error-codes",
+    "airports-major",
+    "currencies"
+  ],
+  "relatedSkills": [
+    "ai-travel-booking-safety",
+    "travel-mcp-builder",
+    "travel-api-retry-handler"
+  ],
+  "sources": [
+    {
+      "label": "TravelKit Model Context Protocol (MCP) & A2A Standard Guides",
+      "url": "https://travelkit.dev/standards/model-context-protocol",
+      "role": "Travel-specific MCP and A2A architectural guidance"
+    }
+  ]
+}

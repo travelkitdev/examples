@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/booking.json",
+  "title": "TravelKit Booking (v1)",
+  "type": "object",
+  "description": "A reservation made from an Offer: its status, confirmation references, travellers and what was paid. Carries only the personal data needed to identify the travellers.",
+  "required": [
+    "id",
+    "offerId",
+    "status",
+    "createdAt",
+    "travelers",
+    "price"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "offerId": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "confirmed",
+        "cancelled",
+        "failed"
+      ],
+      "description": "`pending`: requested, not yet confirmed by the supplier. `confirmed`: the supplier accepted it. `cancelled`: cancelled after confirmation. `failed`: never confirmed."
+    },
+    "createdAt": {
+      "$ref": "common.json#/$defs/DateTime"
+    },
+    "updatedAt": {
+      "$ref": "common.json#/$defs/DateTime"
+    },
+    "confirmations": {
+      "type": "array",
+      "description": "Confirmation references issued by the seller and suppliers, e.g. an airline record locator or a hotel confirmation number.",
+      "items": {
+        "$ref": "common.json#/$defs/ExternalReference"
+      }
+    },
+    "travelers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Traveler"
+      }
+    },
+    "price": {
+      "$ref": "common.json#/$defs/Price",
+      "description": "The price agreed at booking."
+    },
+    "cancellationPolicy": {
+      "$ref": "cancellation-policy.json",
+      "description": "The policy in force for this booking."
+    },
+    "offer": {
+      "$ref": "offer.json",
+      "description": "Optional snapshot of the offer as booked."
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "Traveler": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "givenName",
+        "familyName"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/Id"
+        },
+        "type": {
+          "enum": [
+            "adult",
+            "child",
+            "infant"
+          ]
+        },
+        "givenName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "familyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "dateOfBirth": {
+          "$ref": "common.json#/$defs/Date",
+          "description": "Only when the supplier requires it (e.g. children, infants)."
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "bkg_20261126_01",
+      "offerId": "off_flt_77",
+      "status": "confirmed",
+      "createdAt": "2026-11-26T12:05:12Z",
+      "confirmations": [
+        {
+          "system": "provider:example-airline",
+          "value": "ABC123"
+        }
+      ],
+      "travelers": [
+        {
+          "id": "pax_1",
+          "type": "adult",
+          "givenName": "Ada",
+          "familyName": "Example"
+        }
+      ],
+      "price": {
+        "total": {
+          "amount": "286.40",
+          "currency": "EUR"
+        }
+      },
+      "cancellationPolicy": {
+        "refundable": false,
+        "penalties": []
+      }
+    }
+  ]
+}

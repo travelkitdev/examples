@@ -1,0 +1,214 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/passenger-rights-rules.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "EC 261/2004 / UK261 SI 2019/278 / Turkey SHY-YOLCU / US DOT 14 CFR Part 259 & 260",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "Regulation (EC) No 261/2004 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261"
+    },
+    {
+      "label": "UK Air Passenger Rights SI 2019/278 (legislation.gov.uk)",
+      "url": "https://www.legislation.gov.uk/uksi/2019/278/contents/made"
+    },
+    {
+      "label": "Turkey SHGM SHY-YOLCU Passenger Rights",
+      "url": "https://web.shgm.gov.tr/tr/yolcu-haklari"
+    },
+    {
+      "label": "US DOT Aviation Consumer Protection Refunds",
+      "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds"
+    }
+  ],
+  "description": "Machine-readable air passenger rights regulatory thresholds covering EU261, UK261, Turkey SHY-YOLCU, and US DOT automatic refund & denied-boarding rules. Reference only — not legal advice; verify exemptions and carrier obligations against the official regulation.",
+  "items": [
+    {
+      "code": "EU261",
+      "name": "EU Air Passenger Rights Regulation (EC) No 261/2004",
+      "jurisdiction": "EU / EEA / Switzerland",
+      "currency": "EUR",
+      "scope": "Flights departing from an EU/EEA/Swiss airport on any carrier, or arriving in the EU/EEA/Switzerland from a third country on an EU/EEA/Swiss operating carrier.",
+      "officialCitationUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261",
+      "delayCompensationThresholdMinutes": 180,
+      "cancellationNoticeExemptionDays": 14,
+      "refundThresholdMinutes": 300,
+      "refundDeadlineDays": 7,
+      "distanceBands": [
+        {
+          "label": "Short-haul (<= 1,500 km)",
+          "maxDistanceKm": 1500,
+          "compensationAmount": "250.00",
+          "rerouteReductionMaxDelayMinutes": 120,
+          "careDutyDelayMinutes": 120
+        },
+        {
+          "label": "Medium-haul (1,500-3,500 km or intra-EU > 1,500 km)",
+          "minDistanceKm": 1501,
+          "maxDistanceKm": 3500,
+          "includesIntraBlocLongHaul": true,
+          "compensationAmount": "400.00",
+          "rerouteReductionMaxDelayMinutes": 180,
+          "careDutyDelayMinutes": 180
+        },
+        {
+          "label": "Long-haul (> 3,500 km outside EU)",
+          "minDistanceKm": 3501,
+          "compensationAmount": "600.00",
+          "rerouteReductionMaxDelayMinutes": 240,
+          "careDutyDelayMinutes": 240
+        }
+      ],
+      "careDuties": [
+        "Meals and refreshments in reasonable relation to waiting time",
+        "Two free telephone calls, emails, or electronic messages",
+        "Hotel accommodation and airport-hotel transport when an overnight stay is required"
+      ],
+      "extraordinaryCircumstancesNotes": "Cash compensation is not owed if the operating carrier proves extraordinary circumstances that could not have been avoided even if all reasonable measures had been taken (e.g. severe weather, ATC restrictions, security risks, political instability). Routine technical faults and carrier-internal staff strikes generally do not qualify. Care duties and refund/rerouting rights still apply."
+    },
+    {
+      "code": "UK261",
+      "name": "UK Air Passenger Rights (Retained Regulation (EC) No 261/2004)",
+      "jurisdiction": "United Kingdom",
+      "currency": "GBP",
+      "scope": "Flights departing from a UK airport on any carrier, arriving in the UK on a UK or EU carrier, or arriving in the EU on a UK carrier.",
+      "officialCitationUrl": "https://www.legislation.gov.uk/uksi/2019/278/contents/made",
+      "delayCompensationThresholdMinutes": 180,
+      "cancellationNoticeExemptionDays": 14,
+      "refundThresholdMinutes": 300,
+      "refundDeadlineDays": 7,
+      "distanceBands": [
+        {
+          "label": "Short-haul (<= 1,500 km)",
+          "maxDistanceKm": 1500,
+          "compensationAmount": "220.00",
+          "rerouteReductionMaxDelayMinutes": 120,
+          "careDutyDelayMinutes": 120
+        },
+        {
+          "label": "Medium-haul (1,500-3,500 km)",
+          "minDistanceKm": 1501,
+          "maxDistanceKm": 3500,
+          "compensationAmount": "350.00",
+          "rerouteReductionMaxDelayMinutes": 180,
+          "careDutyDelayMinutes": 180
+        },
+        {
+          "label": "Long-haul (> 3,500 km)",
+          "minDistanceKm": 3501,
+          "compensationAmount": "520.00",
+          "rerouteReductionMaxDelayMinutes": 240,
+          "careDutyDelayMinutes": 240
+        }
+      ],
+      "careDuties": [
+        "Meals and refreshments in reasonable relation to waiting time",
+        "Two free telephone calls or electronic communications",
+        "Hotel accommodation and transfers when an overnight stay becomes necessary"
+      ],
+      "extraordinaryCircumstancesNotes": "Mirrors EU261 extraordinary circumstances exemption for cash compensation; duty of care and refund/rebooking obligations remain enforceable regardless of cause."
+    },
+    {
+      "code": "TR-SHY-YOLCU",
+      "name": "Turkey Regulation on Air Passenger Rights (SHY-YOLCU)",
+      "jurisdiction": "Turkey (DGCA / SHGM)",
+      "currency": "EUR",
+      "payoutCurrencyNote": "Amounts are denominated in EUR and paid in Turkish Lira (TRY) at the Central Bank of the Republic of Turkey (TCMB) foreign exchange selling rate on the date of payment.",
+      "scope": "Flights departing from airports in Turkey on any carrier, and flights arriving in Turkey from abroad on Turkish-licensed air carriers.",
+      "officialCitationUrl": "https://web.shgm.gov.tr/documents/sivilhavacilik/files/mevzuat/sektorel/yonetmelikler/SHY-YOLCU.pdf",
+      "delayCompensationThresholdMinutes": 180,
+      "cancellationNoticeExemptionDays": 14,
+      "refundThresholdMinutes": 300,
+      "refundDeadlineDays": 7,
+      "distanceBands": [
+        {
+          "label": "Domestic flights within Turkey",
+          "domestic": true,
+          "compensationAmount": "100.00",
+          "rerouteReductionMaxDelayMinutes": 120,
+          "careDutyDelayMinutes": 120
+        },
+        {
+          "label": "International short-haul (<= 1,500 km)",
+          "domestic": false,
+          "maxDistanceKm": 1500,
+          "compensationAmount": "250.00",
+          "rerouteReductionMaxDelayMinutes": 120,
+          "careDutyDelayMinutes": 120
+        },
+        {
+          "label": "International medium-haul (1,500-3,500 km)",
+          "domestic": false,
+          "minDistanceKm": 1501,
+          "maxDistanceKm": 3500,
+          "compensationAmount": "400.00",
+          "rerouteReductionMaxDelayMinutes": 180,
+          "careDutyDelayMinutes": 180
+        },
+        {
+          "label": "International long-haul (> 3,500 km)",
+          "domestic": false,
+          "minDistanceKm": 3501,
+          "compensationAmount": "600.00",
+          "rerouteReductionMaxDelayMinutes": 240,
+          "careDutyDelayMinutes": 240
+        }
+      ],
+      "careDuties": [
+        "Art. 7 distance trigger thresholds: >= 2 hours (domestic or international <= 1,500 km), >= 3 hours (1,500–3,500 km), >= 4 hours (> 3,500 km)",
+        "Art. 10 tiered refreshments & meals once triggered: hot and cold beverages (2–3h), breakfast or lunch/dinner depending on time of day (3–5h), and additional beverages and snacks (5+ hours)",
+        "Two free telephone calls, fax, or email messages",
+        "Hotel accommodation and airport-hotel transfers for overnight delays"
+      ],
+      "extraordinaryCircumstancesNotes": "Force majeure (severe weather, security threats, strikes, air traffic management restrictions) exempts the carrier from cash compensation, while right to care and refund/rerouting still apply. Under the SHGM amendment published in Official Gazette (Resmi Gazete) No. 32748 on 10 December 2024, technical or operational delays of >= 3 hours to the final destination trigger the same tiered compensation as cancellations."
+    },
+    {
+      "code": "US-DOT",
+      "name": "US DOT Automatic Cash Refund & Denied Boarding Rules (14 CFR Parts 250, 259, 260)",
+      "jurisdiction": "United States",
+      "currency": "USD",
+      "scope": "Flights to, from, or within the United States operated by US or foreign air carriers.",
+      "officialCitationUrl": "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds",
+      "delayCompensationThresholdMinutes": null,
+      "refundThresholdMinutes": {
+        "domestic": 180,
+        "international": 360
+      },
+      "refundDeadlineDays": {
+        "creditCardBusinessDays": 7,
+        "otherPaymentCalendarDays": 20
+      },
+      "significantChangeTriggers": [
+        "Departure or arrival delayed >= 3 hours (domestic) or >= 6 hours (international)",
+        "Change of departure or arrival airport",
+        "Increase in number of connections",
+        "Downgrade to a lower class of service",
+        "Change to a less accessible aircraft or connecting airport for passengers with disabilities"
+      ],
+      "checkedBagFeeRefundDelayHours": {
+        "domestic": 12,
+        "internationalShortHaul": 15,
+        "internationalLongHaul": 30
+      },
+      "involuntaryDeniedBoardingTiers": [
+        {
+          "label": "Domestic 1-2h delay / International 1-4h delay",
+          "fareMultiplierPercent": 200,
+          "capAmount": "1075.00"
+        },
+        {
+          "label": "Domestic > 2h delay / International > 4h delay",
+          "fareMultiplierPercent": 400,
+          "capAmount": "2150.00"
+        }
+      ],
+      "careDuties": [
+        "No federal statutory meal/hotel mandate for general delays; obligations follow each carrier's DOT Airline Customer Service Dashboard commitments for controllable disruptions"
+      ],
+      "extraordinaryCircumstancesNotes": "Automatic cash refunds apply whenever a flight is cancelled or significantly changed and the passenger declines alternative transportation or travel credits, regardless of whether the cause was controllable or weather/ATC. No statutory cash delay compensation applies outside involuntary denied boarding (14 CFR Part 250)."
+    }
+  ]
+}

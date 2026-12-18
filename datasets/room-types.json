@@ -1,0 +1,120 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/room-types.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "OpenTravel Alliance (OTA) Room Type & Bed Configuration Conventions",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "OpenTravel Alliance Specifications",
+      "url": "https://opentravel.org/specifications/"
+    },
+    {
+      "label": "TravelKit v1 Room Schema",
+      "url": "https://travelkit.dev/schemas/v1/room.json"
+    }
+  ],
+  "description": "Normalized hotel room category codes and typical bed/occupancy mappings for room-mapping pipelines.",
+  "items": [
+    {
+      "code": "SGL",
+      "name": "Single Room",
+      "typicalBeds": ["1 single"],
+      "typicalMaxAdults": 1,
+      "aliases": ["SINGLE", "1_BED_SINGLE"]
+    },
+    {
+      "code": "DBL",
+      "name": "Double Room",
+      "typicalBeds": ["1 double"],
+      "typicalMaxAdults": 2,
+      "aliases": ["DOUBLE", "STANDARD_DOUBLE"]
+    },
+    {
+      "code": "TWN",
+      "name": "Twin Room",
+      "typicalBeds": ["2 singles"],
+      "typicalMaxAdults": 2,
+      "aliases": ["TWIN", "TWO_SINGLES"]
+    },
+    {
+      "code": "KNG",
+      "name": "King Room",
+      "typicalBeds": ["1 king"],
+      "typicalMaxAdults": 2,
+      "aliases": ["KING", "DELUXE_KING"]
+    },
+    {
+      "code": "QUN",
+      "name": "Queen Room",
+      "typicalBeds": ["1 queen"],
+      "typicalMaxAdults": 2,
+      "aliases": ["QUEEN", "STANDARD_QUEEN"]
+    },
+    {
+      "code": "TRP",
+      "name": "Triple Room",
+      "typicalBeds": ["3 singles", "1 double + 1 single"],
+      "typicalMaxAdults": 3,
+      "aliases": ["TRIPLE"]
+    },
+    {
+      "code": "QUD",
+      "name": "Quadruple Room",
+      "typicalBeds": ["2 doubles", "4 singles"],
+      "typicalMaxAdults": 4,
+      "aliases": ["QUAD", "QUADRUPLE"]
+    },
+    {
+      "code": "JST",
+      "name": "Junior Suite",
+      "typicalBeds": ["1 king + seating area"],
+      "typicalMaxAdults": 3,
+      "aliases": ["JUNIOR_SUITE", "JSU"]
+    },
+    {
+      "code": "STE",
+      "name": "Suite",
+      "typicalBeds": ["1 king + separate living room"],
+      "typicalMaxAdults": 4,
+      "aliases": ["SUITE", "EXECUTIVE_SUITE"]
+    },
+    {
+      "code": "FAM",
+      "name": "Family Room",
+      "typicalBeds": ["1 double + 2 singles", "connecting rooms"],
+      "typicalMaxAdults": 4,
+      "aliases": ["FAMILY", "FAMILY_SUITE"]
+    },
+    {
+      "code": "STU",
+      "name": "Studio",
+      "typicalBeds": ["1 double + kitchenette"],
+      "typicalMaxAdults": 2,
+      "aliases": ["STUDIO"]
+    },
+    {
+      "code": "APT",
+      "name": "Apartment",
+      "typicalBeds": ["1+ bedroom + kitchen + living"],
+      "typicalMaxAdults": 6,
+      "aliases": ["APARTMENT", "1BR_APT", "2BR_APT"]
+    },
+    {
+      "code": "VLA",
+      "name": "Villa",
+      "typicalBeds": ["multiple bedrooms, detached unit"],
+      "typicalMaxAdults": 8,
+      "aliases": ["VILLA", "BUNGALOW"]
+    },
+    {
+      "code": "DRM",
+      "name": "Dormitory Bed",
+      "typicalBeds": ["1 bunk bed in shared room"],
+      "typicalMaxAdults": 1,
+      "aliases": ["DORM", "SHARED_DORM", "HOSTEL_BED"]
+    }
+  ]
+}

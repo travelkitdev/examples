@@ -1,0 +1,2158 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/countries.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "ISO 3166-1 (plus user-assigned XK for Kosovo)",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "ISO 3166 Country Codes",
+      "url": "https://www.iso.org/iso-3166-country-codes.html"
+    }
+  ],
+  "description": "Travel-ready countries and territories dataset with ISO alpha-2/alpha-3 codes, primary ISO 4217 currency, international calling code, region, EU membership and Schengen area flags. Note: XK/XKX (Kosovo) is a widely used user-assigned temporary code (European Commission, SWIFT, CLDR), not an officially assigned ISO 3166-1 code.",
+  "items": [
+    {
+      "iso2": "AD",
+      "iso3": "AND",
+      "name": "Andorra",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+376",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AE",
+      "iso3": "ARE",
+      "name": "United Arab Emirates",
+      "region": "Asia",
+      "currency": "AED",
+      "callingCode": "+971",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AF",
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "region": "Asia",
+      "currency": "AFN",
+      "callingCode": "+93",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AG",
+      "iso3": "ATG",
+      "name": "Antigua and Barbuda",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-268",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AL",
+      "iso3": "ALB",
+      "name": "Albania",
+      "region": "Europe",
+      "currency": "ALL",
+      "callingCode": "+355",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AM",
+      "iso3": "ARM",
+      "name": "Armenia",
+      "region": "Asia",
+      "currency": "AMD",
+      "callingCode": "+374",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AO",
+      "iso3": "AGO",
+      "name": "Angola",
+      "region": "Africa",
+      "currency": "AOA",
+      "callingCode": "+244",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AR",
+      "iso3": "ARG",
+      "name": "Argentina",
+      "region": "Americas",
+      "currency": "ARS",
+      "callingCode": "+54",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AT",
+      "iso3": "AUT",
+      "name": "Austria",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+43",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "AU",
+      "iso3": "AUS",
+      "name": "Australia",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+61",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AW",
+      "iso3": "ABW",
+      "name": "Aruba",
+      "region": "Americas",
+      "currency": "AWG",
+      "callingCode": "+297",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AZ",
+      "iso3": "AZE",
+      "name": "Azerbaijan",
+      "region": "Asia",
+      "currency": "AZN",
+      "callingCode": "+994",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BA",
+      "iso3": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "region": "Europe",
+      "currency": "BAM",
+      "callingCode": "+387",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BB",
+      "iso3": "BRB",
+      "name": "Barbados",
+      "region": "Americas",
+      "currency": "BBD",
+      "callingCode": "+1-246",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BD",
+      "iso3": "BGD",
+      "name": "Bangladesh",
+      "region": "Asia",
+      "currency": "BDT",
+      "callingCode": "+880",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BE",
+      "iso3": "BEL",
+      "name": "Belgium",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+32",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "BF",
+      "iso3": "BFA",
+      "name": "Burkina Faso",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+226",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BG",
+      "iso3": "BGR",
+      "name": "Bulgaria",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+359",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "BH",
+      "iso3": "BHR",
+      "name": "Bahrain",
+      "region": "Asia",
+      "currency": "BHD",
+      "callingCode": "+973",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BI",
+      "iso3": "BDI",
+      "name": "Burundi",
+      "region": "Africa",
+      "currency": "BIF",
+      "callingCode": "+257",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BJ",
+      "iso3": "BEN",
+      "name": "Benin",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+229",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BM",
+      "iso3": "BMU",
+      "name": "Bermuda",
+      "region": "Americas",
+      "currency": "BMD",
+      "callingCode": "+1-441",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BN",
+      "iso3": "BRN",
+      "name": "Brunei",
+      "region": "Asia",
+      "currency": "BND",
+      "callingCode": "+673",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BO",
+      "iso3": "BOL",
+      "name": "Bolivia",
+      "region": "Americas",
+      "currency": "BOB",
+      "callingCode": "+591",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BR",
+      "iso3": "BRA",
+      "name": "Brazil",
+      "region": "Americas",
+      "currency": "BRL",
+      "callingCode": "+55",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BS",
+      "iso3": "BHS",
+      "name": "Bahamas",
+      "region": "Americas",
+      "currency": "BSD",
+      "callingCode": "+1-242",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BT",
+      "iso3": "BTN",
+      "name": "Bhutan",
+      "region": "Asia",
+      "currency": "BTN",
+      "callingCode": "+975",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BW",
+      "iso3": "BWA",
+      "name": "Botswana",
+      "region": "Africa",
+      "currency": "BWP",
+      "callingCode": "+267",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BY",
+      "iso3": "BLR",
+      "name": "Belarus",
+      "region": "Europe",
+      "currency": "BYN",
+      "callingCode": "+375",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "name": "Belize",
+      "region": "Americas",
+      "currency": "BZD",
+      "callingCode": "+501",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CA",
+      "iso3": "CAN",
+      "name": "Canada",
+      "region": "Americas",
+      "currency": "CAD",
+      "callingCode": "+1",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CD",
+      "iso3": "COD",
+      "name": "Democratic Republic of the Congo",
+      "region": "Africa",
+      "currency": "CDF",
+      "callingCode": "+243",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CF",
+      "iso3": "CAF",
+      "name": "Central African Republic",
+      "region": "Africa",
+      "currency": "XAF",
+      "callingCode": "+236",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CG",
+      "iso3": "COG",
+      "name": "Republic of the Congo",
+      "region": "Africa",
+      "currency": "XAF",
+      "callingCode": "+242",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CH",
+      "iso3": "CHE",
+      "name": "Switzerland",
+      "region": "Europe",
+      "currency": "CHF",
+      "callingCode": "+41",
+      "eu": false,
+      "schengen": true
+    },
+    {
+      "iso2": "CI",
+      "iso3": "CIV",
+      "name": "Cote d'Ivoire",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+225",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CL",
+      "iso3": "CHL",
+      "name": "Chile",
+      "region": "Americas",
+      "currency": "CLP",
+      "callingCode": "+56",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CM",
+      "iso3": "CMR",
+      "name": "Cameroon",
+      "region": "Africa",
+      "currency": "XAF",
+      "callingCode": "+237",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CN",
+      "iso3": "CHN",
+      "name": "China",
+      "region": "Asia",
+      "currency": "CNY",
+      "callingCode": "+86",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CO",
+      "iso3": "COL",
+      "name": "Colombia",
+      "region": "Americas",
+      "currency": "COP",
+      "callingCode": "+57",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CR",
+      "iso3": "CRI",
+      "name": "Costa Rica",
+      "region": "Americas",
+      "currency": "CRC",
+      "callingCode": "+506",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CU",
+      "iso3": "CUB",
+      "name": "Cuba",
+      "region": "Americas",
+      "currency": "CUP",
+      "callingCode": "+53",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CV",
+      "iso3": "CPV",
+      "name": "Cabo Verde",
+      "region": "Africa",
+      "currency": "CVE",
+      "callingCode": "+238",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CW",
+      "iso3": "CUW",
+      "name": "Curacao",
+      "region": "Americas",
+      "currency": "XCG",
+      "callingCode": "+599",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CY",
+      "iso3": "CYP",
+      "name": "Cyprus",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+357",
+      "eu": true,
+      "schengen": false
+    },
+    {
+      "iso2": "CZ",
+      "iso3": "CZE",
+      "name": "Czechia",
+      "region": "Europe",
+      "currency": "CZK",
+      "callingCode": "+420",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "DE",
+      "iso3": "DEU",
+      "name": "Germany",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+49",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "DJ",
+      "iso3": "DJI",
+      "name": "Djibouti",
+      "region": "Africa",
+      "currency": "DJF",
+      "callingCode": "+253",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "DK",
+      "iso3": "DNK",
+      "name": "Denmark",
+      "region": "Europe",
+      "currency": "DKK",
+      "callingCode": "+45",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "DM",
+      "iso3": "DMA",
+      "name": "Dominica",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-767",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "DO",
+      "iso3": "DOM",
+      "name": "Dominican Republic",
+      "region": "Americas",
+      "currency": "DOP",
+      "callingCode": "+1-809",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "DZ",
+      "iso3": "DZA",
+      "name": "Algeria",
+      "region": "Africa",
+      "currency": "DZD",
+      "callingCode": "+213",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "EC",
+      "iso3": "ECU",
+      "name": "Ecuador",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+593",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "EE",
+      "iso3": "EST",
+      "name": "Estonia",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+372",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "EG",
+      "iso3": "EGY",
+      "name": "Egypt",
+      "region": "Africa",
+      "currency": "EGP",
+      "callingCode": "+20",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ER",
+      "iso3": "ERI",
+      "name": "Eritrea",
+      "region": "Africa",
+      "currency": "ERN",
+      "callingCode": "+291",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ES",
+      "iso3": "ESP",
+      "name": "Spain",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+34",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "ET",
+      "iso3": "ETH",
+      "name": "Ethiopia",
+      "region": "Africa",
+      "currency": "ETB",
+      "callingCode": "+251",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "FI",
+      "iso3": "FIN",
+      "name": "Finland",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+358",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "FJ",
+      "iso3": "FJI",
+      "name": "Fiji",
+      "region": "Oceania",
+      "currency": "FJD",
+      "callingCode": "+679",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "FM",
+      "iso3": "FSM",
+      "name": "Micronesia",
+      "region": "Oceania",
+      "currency": "USD",
+      "callingCode": "+691",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "FO",
+      "iso3": "FRO",
+      "name": "Faroe Islands",
+      "region": "Europe",
+      "currency": "DKK",
+      "callingCode": "+298",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "FR",
+      "iso3": "FRA",
+      "name": "France",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+33",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "GA",
+      "iso3": "GAB",
+      "name": "Gabon",
+      "region": "Africa",
+      "currency": "XAF",
+      "callingCode": "+241",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GB",
+      "iso3": "GBR",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "currency": "GBP",
+      "callingCode": "+44",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GD",
+      "iso3": "GRD",
+      "name": "Grenada",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-473",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GE",
+      "iso3": "GEO",
+      "name": "Georgia",
+      "region": "Asia",
+      "currency": "GEL",
+      "callingCode": "+995",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GH",
+      "iso3": "GHA",
+      "name": "Ghana",
+      "region": "Africa",
+      "currency": "GHS",
+      "callingCode": "+233",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GI",
+      "iso3": "GIB",
+      "name": "Gibraltar",
+      "region": "Europe",
+      "currency": "GIP",
+      "callingCode": "+350",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GL",
+      "iso3": "GRL",
+      "name": "Greenland",
+      "region": "Americas",
+      "currency": "DKK",
+      "callingCode": "+299",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GM",
+      "iso3": "GMB",
+      "name": "Gambia",
+      "region": "Africa",
+      "currency": "GMD",
+      "callingCode": "+220",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GN",
+      "iso3": "GIN",
+      "name": "Guinea",
+      "region": "Africa",
+      "currency": "GNF",
+      "callingCode": "+224",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GQ",
+      "iso3": "GNQ",
+      "name": "Equatorial Guinea",
+      "region": "Africa",
+      "currency": "XAF",
+      "callingCode": "+240",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GR",
+      "iso3": "GRC",
+      "name": "Greece",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+30",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "GT",
+      "iso3": "GTM",
+      "name": "Guatemala",
+      "region": "Americas",
+      "currency": "GTQ",
+      "callingCode": "+502",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GU",
+      "iso3": "GUM",
+      "name": "Guam",
+      "region": "Oceania",
+      "currency": "USD",
+      "callingCode": "+1-671",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GW",
+      "iso3": "GNB",
+      "name": "Guinea-Bissau",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+245",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "GY",
+      "iso3": "GUY",
+      "name": "Guyana",
+      "region": "Americas",
+      "currency": "GYD",
+      "callingCode": "+592",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "HK",
+      "iso3": "HKG",
+      "name": "Hong Kong",
+      "region": "Asia",
+      "currency": "HKD",
+      "callingCode": "+852",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "HN",
+      "iso3": "HND",
+      "name": "Honduras",
+      "region": "Americas",
+      "currency": "HNL",
+      "callingCode": "+504",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "HR",
+      "iso3": "HRV",
+      "name": "Croatia",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+385",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "HT",
+      "iso3": "HTI",
+      "name": "Haiti",
+      "region": "Americas",
+      "currency": "HTG",
+      "callingCode": "+509",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "HU",
+      "iso3": "HUN",
+      "name": "Hungary",
+      "region": "Europe",
+      "currency": "HUF",
+      "callingCode": "+36",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "ID",
+      "iso3": "IDN",
+      "name": "Indonesia",
+      "region": "Asia",
+      "currency": "IDR",
+      "callingCode": "+62",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "IE",
+      "iso3": "IRL",
+      "name": "Ireland",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+353",
+      "eu": true,
+      "schengen": false
+    },
+    {
+      "iso2": "IL",
+      "iso3": "ISR",
+      "name": "Israel",
+      "region": "Asia",
+      "currency": "ILS",
+      "callingCode": "+972",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "IN",
+      "iso3": "IND",
+      "name": "India",
+      "region": "Asia",
+      "currency": "INR",
+      "callingCode": "+91",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "IQ",
+      "iso3": "IRQ",
+      "name": "Iraq",
+      "region": "Asia",
+      "currency": "IQD",
+      "callingCode": "+964",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "IR",
+      "iso3": "IRN",
+      "name": "Iran",
+      "region": "Asia",
+      "currency": "IRR",
+      "callingCode": "+98",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "IS",
+      "iso3": "ISL",
+      "name": "Iceland",
+      "region": "Europe",
+      "currency": "ISK",
+      "callingCode": "+354",
+      "eu": false,
+      "schengen": true
+    },
+    {
+      "iso2": "IT",
+      "iso3": "ITA",
+      "name": "Italy",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+39",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "JM",
+      "iso3": "JAM",
+      "name": "Jamaica",
+      "region": "Americas",
+      "currency": "JMD",
+      "callingCode": "+1-876",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "JO",
+      "iso3": "JOR",
+      "name": "Jordan",
+      "region": "Asia",
+      "currency": "JOD",
+      "callingCode": "+962",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "JP",
+      "iso3": "JPN",
+      "name": "Japan",
+      "region": "Asia",
+      "currency": "JPY",
+      "callingCode": "+81",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KE",
+      "iso3": "KEN",
+      "name": "Kenya",
+      "region": "Africa",
+      "currency": "KES",
+      "callingCode": "+254",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KG",
+      "iso3": "KGZ",
+      "name": "Kyrgyzstan",
+      "region": "Asia",
+      "currency": "KGS",
+      "callingCode": "+996",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KH",
+      "iso3": "KHM",
+      "name": "Cambodia",
+      "region": "Asia",
+      "currency": "KHR",
+      "callingCode": "+855",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KI",
+      "iso3": "KIR",
+      "name": "Kiribati",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+686",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KM",
+      "iso3": "COM",
+      "name": "Comoros",
+      "region": "Africa",
+      "currency": "KMF",
+      "callingCode": "+269",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KN",
+      "iso3": "KNA",
+      "name": "Saint Kitts and Nevis",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-869",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KP",
+      "iso3": "PRK",
+      "name": "North Korea",
+      "region": "Asia",
+      "currency": "KPW",
+      "callingCode": "+850",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KR",
+      "iso3": "KOR",
+      "name": "South Korea",
+      "region": "Asia",
+      "currency": "KRW",
+      "callingCode": "+82",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KW",
+      "iso3": "KWT",
+      "name": "Kuwait",
+      "region": "Asia",
+      "currency": "KWD",
+      "callingCode": "+965",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KY",
+      "iso3": "CYM",
+      "name": "Cayman Islands",
+      "region": "Americas",
+      "currency": "KYD",
+      "callingCode": "+1-345",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "KZ",
+      "iso3": "KAZ",
+      "name": "Kazakhstan",
+      "region": "Asia",
+      "currency": "KZT",
+      "callingCode": "+7",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "LA",
+      "iso3": "LAO",
+      "name": "Laos",
+      "region": "Asia",
+      "currency": "LAK",
+      "callingCode": "+856",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "LB",
+      "iso3": "LBN",
+      "name": "Lebanon",
+      "region": "Asia",
+      "currency": "LBP",
+      "callingCode": "+961",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "LC",
+      "iso3": "LCA",
+      "name": "Saint Lucia",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-758",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "LI",
+      "iso3": "LIE",
+      "name": "Liechtenstein",
+      "region": "Europe",
+      "currency": "CHF",
+      "callingCode": "+423",
+      "eu": false,
+      "schengen": true
+    },
+    {
+      "iso2": "LK",
+      "iso3": "LKA",
+      "name": "Sri Lanka",
+      "region": "Asia",
+      "currency": "LKR",
+      "callingCode": "+94",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "LR",
+      "iso3": "LBR",
+      "name": "Liberia",
+      "region": "Africa",
+      "currency": "LRD",
+      "callingCode": "+231",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "LS",
+      "iso3": "LSO",
+      "name": "Lesotho",
+      "region": "Africa",
+      "currency": "LSL",
+      "callingCode": "+266",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "LT",
+      "iso3": "LTU",
+      "name": "Lithuania",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+370",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "LU",
+      "iso3": "LUX",
+      "name": "Luxembourg",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+352",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "LV",
+      "iso3": "LVA",
+      "name": "Latvia",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+371",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "LY",
+      "iso3": "LBY",
+      "name": "Libya",
+      "region": "Africa",
+      "currency": "LYD",
+      "callingCode": "+218",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MA",
+      "iso3": "MAR",
+      "name": "Morocco",
+      "region": "Africa",
+      "currency": "MAD",
+      "callingCode": "+212",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MC",
+      "iso3": "MCO",
+      "name": "Monaco",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+377",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MD",
+      "iso3": "MDA",
+      "name": "Moldova",
+      "region": "Europe",
+      "currency": "MDL",
+      "callingCode": "+373",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ME",
+      "iso3": "MNE",
+      "name": "Montenegro",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+382",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MG",
+      "iso3": "MDG",
+      "name": "Madagascar",
+      "region": "Africa",
+      "currency": "MGA",
+      "callingCode": "+261",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MH",
+      "iso3": "MHL",
+      "name": "Marshall Islands",
+      "region": "Oceania",
+      "currency": "USD",
+      "callingCode": "+692",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MK",
+      "iso3": "MKD",
+      "name": "North Macedonia",
+      "region": "Europe",
+      "currency": "MKD",
+      "callingCode": "+389",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ML",
+      "iso3": "MLI",
+      "name": "Mali",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+223",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MM",
+      "iso3": "MMR",
+      "name": "Myanmar",
+      "region": "Asia",
+      "currency": "MMK",
+      "callingCode": "+95",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MN",
+      "iso3": "MNG",
+      "name": "Mongolia",
+      "region": "Asia",
+      "currency": "MNT",
+      "callingCode": "+976",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MO",
+      "iso3": "MAC",
+      "name": "Macao",
+      "region": "Asia",
+      "currency": "MOP",
+      "callingCode": "+853",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MR",
+      "iso3": "MRT",
+      "name": "Mauritania",
+      "region": "Africa",
+      "currency": "MRU",
+      "callingCode": "+222",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MS",
+      "iso3": "MSR",
+      "name": "Montserrat",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-664",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MT",
+      "iso3": "MLT",
+      "name": "Malta",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+356",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "MU",
+      "iso3": "MUS",
+      "name": "Mauritius",
+      "region": "Africa",
+      "currency": "MUR",
+      "callingCode": "+230",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MV",
+      "iso3": "MDV",
+      "name": "Maldives",
+      "region": "Asia",
+      "currency": "MVR",
+      "callingCode": "+960",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MW",
+      "iso3": "MWI",
+      "name": "Malawi",
+      "region": "Africa",
+      "currency": "MWK",
+      "callingCode": "+265",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MX",
+      "iso3": "MEX",
+      "name": "Mexico",
+      "region": "Americas",
+      "currency": "MXN",
+      "callingCode": "+52",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MY",
+      "iso3": "MYS",
+      "name": "Malaysia",
+      "region": "Asia",
+      "currency": "MYR",
+      "callingCode": "+60",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MZ",
+      "iso3": "MOZ",
+      "name": "Mozambique",
+      "region": "Africa",
+      "currency": "MZN",
+      "callingCode": "+258",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NA",
+      "iso3": "NAM",
+      "name": "Namibia",
+      "region": "Africa",
+      "currency": "NAD",
+      "callingCode": "+264",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NC",
+      "iso3": "NCL",
+      "name": "New Caledonia",
+      "region": "Oceania",
+      "currency": "XPF",
+      "callingCode": "+687",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NE",
+      "iso3": "NER",
+      "name": "Niger",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+227",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NG",
+      "iso3": "NGA",
+      "name": "Nigeria",
+      "region": "Africa",
+      "currency": "NGN",
+      "callingCode": "+234",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NI",
+      "iso3": "NIC",
+      "name": "Nicaragua",
+      "region": "Americas",
+      "currency": "NIO",
+      "callingCode": "+505",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NL",
+      "iso3": "NLD",
+      "name": "Netherlands",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+31",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "NO",
+      "iso3": "NOR",
+      "name": "Norway",
+      "region": "Europe",
+      "currency": "NOK",
+      "callingCode": "+47",
+      "eu": false,
+      "schengen": true
+    },
+    {
+      "iso2": "NP",
+      "iso3": "NPL",
+      "name": "Nepal",
+      "region": "Asia",
+      "currency": "NPR",
+      "callingCode": "+977",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NR",
+      "iso3": "NRU",
+      "name": "Nauru",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+674",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NZ",
+      "iso3": "NZL",
+      "name": "New Zealand",
+      "region": "Oceania",
+      "currency": "NZD",
+      "callingCode": "+64",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "OM",
+      "iso3": "OMN",
+      "name": "Oman",
+      "region": "Asia",
+      "currency": "OMR",
+      "callingCode": "+968",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PA",
+      "iso3": "PAN",
+      "name": "Panama",
+      "region": "Americas",
+      "currency": "PAB",
+      "callingCode": "+507",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PE",
+      "iso3": "PER",
+      "name": "Peru",
+      "region": "Americas",
+      "currency": "PEN",
+      "callingCode": "+51",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PF",
+      "iso3": "PYF",
+      "name": "French Polynesia",
+      "region": "Oceania",
+      "currency": "XPF",
+      "callingCode": "+689",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PG",
+      "iso3": "PNG",
+      "name": "Papua New Guinea",
+      "region": "Oceania",
+      "currency": "PGK",
+      "callingCode": "+675",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PH",
+      "iso3": "PHL",
+      "name": "Philippines",
+      "region": "Asia",
+      "currency": "PHP",
+      "callingCode": "+63",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PK",
+      "iso3": "PAK",
+      "name": "Pakistan",
+      "region": "Asia",
+      "currency": "PKR",
+      "callingCode": "+92",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PL",
+      "iso3": "POL",
+      "name": "Poland",
+      "region": "Europe",
+      "currency": "PLN",
+      "callingCode": "+48",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "PR",
+      "iso3": "PRI",
+      "name": "Puerto Rico",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+1-787",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PS",
+      "iso3": "PSE",
+      "name": "Palestine",
+      "region": "Asia",
+      "currency": "ILS",
+      "callingCode": "+970",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PT",
+      "iso3": "PRT",
+      "name": "Portugal",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+351",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "PW",
+      "iso3": "PLW",
+      "name": "Palau",
+      "region": "Oceania",
+      "currency": "USD",
+      "callingCode": "+680",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PY",
+      "iso3": "PRY",
+      "name": "Paraguay",
+      "region": "Americas",
+      "currency": "PYG",
+      "callingCode": "+595",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "QA",
+      "iso3": "QAT",
+      "name": "Qatar",
+      "region": "Asia",
+      "currency": "QAR",
+      "callingCode": "+974",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "RO",
+      "iso3": "ROU",
+      "name": "Romania",
+      "region": "Europe",
+      "currency": "RON",
+      "callingCode": "+40",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "RS",
+      "iso3": "SRB",
+      "name": "Serbia",
+      "region": "Europe",
+      "currency": "RSD",
+      "callingCode": "+381",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "RU",
+      "iso3": "RUS",
+      "name": "Russia",
+      "region": "Europe",
+      "currency": "RUB",
+      "callingCode": "+7",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "RW",
+      "iso3": "RWA",
+      "name": "Rwanda",
+      "region": "Africa",
+      "currency": "RWF",
+      "callingCode": "+250",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SA",
+      "iso3": "SAU",
+      "name": "Saudi Arabia",
+      "region": "Asia",
+      "currency": "SAR",
+      "callingCode": "+966",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SB",
+      "iso3": "SLB",
+      "name": "Solomon Islands",
+      "region": "Oceania",
+      "currency": "SBD",
+      "callingCode": "+677",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SC",
+      "iso3": "SYC",
+      "name": "Seychelles",
+      "region": "Africa",
+      "currency": "SCR",
+      "callingCode": "+248",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SD",
+      "iso3": "SDN",
+      "name": "Sudan",
+      "region": "Africa",
+      "currency": "SDG",
+      "callingCode": "+249",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SE",
+      "iso3": "SWE",
+      "name": "Sweden",
+      "region": "Europe",
+      "currency": "SEK",
+      "callingCode": "+46",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "SG",
+      "iso3": "SGP",
+      "name": "Singapore",
+      "region": "Asia",
+      "currency": "SGD",
+      "callingCode": "+65",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SI",
+      "iso3": "SVN",
+      "name": "Slovenia",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+386",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "SK",
+      "iso3": "SVK",
+      "name": "Slovakia",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+421",
+      "eu": true,
+      "schengen": true
+    },
+    {
+      "iso2": "SL",
+      "iso3": "SLE",
+      "name": "Sierra Leone",
+      "region": "Africa",
+      "currency": "SLE",
+      "callingCode": "+232",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SM",
+      "iso3": "SMR",
+      "name": "San Marino",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+378",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SN",
+      "iso3": "SEN",
+      "name": "Senegal",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+221",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SO",
+      "iso3": "SOM",
+      "name": "Somalia",
+      "region": "Africa",
+      "currency": "SOS",
+      "callingCode": "+252",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SR",
+      "iso3": "SUR",
+      "name": "Suriname",
+      "region": "Americas",
+      "currency": "SRD",
+      "callingCode": "+597",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SS",
+      "iso3": "SSD",
+      "name": "South Sudan",
+      "region": "Africa",
+      "currency": "SSP",
+      "callingCode": "+211",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ST",
+      "iso3": "STP",
+      "name": "Sao Tome and Principe",
+      "region": "Africa",
+      "currency": "STN",
+      "callingCode": "+239",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SV",
+      "iso3": "SLV",
+      "name": "El Salvador",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+503",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SY",
+      "iso3": "SYR",
+      "name": "Syria",
+      "region": "Asia",
+      "currency": "SYP",
+      "callingCode": "+963",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "SZ",
+      "iso3": "SWZ",
+      "name": "Eswatini",
+      "region": "Africa",
+      "currency": "SZL",
+      "callingCode": "+268",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TC",
+      "iso3": "TCA",
+      "name": "Turks and Caicos Islands",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+1-649",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TD",
+      "iso3": "TCD",
+      "name": "Chad",
+      "region": "Africa",
+      "currency": "XAF",
+      "callingCode": "+235",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TG",
+      "iso3": "TGO",
+      "name": "Togo",
+      "region": "Africa",
+      "currency": "XOF",
+      "callingCode": "+228",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TH",
+      "iso3": "THA",
+      "name": "Thailand",
+      "region": "Asia",
+      "currency": "THB",
+      "callingCode": "+66",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TJ",
+      "iso3": "TJK",
+      "name": "Tajikistan",
+      "region": "Asia",
+      "currency": "TJS",
+      "callingCode": "+992",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TL",
+      "iso3": "TLS",
+      "name": "Timor-Leste",
+      "region": "Asia",
+      "currency": "USD",
+      "callingCode": "+670",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TM",
+      "iso3": "TKM",
+      "name": "Turkmenistan",
+      "region": "Asia",
+      "currency": "TMT",
+      "callingCode": "+993",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TN",
+      "iso3": "TUN",
+      "name": "Tunisia",
+      "region": "Africa",
+      "currency": "TND",
+      "callingCode": "+216",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TO",
+      "iso3": "TON",
+      "name": "Tonga",
+      "region": "Oceania",
+      "currency": "TOP",
+      "callingCode": "+676",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TR",
+      "iso3": "TUR",
+      "name": "Turkey",
+      "region": "Europe/Asia",
+      "currency": "TRY",
+      "callingCode": "+90",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TT",
+      "iso3": "TTO",
+      "name": "Trinidad and Tobago",
+      "region": "Americas",
+      "currency": "TTD",
+      "callingCode": "+1-868",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TV",
+      "iso3": "TUV",
+      "name": "Tuvalu",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+688",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TW",
+      "iso3": "TWN",
+      "name": "Taiwan",
+      "region": "Asia",
+      "currency": "TWD",
+      "callingCode": "+886",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TZ",
+      "iso3": "TZA",
+      "name": "Tanzania",
+      "region": "Africa",
+      "currency": "TZS",
+      "callingCode": "+255",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "UA",
+      "iso3": "UKR",
+      "name": "Ukraine",
+      "region": "Europe",
+      "currency": "UAH",
+      "callingCode": "+380",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "UG",
+      "iso3": "UGA",
+      "name": "Uganda",
+      "region": "Africa",
+      "currency": "UGX",
+      "callingCode": "+256",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "US",
+      "iso3": "USA",
+      "name": "United States",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+1",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "UY",
+      "iso3": "URY",
+      "name": "Uruguay",
+      "region": "Americas",
+      "currency": "UYU",
+      "callingCode": "+598",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "UZ",
+      "iso3": "UZB",
+      "name": "Uzbekistan",
+      "region": "Asia",
+      "currency": "UZS",
+      "callingCode": "+998",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "VA",
+      "iso3": "VAT",
+      "name": "Vatican City",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+39",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "VC",
+      "iso3": "VCT",
+      "name": "Saint Vincent and the Grenadines",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-784",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "VE",
+      "iso3": "VEN",
+      "name": "Venezuela",
+      "region": "Americas",
+      "currency": "VES",
+      "callingCode": "+58",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "VG",
+      "iso3": "VGB",
+      "name": "British Virgin Islands",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+1-284",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "VI",
+      "iso3": "VIR",
+      "name": "U.S. Virgin Islands",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+1-340",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "VN",
+      "iso3": "VNM",
+      "name": "Vietnam",
+      "region": "Asia",
+      "currency": "VND",
+      "callingCode": "+84",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "VU",
+      "iso3": "VUT",
+      "name": "Vanuatu",
+      "region": "Oceania",
+      "currency": "VUV",
+      "callingCode": "+678",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "WS",
+      "iso3": "WSM",
+      "name": "Samoa",
+      "region": "Oceania",
+      "currency": "WST",
+      "callingCode": "+685",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "XK",
+      "iso3": "XKX",
+      "name": "Kosovo",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+383",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "YE",
+      "iso3": "YEM",
+      "name": "Yemen",
+      "region": "Asia",
+      "currency": "YER",
+      "callingCode": "+967",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ZA",
+      "iso3": "ZAF",
+      "name": "South Africa",
+      "region": "Africa",
+      "currency": "ZAR",
+      "callingCode": "+27",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ZM",
+      "iso3": "ZMB",
+      "name": "Zambia",
+      "region": "Africa",
+      "currency": "ZMW",
+      "callingCode": "+260",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "ZW",
+      "iso3": "ZWE",
+      "name": "Zimbabwe",
+      "region": "Africa",
+      "currency": "ZWG",
+      "callingCode": "+263",
+      "eu": false,
+      "schengen": false
+    }
+  ]
+}

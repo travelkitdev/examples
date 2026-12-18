@@ -1,0 +1,168 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/iata-ssr-codes.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA SSR Codes (AIRIMP)",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "IATA Publications & Passenger Services Manuals (AIRIMP, reference specification — non-redistributed)",
+      "url": "https://www.iata.org/en/publications/manuals/"
+    }
+  ],
+  "description": "Standard IATA 4-letter Special Service Request (SSR) codes used in airline PNRs, NDC orders, and GDS messaging for mobility assistance, medical needs, pets, baggage, travel documents, and loyalty.",
+  "items": [
+    {
+      "code": "WCHR",
+      "name": "Wheelchair - Ramp",
+      "category": "mobility",
+      "description": "Passenger needs wheelchair for long distances between gate and aircraft, can ascend/descend stairs and walk to cabin seat."
+    },
+    {
+      "code": "WCHS",
+      "name": "Wheelchair - Steps",
+      "category": "mobility",
+      "description": "Passenger cannot ascend or descend aircraft stairs, requires wheelchair/lift to aircraft door, can walk to cabin seat."
+    },
+    {
+      "code": "WCHC",
+      "name": "Wheelchair - Cabin Seat",
+      "category": "mobility",
+      "description": "Passenger is completely immobile and requires assistance all the way to and from their cabin seat."
+    },
+    {
+      "code": "WCOB",
+      "name": "Wheelchair - On-Board",
+      "category": "mobility",
+      "description": "Passenger requires an on-board aisle wheelchair during the flight to access the lavatory."
+    },
+    {
+      "code": "BLND",
+      "name": "Blind or Visually Impaired Passenger",
+      "category": "accessibility",
+      "description": "Passenger is blind or has significant visual impairment; specify if travelling with a guide dog."
+    },
+    {
+      "code": "DEAF",
+      "name": "Deaf or Hearing Impaired Passenger",
+      "category": "accessibility",
+      "description": "Passenger is deaf or hard of hearing and may need visual or written safety and gate notifications."
+    },
+    {
+      "code": "DPNA",
+      "name": "Disabled Passenger with Intellectual or Developmental Disability",
+      "category": "accessibility",
+      "description": "Passenger with an intellectual or developmental disability needing airport or boarding assistance."
+    },
+    {
+      "code": "MEDA",
+      "name": "Medical Case",
+      "category": "medical",
+      "description": "Passenger has a medical condition requiring airline medical clearance (MEDIF) prior to travel."
+    },
+    {
+      "code": "OXYG",
+      "name": "Medical Oxygen",
+      "category": "medical",
+      "description": "Passenger requires supplemental oxygen on board (carrier-supplied or approved portable oxygen concentrator)."
+    },
+    {
+      "code": "PETC",
+      "name": "Pet in Cabin",
+      "category": "animals",
+      "description": "Live pet traveling inside an approved soft/hard carrier in the passenger cabin; requires advance carrier confirmation and weight/size compliance."
+    },
+    {
+      "code": "AVIH",
+      "name": "Animal in Hold",
+      "category": "animals",
+      "description": "Live animal traveling as checked baggage in the pressurized, temperature-controlled cargo hold."
+    },
+    {
+      "code": "SVAN",
+      "name": "Service Animal",
+      "category": "animals",
+      "description": "Trained service animal accompanying a passenger with a disability in the cabin."
+    },
+    {
+      "code": "UMNR",
+      "name": "Unaccompanied Minor",
+      "category": "passenger",
+      "description": "Child traveling alone under airline supervision; requires age documentation and drop-off/pick-up guardian details."
+    },
+    {
+      "code": "BSCT",
+      "name": "Bassinet / Carrycot / Baby Basket",
+      "category": "seating",
+      "description": "Request for an infant bassinet at a bulkhead seat; subject to aircraft equipment and infant weight/length limits."
+    },
+    {
+      "code": "EXST",
+      "name": "Extra Seat for Passenger Comfort",
+      "category": "seating",
+      "description": "Additional adjacent seat booked for personal comfort or medical needs of a passenger."
+    },
+    {
+      "code": "CBBG",
+      "name": "Cabin Baggage Occupying Seat",
+      "category": "baggage",
+      "description": "Fragile or bulky item (such as a musical instrument) occupying a purchased cabin seat."
+    },
+    {
+      "code": "BIKE",
+      "name": "Bicycle",
+      "category": "baggage",
+      "description": "Packed bicycle checked as special sports equipment."
+    },
+    {
+      "code": "SPEQ",
+      "name": "Sports Equipment",
+      "category": "baggage",
+      "description": "Checked sporting equipment such as skis, golf bags, surfboards, or diving gear."
+    },
+    {
+      "code": "DOCS",
+      "name": "Travel Document Information (APIS)",
+      "category": "documents",
+      "description": "Advance Passenger Information System primary travel document data (passport number, nationality, date of birth, expiry)."
+    },
+    {
+      "code": "DOCO",
+      "name": "Other Travel Document Information (Visa / Known Traveler)",
+      "category": "documents",
+      "description": "Supplementary travel document data such as visa details, redress number, or Known Traveler Number (KTN)."
+    },
+    {
+      "code": "DOCA",
+      "name": "Passenger Address Information (APIS)",
+      "category": "documents",
+      "description": "Destination or residence address required by border authorities (such as US CBP)."
+    },
+    {
+      "code": "FOID",
+      "name": "Form of Identification",
+      "category": "documents",
+      "description": "Passenger identification reference used for e-ticket validation or national ID verification."
+    },
+    {
+      "code": "FQTV",
+      "name": "Frequent Flyer Mileage Accrual",
+      "category": "loyalty",
+      "description": "Frequent flyer program code and membership number for mileage credit and elite tier benefits."
+    },
+    {
+      "code": "MAAS",
+      "name": "Meet and Assist",
+      "category": "assistance",
+      "description": "General airport meet-and-assist service (e.g. for elderly passengers, tight connections, or first-time flyers)."
+    },
+    {
+      "code": "LANG",
+      "name": "Language Assistance",
+      "category": "assistance",
+      "description": "Indicates the language(s) spoken by a passenger who does not speak the operating carrier's primary language."
+    }
+  ]
+}

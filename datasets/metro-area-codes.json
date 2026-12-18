@@ -1,0 +1,680 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/metro-area-codes.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA Metropolitan Area Codes (MAC) & GDS Pseudo-City Codes",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "IATA Airline and Location Code Search (verification reference only — non-redistributed)",
+      "url": "https://www.iata.org/en/publications/directories/code-search/"
+    },
+    {
+      "label": "OurAirports Public Domain Data",
+      "url": "https://ourairports.com/data/"
+    }
+  ],
+  "description": "Multi-airport metropolitan/city area codes mapped to their constituent commercial airports. Note: San Francisco Bay Area, Los Angeles Basin, and South Florida/Miami use primary IATA codes SFO, LAX, and MIA as metroCode; their Sabre/ITA multi-airport city (MAC) aliases QSF (which collides with IATA airport QSF in Sétif, Algeria), QLA, and QMI are recorded under gdsMultiAirportCode.",
+  "items": [
+    {
+      "metroCode": "LON",
+      "codeType": "IATA",
+      "city": "London",
+      "country": "GB",
+      "airports": [
+        {
+          "iata": "LHR",
+          "name": "London Heathrow Airport"
+        },
+        {
+          "iata": "LGW",
+          "name": "London Gatwick Airport"
+        },
+        {
+          "iata": "STN",
+          "name": "London Stansted Airport"
+        },
+        {
+          "iata": "LTN",
+          "name": "London Luton Airport"
+        },
+        {
+          "iata": "LCY",
+          "name": "London City Airport"
+        },
+        {
+          "iata": "SEN",
+          "name": "London Southend Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "NYC",
+      "codeType": "IATA",
+      "city": "New York",
+      "country": "US",
+      "airports": [
+        {
+          "iata": "JFK",
+          "name": "John F. Kennedy International Airport"
+        },
+        {
+          "iata": "EWR",
+          "name": "Newark Liberty International Airport"
+        },
+        {
+          "iata": "LGA",
+          "name": "LaGuardia Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "PAR",
+      "codeType": "IATA",
+      "city": "Paris",
+      "country": "FR",
+      "airports": [
+        {
+          "iata": "CDG",
+          "name": "Paris Charles de Gaulle Airport"
+        },
+        {
+          "iata": "ORY",
+          "name": "Paris Orly Airport"
+        },
+        {
+          "iata": "BVA",
+          "name": "Paris Beauvais-Tille Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "TYO",
+      "codeType": "IATA",
+      "city": "Tokyo",
+      "country": "JP",
+      "airports": [
+        {
+          "iata": "HND",
+          "name": "Tokyo Haneda Airport"
+        },
+        {
+          "iata": "NRT",
+          "name": "Narita International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "IST",
+      "codeType": "IATA",
+      "city": "Istanbul",
+      "country": "TR",
+      "airports": [
+        {
+          "iata": "IST",
+          "name": "Istanbul Airport"
+        },
+        {
+          "iata": "SAW",
+          "name": "Istanbul Sabiha Gokcen International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "MIL",
+      "codeType": "IATA",
+      "city": "Milan",
+      "country": "IT",
+      "airports": [
+        {
+          "iata": "MXP",
+          "name": "Milan Malpensa Airport"
+        },
+        {
+          "iata": "LIN",
+          "name": "Milan Linate Airport"
+        },
+        {
+          "iata": "BGY",
+          "name": "Milan Bergamo Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "ROM",
+      "codeType": "IATA",
+      "city": "Rome",
+      "country": "IT",
+      "airports": [
+        {
+          "iata": "FCO",
+          "name": "Leonardo da Vinci-Fiumicino Airport"
+        },
+        {
+          "iata": "CIA",
+          "name": "Rome Ciampino Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "WAS",
+      "codeType": "IATA",
+      "city": "Washington, D.C.",
+      "country": "US",
+      "airports": [
+        {
+          "iata": "IAD",
+          "name": "Washington Dulles International Airport"
+        },
+        {
+          "iata": "DCA",
+          "name": "Ronald Reagan Washington National Airport"
+        },
+        {
+          "iata": "BWI",
+          "name": "Baltimore/Washington International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "CHI",
+      "codeType": "IATA",
+      "city": "Chicago",
+      "country": "US",
+      "airports": [
+        {
+          "iata": "ORD",
+          "name": "Chicago O'Hare International Airport"
+        },
+        {
+          "iata": "MDW",
+          "name": "Chicago Midway International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "SFO",
+      "codeType": "IATA city / primary airport",
+      "gdsMultiAirportCode": "QSF",
+      "city": "San Francisco Bay Area",
+      "country": "US",
+      "notes": "Aligned with IATA primary airport/city code SFO. Sabre and ITA Matrix also support multi-airport city (MAC) code QSF (note: QSF is officially Ain Arnat Airport, Sétif, Algeria in IATA airport assignments).",
+      "airports": [
+        {
+          "iata": "SFO",
+          "name": "San Francisco International Airport"
+        },
+        {
+          "iata": "OAK",
+          "name": "San Francisco Bay Oakland International Airport"
+        },
+        {
+          "iata": "SJC",
+          "name": "San Jose Mineta International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "LAX",
+      "codeType": "IATA city / primary airport",
+      "gdsMultiAirportCode": "QLA",
+      "city": "Los Angeles Basin",
+      "country": "US",
+      "notes": "Aligned with IATA primary airport/city code LAX. Sabre and ITA Matrix also support multi-airport city (MAC) code QLA.",
+      "airports": [
+        {
+          "iata": "LAX",
+          "name": "Los Angeles International Airport"
+        },
+        {
+          "iata": "BUR",
+          "name": "Hollywood Burbank Airport"
+        },
+        {
+          "iata": "SNA",
+          "name": "John Wayne Airport"
+        },
+        {
+          "iata": "ONT",
+          "name": "Ontario International Airport"
+        },
+        {
+          "iata": "LGB",
+          "name": "Long Beach Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "OSA",
+      "codeType": "IATA",
+      "city": "Osaka",
+      "country": "JP",
+      "airports": [
+        {
+          "iata": "KIX",
+          "name": "Kansai International Airport"
+        },
+        {
+          "iata": "ITM",
+          "name": "Osaka Itami International Airport"
+        },
+        {
+          "iata": "UKB",
+          "name": "Kobe Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "SEL",
+      "codeType": "IATA",
+      "city": "Seoul",
+      "country": "KR",
+      "airports": [
+        {
+          "iata": "ICN",
+          "name": "Incheon International Airport"
+        },
+        {
+          "iata": "GMP",
+          "name": "Gimpo International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "BJS",
+      "codeType": "IATA",
+      "city": "Beijing",
+      "country": "CN",
+      "airports": [
+        {
+          "iata": "PEK",
+          "name": "Beijing Capital International Airport"
+        },
+        {
+          "iata": "PKX",
+          "name": "Beijing Daxing International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "SHA",
+      "codeType": "IATA",
+      "city": "Shanghai",
+      "country": "CN",
+      "airports": [
+        {
+          "iata": "PVG",
+          "name": "Shanghai Pudong International Airport"
+        },
+        {
+          "iata": "SHA",
+          "name": "Shanghai Hongqiao International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "RIO",
+      "codeType": "IATA",
+      "city": "Rio de Janeiro",
+      "country": "BR",
+      "airports": [
+        {
+          "iata": "GIG",
+          "name": "Rio de Janeiro/Galeao International Airport"
+        },
+        {
+          "iata": "SDU",
+          "name": "Santos Dumont Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "SAO",
+      "codeType": "IATA",
+      "city": "Sao Paulo",
+      "country": "BR",
+      "airports": [
+        {
+          "iata": "GRU",
+          "name": "Sao Paulo/Guarulhos International Airport"
+        },
+        {
+          "iata": "CGH",
+          "name": "Sao Paulo/Congonhas Airport"
+        },
+        {
+          "iata": "VCP",
+          "name": "Viracopos International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "BUE",
+      "codeType": "IATA",
+      "city": "Buenos Aires",
+      "country": "AR",
+      "airports": [
+        {
+          "iata": "EZE",
+          "name": "Ministro Pistarini International Airport (Ezeiza)"
+        },
+        {
+          "iata": "AEP",
+          "name": "Aeroparque Jorge Newbery"
+        }
+      ]
+    },
+    {
+      "metroCode": "MOW",
+      "codeType": "IATA",
+      "city": "Moscow",
+      "country": "RU",
+      "airports": [
+        {
+          "iata": "SVO",
+          "name": "Sheremetyevo International Airport"
+        },
+        {
+          "iata": "DME",
+          "name": "Domodedovo International Airport"
+        },
+        {
+          "iata": "VKO",
+          "name": "Vnukovo International Airport"
+        },
+        {
+          "iata": "ZIA",
+          "name": "Zhukovsky International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "STO",
+      "codeType": "IATA",
+      "city": "Stockholm",
+      "country": "SE",
+      "airports": [
+        {
+          "iata": "ARN",
+          "name": "Stockholm Arlanda Airport"
+        },
+        {
+          "iata": "BMA",
+          "name": "Stockholm Bromma Airport"
+        },
+        {
+          "iata": "NYO",
+          "name": "Stockholm Skavsta Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "YTO",
+      "codeType": "IATA",
+      "city": "Toronto",
+      "country": "CA",
+      "airports": [
+        {
+          "iata": "YYZ",
+          "name": "Toronto Pearson International Airport"
+        },
+        {
+          "iata": "YTZ",
+          "name": "Billy Bishop Toronto City Airport"
+        },
+        {
+          "iata": "YHM",
+          "name": "John C. Munro Hamilton International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "YMQ",
+      "codeType": "IATA",
+      "city": "Montreal",
+      "country": "CA",
+      "airports": [
+        {
+          "iata": "YUL",
+          "name": "Montreal-Trudeau International Airport"
+        },
+        {
+          "iata": "YHU",
+          "name": "Montreal Metropolitan Airport (Saint-Hubert)"
+        }
+      ]
+    },
+    {
+      "metroCode": "MEL",
+      "codeType": "IATA",
+      "city": "Melbourne",
+      "country": "AU",
+      "airports": [
+        {
+          "iata": "MEL",
+          "name": "Melbourne Airport (Tullamarine)"
+        },
+        {
+          "iata": "AVV",
+          "name": "Avalon Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "BKK",
+      "codeType": "IATA",
+      "city": "Bangkok",
+      "country": "TH",
+      "airports": [
+        {
+          "iata": "BKK",
+          "name": "Suvarnabhumi Airport"
+        },
+        {
+          "iata": "DMK",
+          "name": "Don Mueang International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "JKT",
+      "codeType": "IATA",
+      "city": "Jakarta",
+      "country": "ID",
+      "airports": [
+        {
+          "iata": "CGK",
+          "name": "Soekarno-Hatta International Airport"
+        },
+        {
+          "iata": "HLP",
+          "name": "Halim Perdanakusuma International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "KUL",
+      "codeType": "IATA",
+      "city": "Kuala Lumpur",
+      "country": "MY",
+      "airports": [
+        {
+          "iata": "KUL",
+          "name": "Kuala Lumpur International Airport"
+        },
+        {
+          "iata": "SZB",
+          "name": "Sultan Abdul Aziz Shah Airport (Subang)"
+        }
+      ]
+    },
+    {
+      "metroCode": "DXB",
+      "codeType": "IATA",
+      "city": "Dubai",
+      "country": "AE",
+      "airports": [
+        {
+          "iata": "DXB",
+          "name": "Dubai International Airport"
+        },
+        {
+          "iata": "DWC",
+          "name": "Al Maktoum International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "DFW",
+      "codeType": "IATA",
+      "city": "Dallas-Fort Worth",
+      "country": "US",
+      "airports": [
+        {
+          "iata": "DFW",
+          "name": "Dallas/Fort Worth International Airport"
+        },
+        {
+          "iata": "DAL",
+          "name": "Dallas Love Field"
+        }
+      ]
+    },
+    {
+      "metroCode": "HOU",
+      "codeType": "IATA",
+      "city": "Houston",
+      "country": "US",
+      "airports": [
+        {
+          "iata": "IAH",
+          "name": "George Bush Intercontinental Airport"
+        },
+        {
+          "iata": "HOU",
+          "name": "William P. Hobby Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "MIA",
+      "codeType": "IATA city / primary airport",
+      "gdsMultiAirportCode": "QMI",
+      "city": "South Florida / Miami",
+      "country": "US",
+      "notes": "Aligned with IATA primary airport/city code MIA. Sabre and ITA Matrix also support multi-airport city (MAC) code QMI.",
+      "airports": [
+        {
+          "iata": "MIA",
+          "name": "Miami International Airport"
+        },
+        {
+          "iata": "FLL",
+          "name": "Fort Lauderdale-Hollywood International Airport"
+        },
+        {
+          "iata": "PBI",
+          "name": "Palm Beach International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "BRU",
+      "codeType": "IATA",
+      "city": "Brussels",
+      "country": "BE",
+      "airports": [
+        {
+          "iata": "BRU",
+          "name": "Brussels Airport"
+        },
+        {
+          "iata": "CRL",
+          "name": "Brussels South Charleroi Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "GLA",
+      "codeType": "IATA",
+      "city": "Glasgow",
+      "country": "GB",
+      "airports": [
+        {
+          "iata": "GLA",
+          "name": "Glasgow Airport"
+        },
+        {
+          "iata": "PIK",
+          "name": "Glasgow Prestwick Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "OSL",
+      "codeType": "IATA",
+      "city": "Oslo",
+      "country": "NO",
+      "airports": [
+        {
+          "iata": "OSL",
+          "name": "Oslo Airport Gardermoen"
+        },
+        {
+          "iata": "TRF",
+          "name": "Sandefjord Airport Torp"
+        }
+      ]
+    },
+    {
+      "metroCode": "TPE",
+      "codeType": "IATA",
+      "city": "Taipei",
+      "country": "TW",
+      "airports": [
+        {
+          "iata": "TPE",
+          "name": "Taiwan Taoyuan International Airport"
+        },
+        {
+          "iata": "TSA",
+          "name": "Taipei Songshan Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "MEX",
+      "codeType": "IATA",
+      "city": "Mexico City",
+      "country": "MX",
+      "airports": [
+        {
+          "iata": "MEX",
+          "name": "Benito Juarez International Airport"
+        },
+        {
+          "iata": "NLU",
+          "name": "Felipe Angeles International Airport"
+        }
+      ]
+    },
+    {
+      "metroCode": "CTU",
+      "codeType": "IATA",
+      "city": "Chengdu",
+      "country": "CN",
+      "airports": [
+        {
+          "iata": "TFU",
+          "name": "Chengdu Tianfu International Airport"
+        },
+        {
+          "iata": "CTU",
+          "name": "Chengdu Shuangliu International Airport"
+        }
+      ]
+    }
+  ]
+}

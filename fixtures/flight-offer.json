@@ -1,0 +1,72 @@
+{
+  "id": "off_flt_ist_lhr_01",
+  "kind": "flight",
+  "seller": "provider:example-airline",
+  "price": {
+    "total": {
+      "amount": "212.50",
+      "currency": "EUR"
+    },
+    "base": {
+      "amount": "148.00",
+      "currency": "EUR"
+    },
+    "taxes": [
+      {
+        "description": "Taxes, fees and carrier-imposed charges",
+        "amount": {
+          "amount": "64.50",
+          "currency": "EUR"
+        },
+        "included": true
+      }
+    ]
+  },
+  "createdAt": "2026-12-12T10:00:00Z",
+  "expiresAt": "2026-12-12T10:30:00Z",
+  "cancellationPolicy": {
+    "refundable": false,
+    "penalties": []
+  },
+  "flight": {
+    "passengers": {
+      "adults": 1
+    },
+    "slices": [
+      {
+        "segments": [
+          {
+            "id": "seg_ist_lhr_1",
+            "marketingCarrier": "TK",
+            "flightNumber": "1985",
+            "departure": {
+              "airport": "IST",
+              "at": "2027-02-15T08:15:00+03:00"
+            },
+            "arrival": {
+              "airport": "LHR",
+              "terminal": "2",
+              "at": "2027-02-15T10:25:00+00:00"
+            },
+            "duration": "PT5H10M",
+            "cabin": "economy",
+            "bookingClass": "M"
+          }
+        ]
+      }
+    ],
+    "fareBrand": "EcoFly",
+    "baggage": [
+      {
+        "type": "carry-on",
+        "quantity": 1,
+        "maxWeightKg": 8
+      },
+      {
+        "type": "checked",
+        "quantity": 1,
+        "maxWeightKg": 23
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/cancellation-policies.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "TravelKit Normalized Cancellation Policy Taxonomy",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "OpenTravel Alliance Specifications",
+      "url": "https://opentravel.org/specifications/"
+    },
+    {
+      "label": "TravelKit v1 Cancellation Policy Schema",
+      "url": "https://travelkit.dev/schemas/v1/cancellation-policy.json"
+    }
+  ],
+  "description": "Normalized cancellation and refundability classification codes for flights, hotels and activities.",
+  "items": [
+    {
+      "code": "free_cancellation",
+      "name": "Free Cancellation",
+      "refundable": true,
+      "description": "100% refund if cancelled before the specified UTC/property-local deadline."
+    },
+    {
+      "code": "partial_refund",
+      "name": "Partial Refund / Tiered Penalty",
+      "refundable": true,
+      "description": "Refundable minus a fixed fee, percentage, or N nights penalty depending on cancellation window."
+    },
+    {
+      "code": "non_refundable",
+      "name": "Non-Refundable",
+      "refundable": false,
+      "description": "100% penalty applies immediately upon booking confirmation (except where statutory cooling-off rules apply)."
+    },
+    {
+      "code": "voucher_credit",
+      "name": "Voucher / Airline Credit Only",
+      "refundable": false,
+      "description": "No cash refund; value is retained as carrier/supplier travel credit subject to expiry."
+    },
+    {
+      "code": "changeable_with_fee",
+      "name": "Changeable with Fee",
+      "refundable": false,
+      "description": "Dates or itinerary may be modified for a change fee plus any fare/rate difference."
+    },
+    {
+      "code": "unknown",
+      "name": "Unknown / Check Supplier Rules",
+      "refundable": null,
+      "description": "Supplier did not return structured penalty rules; must surface raw text before confirmation."
+    }
+  ]
+}

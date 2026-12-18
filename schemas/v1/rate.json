@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/rate.json",
+  "title": "TravelKit Rate (v1)",
+  "type": "object",
+  "description": "A bookable price for one room type, stay dates and occupancy, with its board, payment and cancellation terms.",
+  "required": [
+    "id",
+    "hotelId",
+    "roomId",
+    "checkIn",
+    "checkOut",
+    "occupancy",
+    "price",
+    "cancellationPolicy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "hotelId": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "roomId": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "The rate plan's name at the source."
+    },
+    "checkIn": {
+      "$ref": "common.json#/$defs/Date"
+    },
+    "checkOut": {
+      "$ref": "common.json#/$defs/Date"
+    },
+    "occupancy": {
+      "type": "object",
+      "description": "The guests the price is for.",
+      "required": [
+        "adults"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "adults": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "childAges": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 17
+          },
+          "description": "Age of each child at check-in."
+        }
+      }
+    },
+    "board": {
+      "enum": [
+        "room-only",
+        "breakfast",
+        "half-board",
+        "full-board",
+        "all-inclusive"
+      ],
+      "description": "Meals included in the price."
+    },
+    "payment": {
+      "enum": [
+        "prepay",
+        "pay-at-property",
+        "deposit"
+      ],
+      "description": "When the traveller pays: in full at booking, at the property, or a deposit at booking and the rest later."
+    },
+    "price": {
+      "$ref": "common.json#/$defs/Price",
+      "description": "Total for the whole stay and occupancy."
+    },
+    "nightly": {
+      "type": "array",
+      "description": "Per-night prices, when the source breaks them down.",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "amount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "$ref": "common.json#/$defs/Date"
+          },
+          "amount": {
+            "$ref": "common.json#/$defs/Money"
+          }
+        }
+      }
+    },
+    "cancellationPolicy": {
+      "$ref": "cancellation-policy.json"
+    },
+    "expiresAt": {
+      "$ref": "common.json#/$defs/DateTime",
+      "description": "After this instant the price must be re-checked before booking."
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "id": "rt_5531",
+      "hotelId": "htl_8f2c1a",
+      "roomId": "rm_deluxe_sea",
+      "name": "Flexible, breakfast included",
+      "checkIn": "2026-12-12",
+      "checkOut": "2026-12-14",
+      "occupancy": {
+        "adults": 2,
+        "childAges": [
+          7
+        ]
+      },
+      "board": "breakfast",
+      "payment": "prepay",
+      "price": {
+        "total": {
+          "amount": "412.00",
+          "currency": "EUR"
+        },
+        "base": {
+          "amount": "380.00",
+          "currency": "EUR"
+        },
+        "taxes": [
+          {
+            "description": "VAT",
+            "amount": {
+              "amount": "32.00",
+              "currency": "EUR"
+            },
+            "included": true
+          },
+          {
+            "description": "Accommodation tax, payable at the property",
+            "amount": {
+              "amount": "8.00",
+              "currency": "EUR"
+            },
+            "included": false
+          }
+        ]
+      },
+      "nightly": [
+        {
+          "date": "2026-12-12",
+          "amount": {
+            "amount": "190.00",
+            "currency": "EUR"
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "amount": {
+            "amount": "190.00",
+            "currency": "EUR"
+          }
+        }
+      ],
+      "cancellationPolicy": {
+        "refundable": true,
+        "freeCancellationUntil": "2026-12-10T18:00:00+03:00",
+        "penalties": [
+          {
+            "from": "2026-12-10T18:00:00+03:00",
+            "charge": {
+              "type": "nights",
+              "nights": 1
+            }
+          }
+        ]
+      },
+      "expiresAt": "2026-11-26T12:30:00Z"
+    }
+  ]
+}

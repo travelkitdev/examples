@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/webhook-event.json",
+  "title": "TravelKit Webhook event (v1)",
+  "type": "object",
+  "description": "An asynchronous lifecycle notification delivered over webhooks for booking state transitions, flight schedule changes, operational disruptions, and payment or refund settlements.",
+  "required": [
+    "id",
+    "type",
+    "idempotencyKey",
+    "occurredAt",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "type": {
+      "enum": [
+        "booking.confirmed",
+        "booking.cancelled",
+        "booking.failed",
+        "booking.updated",
+        "flight.schedule_changed",
+        "flight.disrupted",
+        "payment.captured",
+        "payment.failed",
+        "refund.processed"
+      ],
+      "description": "Canonical dot-separated event type."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Stable deduplication key; consumers must treat repeated deliveries with the same key as idempotent."
+    },
+    "occurredAt": {
+      "$ref": "common.json#/$defs/DateTime",
+      "description": "Instant when the underlying domain event occurred."
+    },
+    "deliveredAt": {
+      "$ref": "common.json#/$defs/DateTime",
+      "description": "Instant when this webhook delivery attempt was dispatched."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Originating TravelKit provider id (`provider:<slug>`) or internal subsystem."
+    },
+    "bookingId": {
+      "$ref": "common.json#/$defs/Id",
+      "description": "Affected TravelKit booking identifier, when applicable."
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific structured data (e.g. updated Booking snapshot, previous vs. new schedule timestamps, disruption reason, or refund amount).",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_01JFDK9X2A4P",
+      "type": "flight.schedule_changed",
+      "idempotencyKey": "idem_bkg_20261126_01_sched_v2",
+      "occurredAt": "2026-12-01T14:22:05Z",
+      "deliveredAt": "2026-12-01T14:22:07Z",
+      "source": "provider:example-airline",
+      "bookingId": "bkg_20261126_01",
+      "references": [
+        {
+          "system": "provider:example-airline",
+          "value": "ABC123"
+        }
+      ],
+      "payload": {
+        "segmentId": "seg_1",
+        "previousDepartureAt": "2026-12-12T08:15:00+03:00",
+        "newDepartureAt": "2026-12-12T10:45:00+03:00",
+        "deltaMinutes": 150,
+        "requiresReconfirmation": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/cruise-ports-major.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "UN/LOCODE & Major Global Cruise Ports",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "UNECE UN/LOCODE Code List by Country and Territory",
+      "url": "https://unece.org/trade/cefact/unlocode-code-list-country-and-territory"
+    }
+  ],
+  "description": "Curated global cruise embarkation and marquee call ports with UN/LOCODE, nearest commercial airport IATA code, typical airport-to-port transfer times and berth type (docked vs tender).",
+  "items": [
+    {
+      "unlocode": "USMIA",
+      "name": "PortMiami",
+      "city": "Miami",
+      "country": "US",
+      "region": "Caribbean",
+      "nearestAirportIata": "MIA",
+      "airportTransferMinutes": 20,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "USPEF",
+      "name": "Port Everglades",
+      "city": "Fort Lauderdale",
+      "country": "US",
+      "region": "Caribbean",
+      "nearestAirportIata": "FLL",
+      "airportTransferMinutes": 15,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "USPCV",
+      "name": "Port Canaveral",
+      "city": "Cape Canaveral",
+      "country": "US",
+      "region": "Caribbean",
+      "nearestAirportIata": "MCO",
+      "airportTransferMinutes": 50,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "USGLS",
+      "name": "Port of Galveston",
+      "city": "Galveston",
+      "country": "US",
+      "region": "Caribbean",
+      "nearestAirportIata": "HOU",
+      "airportTransferMinutes": 55,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "USSEA",
+      "name": "Port of Seattle (Bell St / Smith Cove)",
+      "city": "Seattle",
+      "country": "US",
+      "region": "Alaska",
+      "nearestAirportIata": "SEA",
+      "airportTransferMinutes": 30,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "CAVAN",
+      "name": "Canada Place",
+      "city": "Vancouver",
+      "country": "CA",
+      "region": "Alaska",
+      "nearestAirportIata": "YVR",
+      "airportTransferMinutes": 30,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "PRSJU",
+      "name": "Port of San Juan",
+      "city": "San Juan",
+      "country": "PR",
+      "region": "Caribbean",
+      "nearestAirportIata": "SJU",
+      "airportTransferMinutes": 20,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "MXCZM",
+      "name": "Cozumel Cruise Terminals",
+      "city": "Cozumel",
+      "country": "MX",
+      "region": "Caribbean",
+      "nearestAirportIata": "CZM",
+      "airportTransferMinutes": 15,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "BSNAS",
+      "name": "Nassau Cruise Port",
+      "city": "Nassau",
+      "country": "BS",
+      "region": "Caribbean",
+      "nearestAirportIata": "NAS",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "KYGEC",
+      "name": "George Town",
+      "city": "Grand Cayman",
+      "country": "KY",
+      "region": "Caribbean",
+      "nearestAirportIata": "GCM",
+      "airportTransferMinutes": 15,
+      "berthType": "tender"
+    },
+    {
+      "unlocode": "ESBCN",
+      "name": "Port de Barcelona",
+      "city": "Barcelona",
+      "country": "ES",
+      "region": "Mediterranean",
+      "nearestAirportIata": "BCN",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "ITCVV",
+      "name": "Port of Civitavecchia (Rome)",
+      "city": "Civitavecchia",
+      "country": "IT",
+      "region": "Mediterranean",
+      "nearestAirportIata": "FCO",
+      "airportTransferMinutes": 55,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "ITGOA",
+      "name": "Stazioni Marittime Genoa",
+      "city": "Genoa",
+      "country": "IT",
+      "region": "Mediterranean",
+      "nearestAirportIata": "GOA",
+      "airportTransferMinutes": 20,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "ITNAP",
+      "name": "Molo Beverello / Stazione Marittima",
+      "city": "Naples",
+      "country": "IT",
+      "region": "Mediterranean",
+      "nearestAirportIata": "NAP",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "ITTRS",
+      "name": "Port of Trieste",
+      "city": "Trieste",
+      "country": "IT",
+      "region": "Mediterranean",
+      "nearestAirportIata": "TRS",
+      "airportTransferMinutes": 45,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "FRMRS",
+      "name": "Marseille Provence Cruise Terminal",
+      "city": "Marseille",
+      "country": "FR",
+      "region": "Mediterranean",
+      "nearestAirportIata": "MRS",
+      "airportTransferMinutes": 30,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "GRPIR",
+      "name": "Port of Piraeus (Athens)",
+      "city": "Piraeus",
+      "country": "GR",
+      "region": "Mediterranean",
+      "nearestAirportIata": "ATH",
+      "airportTransferMinutes": 50,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "GRJTR",
+      "name": "Santorini (Fira / Athinios)",
+      "city": "Santorini",
+      "country": "GR",
+      "region": "Mediterranean",
+      "nearestAirportIata": "JTR",
+      "airportTransferMinutes": 20,
+      "berthType": "tender"
+    },
+    {
+      "unlocode": "GRJMK",
+      "name": "Mykonos New / Old Port",
+      "city": "Mykonos",
+      "country": "GR",
+      "region": "Mediterranean",
+      "nearestAirportIata": "JMK",
+      "airportTransferMinutes": 15,
+      "berthType": "mixed"
+    },
+    {
+      "unlocode": "TRIST",
+      "name": "Galataport Istanbul",
+      "city": "Istanbul",
+      "country": "TR",
+      "region": "Mediterranean",
+      "nearestAirportIata": "IST",
+      "airportTransferMinutes": 50,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "TRKUS",
+      "name": "Ege Port Kusadasi (Ephesus)",
+      "city": "Kusadasi",
+      "country": "TR",
+      "region": "Mediterranean",
+      "nearestAirportIata": "ADB",
+      "airportTransferMinutes": 75,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "HRDBV",
+      "name": "Port of Gruz / Old Town",
+      "city": "Dubrovnik",
+      "country": "HR",
+      "region": "Mediterranean",
+      "nearestAirportIata": "DBV",
+      "airportTransferMinutes": 30,
+      "berthType": "mixed"
+    },
+    {
+      "unlocode": "MTMLA",
+      "name": "Valletta Cruise Port",
+      "city": "Valletta",
+      "country": "MT",
+      "region": "Mediterranean",
+      "nearestAirportIata": "MLA",
+      "airportTransferMinutes": 20,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "PTLIS",
+      "name": "Lisbon Cruise Terminal",
+      "city": "Lisbon",
+      "country": "PT",
+      "region": "Atlantic",
+      "nearestAirportIata": "LIS",
+      "airportTransferMinutes": 20,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "GBSOU",
+      "name": "Port of Southampton",
+      "city": "Southampton",
+      "country": "GB",
+      "region": "Northern Europe",
+      "nearestAirportIata": "SOU",
+      "airportTransferMinutes": 15,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "DKCPH",
+      "name": "Oceankaj / Langelinie",
+      "city": "Copenhagen",
+      "country": "DK",
+      "region": "Northern Europe",
+      "nearestAirportIata": "CPH",
+      "airportTransferMinutes": 30,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "NLAMS",
+      "name": "Passenger Terminal Amsterdam",
+      "city": "Amsterdam",
+      "country": "NL",
+      "region": "Northern Europe",
+      "nearestAirportIata": "AMS",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "NOBGO",
+      "name": "Port of Bergen",
+      "city": "Bergen",
+      "country": "NO",
+      "region": "Northern Europe",
+      "nearestAirportIata": "BGO",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "ISREK",
+      "name": "Skarfabakki Cruise Terminal",
+      "city": "Reykjavik",
+      "country": "IS",
+      "region": "Northern Europe",
+      "nearestAirportIata": "KEF",
+      "airportTransferMinutes": 50,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "AEDXB",
+      "name": "Dubai Harbour / Port Rashid",
+      "city": "Dubai",
+      "country": "AE",
+      "region": "Middle East",
+      "nearestAirportIata": "DXB",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "QADOH",
+      "name": "Doha Grand Cruise Terminal",
+      "city": "Doha",
+      "country": "QA",
+      "region": "Middle East",
+      "nearestAirportIata": "DOH",
+      "airportTransferMinutes": 20,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "SGSIN",
+      "name": "Marina Bay Cruise Centre Singapore",
+      "city": "Singapore",
+      "country": "SG",
+      "region": "Asia",
+      "nearestAirportIata": "SIN",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "JPYOK",
+      "name": "Osanbashi / Daikoku Yokohama (Tokyo)",
+      "city": "Yokohama",
+      "country": "JP",
+      "region": "Asia",
+      "nearestAirportIata": "HND",
+      "airportTransferMinutes": 35,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "HKHKG",
+      "name": "Kai Tak / Ocean Terminal",
+      "city": "Hong Kong",
+      "country": "HK",
+      "region": "Asia",
+      "nearestAirportIata": "HKG",
+      "airportTransferMinutes": 40,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "AUSYD",
+      "name": "Overseas Passenger Terminal (Circular Quay)",
+      "city": "Sydney",
+      "country": "AU",
+      "region": "Oceania",
+      "nearestAirportIata": "SYD",
+      "airportTransferMinutes": 25,
+      "berthType": "docked"
+    },
+    {
+      "unlocode": "NZAKL",
+      "name": "Queens Wharf / Princes Wharf",
+      "city": "Auckland",
+      "country": "NZ",
+      "region": "Oceania",
+      "nearestAirportIata": "AKL",
+      "airportTransferMinutes": 35,
+      "berthType": "docked"
+    }
+  ]
+}

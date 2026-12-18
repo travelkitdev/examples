@@ -1,0 +1,135 @@
+{
+  "id": "off_htl_bcn_01",
+  "kind": "hotel",
+  "seller": "provider:example-bedbank",
+  "price": {
+    "total": {
+      "amount": "495.00",
+      "currency": "EUR"
+    },
+    "base": {
+      "amount": "450.00",
+      "currency": "EUR"
+    },
+    "taxes": [
+      {
+        "description": "VAT (included)",
+        "amount": {
+          "amount": "45.00",
+          "currency": "EUR"
+        },
+        "included": true
+      },
+      {
+        "description": "Barcelona City Tourist Tax, payable at property",
+        "amount": {
+          "amount": "19.80",
+          "currency": "EUR"
+        },
+        "included": false
+      }
+    ]
+  },
+  "createdAt": "2026-12-12T10:00:00Z",
+  "expiresAt": "2026-12-12T10:30:00Z",
+  "cancellationPolicy": {
+    "refundable": true,
+    "freeCancellationUntil": "2027-03-08T22:59:59Z",
+    "penalties": [
+      {
+        "from": "2027-03-08T22:59:59Z",
+        "charge": {
+          "type": "nights",
+          "nights": 1
+        }
+      }
+    ]
+  },
+  "hotel": {
+    "hotel": {
+      "id": "htl_bcn_eixample_01",
+      "name": "Example Eixample Hotel",
+      "address": {
+        "lines": ["Carrer d'Arago 100"],
+        "city": "Barcelona",
+        "postalCode": "08015",
+        "countryCode": "ES"
+      },
+      "timeZone": "Europe/Madrid",
+      "rating": {
+        "value": 4,
+        "max": 5,
+        "system": "provider:example-bedbank"
+      }
+    },
+    "room": {
+      "id": "rm_sup_dbl",
+      "hotelId": "htl_bcn_eixample_01",
+      "name": "Superior Double Room",
+      "beds": [
+        {
+          "type": "double",
+          "count": 1
+        }
+      ],
+      "occupancy": {
+        "maxGuests": 2,
+        "maxAdults": 2
+      }
+    },
+    "rate": {
+      "id": "rt_bcn_bb_01",
+      "hotelId": "htl_bcn_eixample_01",
+      "roomId": "rm_sup_dbl",
+      "name": "Flexible, breakfast included",
+      "checkIn": "2027-03-10",
+      "checkOut": "2027-03-13",
+      "occupancy": {
+        "adults": 2
+      },
+      "board": "breakfast",
+      "payment": "prepay",
+      "price": {
+        "total": {
+          "amount": "495.00",
+          "currency": "EUR"
+        },
+        "base": {
+          "amount": "450.00",
+          "currency": "EUR"
+        },
+        "taxes": [
+          {
+            "description": "VAT (included)",
+            "amount": {
+              "amount": "45.00",
+              "currency": "EUR"
+            },
+            "included": true
+          },
+          {
+            "description": "Barcelona City Tourist Tax, payable at property",
+            "amount": {
+              "amount": "19.80",
+              "currency": "EUR"
+            },
+            "included": false
+          }
+        ]
+      },
+      "cancellationPolicy": {
+        "refundable": true,
+        "freeCancellationUntil": "2027-03-08T22:59:59Z",
+        "penalties": [
+          {
+            "from": "2027-03-08T22:59:59Z",
+            "charge": {
+              "type": "nights",
+              "nights": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

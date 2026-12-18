@@ -1,0 +1,198 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/property-types.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-17",
+  "standard": "OpenTravel Alliance (OTA 2014B) PCT — Property Class Type",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "OpenTravel Alliance Specifications & Code Lists (PCT)",
+      "url": "https://opentravel.org/specifications/"
+    },
+    {
+      "label": "Booking.com Connectivity Docs — Implemented OTA 2014B PCT Code Table",
+      "url": "https://developers.booking.com/connectivity/docs/codes-pct"
+    }
+  ],
+  "description": "Normalized accommodation property types mapped to verified standard OpenTravel (OTA 2014B) PCT codes and common OTA/metasearch aliases for hotel mapping and search filtering. Property types without a direct standard OTA PCT code (handled via supplier-specific extensions such as Booking.com 5000+ codes) set otaPct to null.",
+  "items": [
+    {
+      "code": "HOTEL",
+      "otaPct": "20",
+      "name": "Hotel",
+      "category": "traditional",
+      "typicalMinStay": 1,
+      "aliases": ["Full-Service Hotel", "City Hotel"]
+    },
+    {
+      "code": "RESORT",
+      "otaPct": "30",
+      "name": "Resort",
+      "category": "leisure",
+      "typicalMinStay": 2,
+      "aliases": ["Beach Resort", "Ski Resort", "Spa Resort"]
+    },
+    {
+      "code": "BOUTIQUE_HOTEL",
+      "otaPct": "45",
+      "name": "Boutique Hotel",
+      "category": "traditional",
+      "typicalMinStay": 1,
+      "aliases": ["Design Hotel", "Lifestyle Hotel"]
+    },
+    {
+      "code": "APARTHOTEL",
+      "otaPct": null,
+      "name": "Aparthotel",
+      "category": "extended-stay",
+      "typicalMinStay": 1,
+      "aliases": ["Suite Hotel", "Condo Hotel", "Apart-Hotel"]
+    },
+    {
+      "code": "SERVICED_APARTMENT",
+      "otaPct": "3",
+      "name": "Serviced Apartment",
+      "category": "vacation-rental",
+      "typicalMinStay": 2,
+      "aliases": ["Apartment", "Flat", "Residence"]
+    },
+    {
+      "code": "HOSTEL",
+      "otaPct": "19",
+      "name": "Hostel",
+      "category": "budget",
+      "typicalMinStay": 1,
+      "aliases": ["Youth Hostel", "Backpacker Hostel", "Poshtel"]
+    },
+    {
+      "code": "BED_AND_BREAKFAST",
+      "otaPct": "4",
+      "name": "Bed & Breakfast",
+      "category": "boutique",
+      "typicalMinStay": 1,
+      "aliases": ["B&B", "Pension", "Pansiyon"]
+    },
+    {
+      "code": "GUEST_HOUSE",
+      "otaPct": "16",
+      "name": "Guest House",
+      "category": "boutique",
+      "typicalMinStay": 1,
+      "aliases": ["Guesthouse", "Inn", "Gasthaus"]
+    },
+    {
+      "code": "VILLA",
+      "otaPct": "35",
+      "name": "Villa",
+      "category": "vacation-rental",
+      "typicalMinStay": 3,
+      "aliases": ["Private Villa", "Holiday Villa"]
+    },
+    {
+      "code": "MOTEL",
+      "otaPct": "27",
+      "name": "Motel",
+      "category": "budget",
+      "typicalMinStay": 1,
+      "aliases": ["Motor Inn", "Roadside Lodge"]
+    },
+    {
+      "code": "LODGE",
+      "otaPct": "22",
+      "name": "Lodge",
+      "category": "nature",
+      "typicalMinStay": 2,
+      "aliases": ["Safari Lodge", "Eco Lodge", "Mountain Lodge"]
+    },
+    {
+      "code": "CHALET",
+      "otaPct": "7",
+      "name": "Chalet",
+      "category": "vacation-rental",
+      "typicalMinStay": 3,
+      "aliases": ["Ski Chalet", "Alpine Chalet"]
+    },
+    {
+      "code": "COTTAGE",
+      "otaPct": null,
+      "name": "Cottage",
+      "category": "vacation-rental",
+      "typicalMinStay": 2,
+      "aliases": ["Holiday Cottage", "Bungalow"]
+    },
+    {
+      "code": "CABIN",
+      "otaPct": "5",
+      "name": "Cabin",
+      "category": "nature",
+      "typicalMinStay": 2,
+      "aliases": ["Log Cabin", "A-Frame"]
+    },
+    {
+      "code": "GLAMPING",
+      "otaPct": "33",
+      "name": "Glamping / Luxury Tent",
+      "category": "nature",
+      "typicalMinStay": 1,
+      "aliases": ["Tented Camp", "Yurt", "Dome"]
+    },
+    {
+      "code": "CAMPGROUND",
+      "otaPct": "6",
+      "name": "Campground / RV Park",
+      "category": "nature",
+      "typicalMinStay": 1,
+      "aliases": ["Campsite", "Caravan Park"]
+    },
+    {
+      "code": "RYOKAN",
+      "otaPct": null,
+      "name": "Ryokan",
+      "category": "cultural",
+      "typicalMinStay": 1,
+      "aliases": ["Japanese Inn", "Onsen Ryokan"]
+    },
+    {
+      "code": "RIAD",
+      "otaPct": null,
+      "name": "Riad",
+      "category": "cultural",
+      "typicalMinStay": 1,
+      "aliases": ["Moroccan Courtyard House", "Dar"]
+    },
+    {
+      "code": "CAPSULE_HOTEL",
+      "otaPct": null,
+      "name": "Capsule Hotel",
+      "category": "budget",
+      "typicalMinStay": 1,
+      "aliases": ["Pod Hotel", "Sleep Pod"]
+    },
+    {
+      "code": "EXTENDED_STAY",
+      "otaPct": null,
+      "name": "Extended Stay Hotel",
+      "category": "extended-stay",
+      "typicalMinStay": 5,
+      "aliases": ["Long-Stay Hotel", "Corporate Housing"]
+    },
+    {
+      "code": "HOLIDAY_PARK",
+      "otaPct": null,
+      "name": "Holiday Park",
+      "category": "leisure",
+      "typicalMinStay": 2,
+      "aliases": ["Holiday Village", "Tatil Koyu"]
+    },
+    {
+      "code": "BOAT_HOUSEBOAT",
+      "otaPct": "44",
+      "name": "Boat / Houseboat",
+      "category": "specialty",
+      "typicalMinStay": 1,
+      "aliases": ["Gulet", "Yacht Stay", "Floating Hotel"]
+    }
+  ]
+}

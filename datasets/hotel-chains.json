@@ -1,0 +1,267 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/hotel-chains.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "GDS 2-Letter Hotel Chain Codes (HEDNA / Sabre / Amadeus / Travelport)",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "HEDNA Hospitality Distribution Standards",
+      "url": "https://www.hedna.org/"
+    },
+    {
+      "label": "OpenTravel Alliance Specifications",
+      "url": "https://opentravel.org/specifications/"
+    }
+  ],
+  "description": "Major global distribution system (GDS) 2-letter hotel brand and master chain codes mapped to their brand name and parent hospitality group.",
+  "items": [
+    {
+      "code": "MC",
+      "name": "Marriott Hotels & Resorts",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "CY",
+      "name": "Courtyard by Marriott",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "FN",
+      "name": "Fairfield by Marriott",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "SI",
+      "name": "Sheraton Hotels & Resorts",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "WI",
+      "name": "Westin Hotels & Resorts",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "RZ",
+      "name": "The Ritz-Carlton",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "WH",
+      "name": "W Hotels",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "AL",
+      "name": "Aloft Hotels",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "MD",
+      "name": "Le Meridien",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "XR",
+      "name": "St. Regis Hotels & Resorts",
+      "parentGroup": "Marriott International"
+    },
+    {
+      "code": "HH",
+      "name": "Hilton Hotels & Resorts",
+      "parentGroup": "Hilton Worldwide"
+    },
+    {
+      "code": "DT",
+      "name": "DoubleTree by Hilton",
+      "parentGroup": "Hilton Worldwide"
+    },
+    {
+      "code": "ES",
+      "name": "Embassy Suites by Hilton",
+      "parentGroup": "Hilton Worldwide"
+    },
+    {
+      "code": "GI",
+      "name": "Hilton Garden Inn",
+      "parentGroup": "Hilton Worldwide"
+    },
+    {
+      "code": "HX",
+      "name": "Hampton by Hilton",
+      "parentGroup": "Hilton Worldwide"
+    },
+    {
+      "code": "WA",
+      "name": "Waldorf Astoria Hotels & Resorts",
+      "parentGroup": "Hilton Worldwide"
+    },
+    {
+      "code": "CN",
+      "name": "Conrad Hotels & Resorts",
+      "parentGroup": "Hilton Worldwide"
+    },
+    {
+      "code": "HI",
+      "name": "Holiday Inn",
+      "parentGroup": "IHG Hotels & Resorts"
+    },
+    {
+      "code": "EX",
+      "name": "Holiday Inn Express",
+      "parentGroup": "IHG Hotels & Resorts"
+    },
+    {
+      "code": "IC",
+      "name": "InterContinental Hotels & Resorts",
+      "parentGroup": "IHG Hotels & Resorts"
+    },
+    {
+      "code": "CP",
+      "name": "Crowne Plaza Hotels & Resorts",
+      "parentGroup": "IHG Hotels & Resorts"
+    },
+    {
+      "code": "IN",
+      "name": "Hotel Indigo",
+      "parentGroup": "IHG Hotels & Resorts"
+    },
+    {
+      "code": "YZ",
+      "name": "Staybridge Suites",
+      "parentGroup": "IHG Hotels & Resorts"
+    },
+    {
+      "code": "KI",
+      "name": "Kimpton Hotels & Restaurants",
+      "parentGroup": "IHG Hotels & Resorts"
+    },
+    {
+      "code": "HY",
+      "name": "Hyatt Hotels & Resorts",
+      "parentGroup": "Hyatt Hotels Corporation"
+    },
+    {
+      "code": "RT",
+      "name": "Accor (Master Chain)",
+      "parentGroup": "Accor"
+    },
+    {
+      "code": "FA",
+      "name": "Fairmont Hotels & Resorts",
+      "parentGroup": "Accor"
+    },
+    {
+      "code": "SB",
+      "name": "Sofitel Hotels & Resorts",
+      "parentGroup": "Accor"
+    },
+    {
+      "code": "IB",
+      "name": "ibis",
+      "parentGroup": "Accor"
+    },
+    {
+      "code": "NV",
+      "name": "Novotel",
+      "parentGroup": "Accor"
+    },
+    {
+      "code": "BW",
+      "name": "Best Western Hotels & Resorts",
+      "parentGroup": "BWH Hotels"
+    },
+    {
+      "code": "CI",
+      "name": "Comfort Inn",
+      "parentGroup": "Choice Hotels International"
+    },
+    {
+      "code": "CZ",
+      "name": "Comfort Suites",
+      "parentGroup": "Choice Hotels International"
+    },
+    {
+      "code": "QI",
+      "name": "Quality Inn",
+      "parentGroup": "Choice Hotels International"
+    },
+    {
+      "code": "CC",
+      "name": "Clarion",
+      "parentGroup": "Choice Hotels International"
+    },
+    {
+      "code": "WY",
+      "name": "Wyndham Hotels & Resorts",
+      "parentGroup": "Wyndham Hotels & Resorts"
+    },
+    {
+      "code": "RA",
+      "name": "Ramada by Wyndham",
+      "parentGroup": "Wyndham Hotels & Resorts"
+    },
+    {
+      "code": "DI",
+      "name": "Days Inn by Wyndham",
+      "parentGroup": "Wyndham Hotels & Resorts"
+    },
+    {
+      "code": "TL",
+      "name": "Travelodge by Wyndham",
+      "parentGroup": "Wyndham Hotels & Resorts"
+    },
+    {
+      "code": "RD",
+      "name": "Radisson Hotels",
+      "parentGroup": "Radisson Hotel Group / Choice Hotels Americas"
+    },
+    {
+      "code": "NH",
+      "name": "NH Hotels & Resorts",
+      "parentGroup": "Minor Hotels"
+    },
+    {
+      "code": "ME",
+      "name": "Melia Hotels International",
+      "parentGroup": "Melia Hotels International"
+    },
+    {
+      "code": "SC",
+      "name": "Scandic Hotels",
+      "parentGroup": "Scandic Hotels Group"
+    },
+    {
+      "code": "FS",
+      "name": "Four Seasons Hotels and Resorts",
+      "parentGroup": "Four Seasons Hotels and Resorts"
+    },
+    {
+      "code": "MO",
+      "name": "Mandarin Oriental Hotel Group",
+      "parentGroup": "Mandarin Oriental Hotel Group"
+    },
+    {
+      "code": "SL",
+      "name": "Shangri-La Hotels and Resorts",
+      "parentGroup": "Shangri-La Group"
+    },
+    {
+      "code": "OB",
+      "name": "Oberoi Hotels & Resorts",
+      "parentGroup": "The Oberoi Group"
+    },
+    {
+      "code": "PH",
+      "name": "Preferred Hotels & Resorts",
+      "parentGroup": "Preferred Travel Group"
+    },
+    {
+      "code": "LX",
+      "name": "Small Luxury Hotels of the World",
+      "parentGroup": "Small Luxury Hotels of the World"
+    }
+  ]
+}

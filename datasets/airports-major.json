@@ -1,0 +1,746 @@
+{
+  "$id": "https://travelkit.dev/datasets/v1/airports-major.json",
+  "license": "CC-BY-4.0",
+  "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
+  "schemaVersion": "1.0.0",
+  "lastVerified": "2026-12-15",
+  "standard": "IATA / ICAO / IANA Time Zone Database",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "sources": [
+    {
+      "label": "OurAirports Public Domain Data",
+      "url": "https://ourairports.com/data/"
+    },
+    {
+      "label": "IANA Time Zone Database",
+      "url": "https://www.iana.org/time-zones"
+    },
+    {
+      "label": "IATA Airline and Location Code Search (verification reference only — non-redistributed)",
+      "url": "https://www.iata.org/en/publications/directories/code-search/"
+    }
+  ],
+  "description": "Curated global major hub & high-traffic tourism airports with IATA, ICAO, metro city code, country (ISO 3166-1 alpha-2) and IANA timezone. For full 70,000+ airport coverage, see OurAirports at https://travelkit.dev/datasets/ourairports.",
+  "items": [
+    {
+      "iata": "IST",
+      "icao": "LTFM",
+      "name": "Istanbul Airport",
+      "city": "Istanbul",
+      "metroCode": "IST",
+      "country": "TR",
+      "timezone": "Europe/Istanbul"
+    },
+    {
+      "iata": "SAW",
+      "icao": "LTFJ",
+      "name": "Istanbul Sabiha Gokcen International Airport",
+      "city": "Istanbul",
+      "metroCode": "IST",
+      "country": "TR",
+      "timezone": "Europe/Istanbul"
+    },
+    {
+      "iata": "AYT",
+      "icao": "LTAI",
+      "name": "Antalya Airport",
+      "city": "Antalya",
+      "metroCode": "AYT",
+      "country": "TR",
+      "timezone": "Europe/Istanbul"
+    },
+    {
+      "iata": "ADB",
+      "icao": "LTBJ",
+      "name": "Izmir Adnan Menderes Airport",
+      "city": "Izmir",
+      "metroCode": null,
+      "country": "TR",
+      "timezone": "Europe/Istanbul"
+    },
+    {
+      "iata": "ESB",
+      "icao": "LTAC",
+      "name": "Ankara Esenboga Airport",
+      "city": "Ankara",
+      "metroCode": null,
+      "country": "TR",
+      "timezone": "Europe/Istanbul"
+    },
+    {
+      "iata": "LHR",
+      "icao": "EGLL",
+      "name": "London Heathrow Airport",
+      "city": "London",
+      "metroCode": "LON",
+      "country": "GB",
+      "timezone": "Europe/London"
+    },
+    {
+      "iata": "LGW",
+      "icao": "EGKK",
+      "name": "London Gatwick Airport",
+      "city": "London",
+      "metroCode": "LON",
+      "country": "GB",
+      "timezone": "Europe/London"
+    },
+    {
+      "iata": "STN",
+      "icao": "EGSS",
+      "name": "London Stansted Airport",
+      "city": "London",
+      "metroCode": "LON",
+      "country": "GB",
+      "timezone": "Europe/London"
+    },
+    {
+      "iata": "CDG",
+      "icao": "LFPG",
+      "name": "Paris Charles de Gaulle Airport",
+      "city": "Paris",
+      "metroCode": "PAR",
+      "country": "FR",
+      "timezone": "Europe/Paris"
+    },
+    {
+      "iata": "ORY",
+      "icao": "LFPO",
+      "name": "Paris Orly Airport",
+      "city": "Paris",
+      "metroCode": "PAR",
+      "country": "FR",
+      "timezone": "Europe/Paris"
+    },
+    {
+      "iata": "AMS",
+      "icao": "EHAM",
+      "name": "Amsterdam Airport Schiphol",
+      "city": "Amsterdam",
+      "metroCode": "AMS",
+      "country": "NL",
+      "timezone": "Europe/Amsterdam"
+    },
+    {
+      "iata": "FRA",
+      "icao": "EDDF",
+      "name": "Frankfurt Airport",
+      "city": "Frankfurt",
+      "metroCode": "FRA",
+      "country": "DE",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "iata": "MUC",
+      "icao": "EDDM",
+      "name": "Munich Airport",
+      "city": "Munich",
+      "metroCode": "MUC",
+      "country": "DE",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "iata": "BER",
+      "icao": "EDDB",
+      "name": "Berlin Brandenburg Airport",
+      "city": "Berlin",
+      "metroCode": "BER",
+      "country": "DE",
+      "timezone": "Europe/Berlin"
+    },
+    {
+      "iata": "MAD",
+      "icao": "LEMD",
+      "name": "Adolfo Suarez Madrid-Barajas Airport",
+      "city": "Madrid",
+      "metroCode": "MAD",
+      "country": "ES",
+      "timezone": "Europe/Madrid"
+    },
+    {
+      "iata": "BCN",
+      "icao": "LEBL",
+      "name": "Josep Tarradellas Barcelona-El Prat Airport",
+      "city": "Barcelona",
+      "metroCode": "BCN",
+      "country": "ES",
+      "timezone": "Europe/Madrid"
+    },
+    {
+      "iata": "PMI",
+      "icao": "LEPA",
+      "name": "Palma de Mallorca Airport",
+      "city": "Palma de Mallorca",
+      "metroCode": "PMI",
+      "country": "ES",
+      "timezone": "Europe/Madrid"
+    },
+    {
+      "iata": "FCO",
+      "icao": "LIRF",
+      "name": "Leonardo da Vinci-Fiumicino Airport",
+      "city": "Rome",
+      "metroCode": "ROM",
+      "country": "IT",
+      "timezone": "Europe/Rome"
+    },
+    {
+      "iata": "MXP",
+      "icao": "LIMC",
+      "name": "Milan Malpensa Airport",
+      "city": "Milan",
+      "metroCode": "MIL",
+      "country": "IT",
+      "timezone": "Europe/Rome"
+    },
+    {
+      "iata": "VCE",
+      "icao": "LIPZ",
+      "name": "Venice Marco Polo Airport",
+      "city": "Venice",
+      "metroCode": "VCE",
+      "country": "IT",
+      "timezone": "Europe/Rome"
+    },
+    {
+      "iata": "ZRH",
+      "icao": "LSZH",
+      "name": "Zurich Airport",
+      "city": "Zurich",
+      "metroCode": "ZRH",
+      "country": "CH",
+      "timezone": "Europe/Zurich"
+    },
+    {
+      "iata": "GVA",
+      "icao": "LSGG",
+      "name": "Geneva Airport",
+      "city": "Geneva",
+      "metroCode": "GVA",
+      "country": "CH",
+      "timezone": "Europe/Zurich"
+    },
+    {
+      "iata": "VIE",
+      "icao": "LOWW",
+      "name": "Vienna International Airport",
+      "city": "Vienna",
+      "metroCode": "VIE",
+      "country": "AT",
+      "timezone": "Europe/Vienna"
+    },
+    {
+      "iata": "LIS",
+      "icao": "LPPT",
+      "name": "Humberto Delgado Airport",
+      "city": "Lisbon",
+      "metroCode": "LIS",
+      "country": "PT",
+      "timezone": "Europe/Lisbon"
+    },
+    {
+      "iata": "ATH",
+      "icao": "LGAV",
+      "name": "Athens International Airport",
+      "city": "Athens",
+      "metroCode": "ATH",
+      "country": "GR",
+      "timezone": "Europe/Athens"
+    },
+    {
+      "iata": "DUB",
+      "icao": "EIDW",
+      "name": "Dublin Airport",
+      "city": "Dublin",
+      "metroCode": "DUB",
+      "country": "IE",
+      "timezone": "Europe/Dublin"
+    },
+    {
+      "iata": "CPH",
+      "icao": "EKCH",
+      "name": "Copenhagen Airport",
+      "city": "Copenhagen",
+      "metroCode": "CPH",
+      "country": "DK",
+      "timezone": "Europe/Copenhagen"
+    },
+    {
+      "iata": "ARN",
+      "icao": "ESSA",
+      "name": "Stockholm Arlanda Airport",
+      "city": "Stockholm",
+      "metroCode": "STO",
+      "country": "SE",
+      "timezone": "Europe/Stockholm"
+    },
+    {
+      "iata": "OSL",
+      "icao": "ENGM",
+      "name": "Oslo Airport Gardermoen",
+      "city": "Oslo",
+      "metroCode": "OSL",
+      "country": "NO",
+      "timezone": "Europe/Oslo"
+    },
+    {
+      "iata": "HEL",
+      "icao": "EFHK",
+      "name": "Helsinki-Vantaa Airport",
+      "city": "Helsinki",
+      "metroCode": "HEL",
+      "country": "FI",
+      "timezone": "Europe/Helsinki"
+    },
+    {
+      "iata": "WAW",
+      "icao": "EPWA",
+      "name": "Warsaw Chopin Airport",
+      "city": "Warsaw",
+      "metroCode": "WAW",
+      "country": "PL",
+      "timezone": "Europe/Warsaw"
+    },
+    {
+      "iata": "PRG",
+      "icao": "LKPR",
+      "name": "Vaclav Havel Airport Prague",
+      "city": "Prague",
+      "metroCode": "PRG",
+      "country": "CZ",
+      "timezone": "Europe/Prague"
+    },
+    {
+      "iata": "BUD",
+      "icao": "LHBP",
+      "name": "Budapest Ferenc Liszt International Airport",
+      "city": "Budapest",
+      "metroCode": "BUD",
+      "country": "HU",
+      "timezone": "Europe/Budapest"
+    },
+    {
+      "iata": "DXB",
+      "icao": "OMDB",
+      "name": "Dubai International Airport",
+      "city": "Dubai",
+      "metroCode": "DXB",
+      "country": "AE",
+      "timezone": "Asia/Dubai"
+    },
+    {
+      "iata": "AUH",
+      "icao": "OMAA",
+      "name": "Zayed International Airport",
+      "city": "Abu Dhabi",
+      "metroCode": "AUH",
+      "country": "AE",
+      "timezone": "Asia/Dubai"
+    },
+    {
+      "iata": "DOH",
+      "icao": "OTHH",
+      "name": "Hamad International Airport",
+      "city": "Doha",
+      "metroCode": "DOH",
+      "country": "QA",
+      "timezone": "Asia/Qatar"
+    },
+    {
+      "iata": "RUH",
+      "icao": "OERK",
+      "name": "King Khalid International Airport",
+      "city": "Riyadh",
+      "metroCode": "RUH",
+      "country": "SA",
+      "timezone": "Asia/Riyadh"
+    },
+    {
+      "iata": "JED",
+      "icao": "OEJN",
+      "name": "King Abdulaziz International Airport",
+      "city": "Jeddah",
+      "metroCode": "JED",
+      "country": "SA",
+      "timezone": "Asia/Riyadh"
+    },
+    {
+      "iata": "CAI",
+      "icao": "HECA",
+      "name": "Cairo International Airport",
+      "city": "Cairo",
+      "metroCode": "CAI",
+      "country": "EG",
+      "timezone": "Africa/Cairo"
+    },
+    {
+      "iata": "CMN",
+      "icao": "GMMN",
+      "name": "Mohammed V International Airport",
+      "city": "Casablanca",
+      "metroCode": null,
+      "country": "MA",
+      "timezone": "Africa/Casablanca"
+    },
+    {
+      "iata": "JNB",
+      "icao": "FAOR",
+      "name": "O. R. Tambo International Airport",
+      "city": "Johannesburg",
+      "metroCode": "JNB",
+      "country": "ZA",
+      "timezone": "Africa/Johannesburg"
+    },
+    {
+      "iata": "CPT",
+      "icao": "FACT",
+      "name": "Cape Town International Airport",
+      "city": "Cape Town",
+      "metroCode": "CPT",
+      "country": "ZA",
+      "timezone": "Africa/Johannesburg"
+    },
+    {
+      "iata": "JFK",
+      "icao": "KJFK",
+      "name": "John F. Kennedy International Airport",
+      "city": "New York",
+      "metroCode": "NYC",
+      "country": "US",
+      "timezone": "America/New_York"
+    },
+    {
+      "iata": "EWR",
+      "icao": "KEWR",
+      "name": "Newark Liberty International Airport",
+      "city": "Newark",
+      "metroCode": "NYC",
+      "country": "US",
+      "timezone": "America/New_York"
+    },
+    {
+      "iata": "LGA",
+      "icao": "KLGA",
+      "name": "LaGuardia Airport",
+      "city": "New York",
+      "metroCode": "NYC",
+      "country": "US",
+      "timezone": "America/New_York"
+    },
+    {
+      "iata": "LAX",
+      "icao": "KLAX",
+      "name": "Los Angeles International Airport",
+      "city": "Los Angeles",
+      "metroCode": "LAX",
+      "country": "US",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "iata": "SFO",
+      "icao": "KSFO",
+      "name": "San Francisco International Airport",
+      "city": "San Francisco",
+      "metroCode": "SFO",
+      "country": "US",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "iata": "ORD",
+      "icao": "KORD",
+      "name": "O'Hare International Airport",
+      "city": "Chicago",
+      "metroCode": "CHI",
+      "country": "US",
+      "timezone": "America/Chicago"
+    },
+    {
+      "iata": "ATL",
+      "icao": "KATL",
+      "name": "Hartsfield-Jackson Atlanta International Airport",
+      "city": "Atlanta",
+      "metroCode": "ATL",
+      "country": "US",
+      "timezone": "America/New_York"
+    },
+    {
+      "iata": "DFW",
+      "icao": "KDFW",
+      "name": "Dallas/Fort Worth International Airport",
+      "city": "Dallas",
+      "metroCode": "DFW",
+      "country": "US",
+      "timezone": "America/Chicago"
+    },
+    {
+      "iata": "MIA",
+      "icao": "KMIA",
+      "name": "Miami International Airport",
+      "city": "Miami",
+      "metroCode": "MIA",
+      "country": "US",
+      "timezone": "America/New_York"
+    },
+    {
+      "iata": "BOS",
+      "icao": "KBOS",
+      "name": "Boston Logan International Airport",
+      "city": "Boston",
+      "metroCode": "BOS",
+      "country": "US",
+      "timezone": "America/New_York"
+    },
+    {
+      "iata": "SEA",
+      "icao": "KSEA",
+      "name": "Seattle-Tacoma International Airport",
+      "city": "Seattle",
+      "metroCode": "SEA",
+      "country": "US",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "iata": "LAS",
+      "icao": "KLAS",
+      "name": "Harry Reid International Airport",
+      "city": "Las Vegas",
+      "metroCode": "LAS",
+      "country": "US",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "iata": "YYZ",
+      "icao": "CYYZ",
+      "name": "Toronto Pearson International Airport",
+      "city": "Toronto",
+      "metroCode": "YTO",
+      "country": "CA",
+      "timezone": "America/Toronto"
+    },
+    {
+      "iata": "YVR",
+      "icao": "CYVR",
+      "name": "Vancouver International Airport",
+      "city": "Vancouver",
+      "metroCode": "YVR",
+      "country": "CA",
+      "timezone": "America/Vancouver"
+    },
+    {
+      "iata": "MEX",
+      "icao": "MMMX",
+      "name": "Benito Juarez International Airport",
+      "city": "Mexico City",
+      "metroCode": "MEX",
+      "country": "MX",
+      "timezone": "America/Mexico_City"
+    },
+    {
+      "iata": "CUN",
+      "icao": "MMUN",
+      "name": "Cancun International Airport",
+      "city": "Cancun",
+      "metroCode": "CUN",
+      "country": "MX",
+      "timezone": "America/Cancun"
+    },
+    {
+      "iata": "GRU",
+      "icao": "SBGR",
+      "name": "Sao Paulo/Guarulhos International Airport",
+      "city": "Sao Paulo",
+      "metroCode": "SAO",
+      "country": "BR",
+      "timezone": "America/Sao_Paulo"
+    },
+    {
+      "iata": "EZE",
+      "icao": "SAEZ",
+      "name": "Ministro Pistarini International Airport",
+      "city": "Buenos Aires",
+      "metroCode": "BUE",
+      "country": "AR",
+      "timezone": "America/Argentina/Buenos_Aires"
+    },
+    {
+      "iata": "BOG",
+      "icao": "SKBO",
+      "name": "El Dorado International Airport",
+      "city": "Bogota",
+      "metroCode": "BOG",
+      "country": "CO",
+      "timezone": "America/Bogota"
+    },
+    {
+      "iata": "SIN",
+      "icao": "WSSS",
+      "name": "Singapore Changi Airport",
+      "city": "Singapore",
+      "metroCode": "SIN",
+      "country": "SG",
+      "timezone": "Asia/Singapore"
+    },
+    {
+      "iata": "HND",
+      "icao": "RJTT",
+      "name": "Tokyo Haneda Airport",
+      "city": "Tokyo",
+      "metroCode": "TYO",
+      "country": "JP",
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "iata": "NRT",
+      "icao": "RJAA",
+      "name": "Narita International Airport",
+      "city": "Tokyo",
+      "metroCode": "TYO",
+      "country": "JP",
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "iata": "KIX",
+      "icao": "RJBB",
+      "name": "Kansai International Airport",
+      "city": "Osaka",
+      "metroCode": "OSA",
+      "country": "JP",
+      "timezone": "Asia/Tokyo"
+    },
+    {
+      "iata": "ICN",
+      "icao": "RKSI",
+      "name": "Incheon International Airport",
+      "city": "Seoul",
+      "metroCode": "SEL",
+      "country": "KR",
+      "timezone": "Asia/Seoul"
+    },
+    {
+      "iata": "HKG",
+      "icao": "VHHH",
+      "name": "Hong Kong International Airport",
+      "city": "Hong Kong",
+      "metroCode": "HKG",
+      "country": "HK",
+      "timezone": "Asia/Hong_Kong"
+    },
+    {
+      "iata": "TPE",
+      "icao": "RCTP",
+      "name": "Taiwan Taoyuan International Airport",
+      "city": "Taipei",
+      "metroCode": "TPE",
+      "country": "TW",
+      "timezone": "Asia/Taipei"
+    },
+    {
+      "iata": "BKK",
+      "icao": "VTBS",
+      "name": "Suvarnabhumi Airport",
+      "city": "Bangkok",
+      "metroCode": "BKK",
+      "country": "TH",
+      "timezone": "Asia/Bangkok"
+    },
+    {
+      "iata": "HKT",
+      "icao": "VTSP",
+      "name": "Phuket International Airport",
+      "city": "Phuket",
+      "metroCode": "HKT",
+      "country": "TH",
+      "timezone": "Asia/Bangkok"
+    },
+    {
+      "iata": "KUL",
+      "icao": "WMKK",
+      "name": "Kuala Lumpur International Airport",
+      "city": "Kuala Lumpur",
+      "metroCode": "KUL",
+      "country": "MY",
+      "timezone": "Asia/Kuala_Lumpur"
+    },
+    {
+      "iata": "DPS",
+      "icao": "WADD",
+      "name": "I Gusti Ngurah Rai International Airport",
+      "city": "Denpasar (Bali)",
+      "metroCode": "DPS",
+      "country": "ID",
+      "timezone": "Asia/Makassar"
+    },
+    {
+      "iata": "SGN",
+      "icao": "VVTS",
+      "name": "Tan Son Nhat International Airport",
+      "city": "Ho Chi Minh City",
+      "metroCode": "SGN",
+      "country": "VN",
+      "timezone": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "iata": "DEL",
+      "icao": "VIDP",
+      "name": "Indira Gandhi International Airport",
+      "city": "Delhi",
+      "metroCode": "DEL",
+      "country": "IN",
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "iata": "BOM",
+      "icao": "VABB",
+      "name": "Chhatrapati Shivaji Maharaj International Airport",
+      "city": "Mumbai",
+      "metroCode": "BOM",
+      "country": "IN",
+      "timezone": "Asia/Kolkata"
+    },
+    {
+      "iata": "PEK",
+      "icao": "ZBAA",
+      "name": "Beijing Capital International Airport",
+      "city": "Beijing",
+      "metroCode": "BJS",
+      "country": "CN",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "iata": "PVG",
+      "icao": "ZSPD",
+      "name": "Shanghai Pudong International Airport",
+      "city": "Shanghai",
+      "metroCode": "SHA",
+      "country": "CN",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "iata": "SYD",
+      "icao": "YSSY",
+      "name": "Sydney Kingsford Smith Airport",
+      "city": "Sydney",
+      "metroCode": "SYD",
+      "country": "AU",
+      "timezone": "Australia/Sydney"
+    },
+    {
+      "iata": "MEL",
+      "icao": "YMML",
+      "name": "Melbourne Airport",
+      "city": "Melbourne",
+      "metroCode": "MEL",
+      "country": "AU",
+      "timezone": "Australia/Melbourne"
+    },
+    {
+      "iata": "AKL",
+      "icao": "NZAA",
+      "name": "Auckland Airport",
+      "city": "Auckland",
+      "metroCode": "AKL",
+      "country": "NZ",
+      "timezone": "Pacific/Auckland"
+    }
+  ]
+}

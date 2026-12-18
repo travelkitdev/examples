@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/room.json",
+  "title": "TravelKit Room (v1)",
+  "type": "object",
+  "description": "A room type at a hotel: what the guest sleeps in, independent of price.",
+  "required": [
+    "id",
+    "hotelId",
+    "name"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "hotelId": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "beds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "count"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "single",
+              "double",
+              "queen",
+              "king",
+              "twin",
+              "sofa-bed",
+              "bunk",
+              "other"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "occupancy": {
+      "type": "object",
+      "description": "Maximum number of guests.",
+      "required": [
+        "maxGuests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "maxGuests": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxAdults": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxChildren": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "sizeSquareMeters": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "amenities": {
+      "type": "array",
+      "items": {
+        "$ref": "common.json#/$defs/Code"
+      }
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "id": "rm_deluxe_sea",
+      "hotelId": "htl_8f2c1a",
+      "name": "Deluxe Room, Sea View",
+      "beds": [
+        {
+          "type": "king",
+          "count": 1
+        }
+      ],
+      "occupancy": {
+        "maxGuests": 3,
+        "maxAdults": 2,
+        "maxChildren": 1
+      },
+      "sizeSquareMeters": 32,
+      "amenities": [
+        {
+          "name": "Balcony"
+        }
+      ]
+    }
+  ]
+}

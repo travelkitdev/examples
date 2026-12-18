@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/rail-journey.json",
+  "title": "TravelKit Rail journey (v1)",
+  "type": "object",
+  "description": "A rail journey composed of one or more train legs with UIC/CRS/Amtrak/JR station identifiers, train numbers, operators, travel class, coach/seat reservations, fare flexibility, and pricing.",
+  "required": [
+    "id",
+    "legs",
+    "price"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "references": {
+      "$ref": "common.json#/$defs/References"
+    },
+    "legs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered train segments making up the rail journey.",
+      "items": {
+        "$ref": "#/$defs/RailLeg"
+      }
+    },
+    "duration": {
+      "$ref": "common.json#/$defs/Duration"
+    },
+    "passengers": {
+      "type": "object",
+      "required": [
+        "adults"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "adults": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "youths": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "children": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seniors": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fareName": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Operator fare product name (e.g. `Super Sparpreis`, `Prem's`, `Standard Premier`)."
+    },
+    "fareFlexibility": {
+      "enum": [
+        "non-flexible",
+        "semi-flexible",
+        "full-flexible"
+      ],
+      "description": "Whether the ticket is bound to a specific train or allows exchanges/refunds."
+    },
+    "ticketDelivery": {
+      "enum": [
+        "mobile-barcode",
+        "pdf-eticket",
+        "station-kiosk",
+        "smartcard",
+        "paper"
+      ]
+    },
+    "price": {
+      "$ref": "common.json#/$defs/Price"
+    },
+    "cancellationPolicy": {
+      "$ref": "cancellation-policy.json"
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "$defs": {
+    "RailStation": {
+      "type": "object",
+      "required": [
+        "code",
+        "codeSystem",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "codeSystem": {
+          "enum": [
+            "UIC",
+            "CRS",
+            "AMTRAK",
+            "JR",
+            "BENERAIL",
+            "PROVIDER"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "countryCode": {
+          "$ref": "common.json#/$defs/CountryCode"
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        }
+      }
+    },
+    "RailLeg": {
+      "type": "object",
+      "required": [
+        "operator",
+        "trainNumber",
+        "departure",
+        "arrival",
+        "travelClass"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.json#/$defs/Id"
+        },
+        "operator": {
+          "$ref": "common.json#/$defs/Code",
+          "description": "Operating rail carrier (e.g. Eurostar, SNCF, DB, Trenitalia, Amtrak, JR Central)."
+        },
+        "trainNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "serviceType": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Train service brand (e.g. `TGV INOUI`, `ICE`, `Frecciarossa`, `Shinkansen Nozomi`, `Acela`)."
+        },
+        "departure": {
+          "type": "object",
+          "required": [
+            "station",
+            "at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "station": {
+              "$ref": "#/$defs/RailStation"
+            },
+            "at": {
+              "$ref": "common.json#/$defs/DateTime"
+            }
+          }
+        },
+        "arrival": {
+          "type": "object",
+          "required": [
+            "station",
+            "at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "station": {
+              "$ref": "#/$defs/RailStation"
+            },
+            "at": {
+              "$ref": "common.json#/$defs/DateTime"
+            }
+          }
+        },
+        "duration": {
+          "$ref": "common.json#/$defs/Duration"
+        },
+        "travelClass": {
+          "enum": [
+            "second",
+            "standard-plus",
+            "first",
+            "business",
+            "sleeper"
+          ]
+        },
+        "seatReservationRequired": {
+          "type": "boolean"
+        },
+        "seatAssignments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "coach",
+              "seat"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "travelerId": {
+                "$ref": "common.json#/$defs/Id"
+              },
+              "coach": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              },
+              "seat": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16
+              },
+              "position": {
+                "enum": [
+                  "window",
+                  "aisle",
+                  "middle",
+                  "table",
+                  "quiet-zone"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "rail_est_9014",
+      "legs": [
+        {
+          "id": "leg_1",
+          "operator": {
+            "code": "EST",
+            "system": "UIC",
+            "name": "Eurostar"
+          },
+          "trainNumber": "9014",
+          "serviceType": "Eurostar High-Speed",
+          "departure": {
+            "station": {
+              "code": "STP",
+              "codeSystem": "CRS",
+              "name": "London St Pancras International",
+              "countryCode": "GB",
+              "platform": "9"
+            },
+            "at": "2026-12-14T09:31:00+00:00"
+          },
+          "arrival": {
+            "station": {
+              "code": "8727100",
+              "codeSystem": "UIC",
+              "name": "Paris Gare du Nord",
+              "countryCode": "FR",
+              "platform": "5"
+            },
+            "at": "2026-12-14T12:47:00+01:00"
+          },
+          "duration": "PT2H16M",
+          "travelClass": "standard-plus",
+          "seatReservationRequired": true,
+          "seatAssignments": [
+            {
+              "travelerId": "pax_1",
+              "coach": "8",
+              "seat": "61",
+              "position": "window"
+            }
+          ]
+        }
+      ],
+      "duration": "PT2H16M",
+      "passengers": {
+        "adults": 1
+      },
+      "fareName": "Eurostar Plus",
+      "fareFlexibility": "semi-flexible",
+      "ticketDelivery": "mobile-barcode",
+      "price": {
+        "total": {
+          "amount": "149.00",
+          "currency": "EUR"
+        }
+      },
+      "cancellationPolicy": {
+        "refundable": true,
+        "freeCancellationUntil": "2026-12-07T09:31:00+00:00",
+        "penalties": [
+          {
+            "from": "2026-12-07T09:31:00+00:00",
+            "charge": {
+              "type": "amount",
+              "amount": {
+                "amount": "25.00",
+                "currency": "EUR"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travelkit.dev/schemas/v1/error.json",
+  "title": "TravelKit Travel error (v1)",
+  "type": "object",
+  "description": "Normalized supplier-agnostic travel error envelope matching the canonical codes in `datasets/travel-error-codes.json`. Gives API clients and AI agents deterministic retry and recovery instructions.",
+  "required": [
+    "code",
+    "message",
+    "category",
+    "httpStatus",
+    "retryable"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "enum": [
+        "OFFER_EXPIRED",
+        "FARE_CHANGED",
+        "PRICE_EXPIRED",
+        "INVENTORY_SOLD_OUT",
+        "SCHEDULE_CHANGED",
+        "MINIMUM_CONNECTION_TIME",
+        "INVALID_PASSENGER_NAME",
+        "PASSENGER_AGE_MISMATCH",
+        "PASSPORT_EXPIRY_INSUFFICIENT",
+        "MISSING_APIS_DATA",
+        "UNSUPPORTED_CURRENCY",
+        "INVALID_LOCATION_CODE",
+        "DUPLICATE_BOOKING",
+        "BOOKING_NOT_FOUND",
+        "CANCELLATION_WINDOW_PASSED",
+        "BOOKING_ALREADY_CANCELLED",
+        "PAYMENT_AUTHORIZATION_FAILED",
+        "PAYMENT_3DS_REQUIRED",
+        "TICKETING_FAILED",
+        "SUPPLIER_TIMEOUT",
+        "SUPPLIER_UNAVAILABLE",
+        "RATE_LIMITED",
+        "AUTHENTICATION_FAILED",
+        "UNSUPPORTED_ANCILLARY"
+      ],
+      "description": "Canonical TravelKit error code from `datasets/travel-error-codes.json`."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Human-readable explanation safe to surface to developers or travelers."
+    },
+    "category": {
+      "enum": [
+        "pricing",
+        "availability",
+        "validation",
+        "compliance",
+        "booking",
+        "cancellation",
+        "payment",
+        "supplier",
+        "auth"
+      ]
+    },
+    "httpStatus": {
+      "type": "integer",
+      "minimum": 400,
+      "maximum": 599
+    },
+    "retryable": {
+      "type": "boolean",
+      "description": "True only when retrying the request (with backoff and idempotency key for mutations) may succeed."
+    },
+    "retryAfterSeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Suggested wait duration before retrying when `retryable` is true."
+    },
+    "recommendedAgentAction": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Deterministic next step for an automated workflow or AI travel agent."
+    },
+    "requestId": {
+      "$ref": "common.json#/$defs/Id"
+    },
+    "occurredAt": {
+      "$ref": "common.json#/$defs/DateTime"
+    },
+    "supplierError": {
+      "type": "object",
+      "description": "Raw upstream supplier error preserved for debugging and reconciliation.",
+      "required": [
+        "supplier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "supplier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "details": {
+      "type": "object",
+      "description": "Structured context such as `previousPrice` vs. `newPrice` on `FARE_CHANGED`, or offending `field` on validation errors.",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "$ref": "common.json#/$defs/Extensions"
+    }
+  },
+  "examples": [
+    {
+      "code": "FARE_CHANGED",
+      "message": "The fare increased from EUR 286.40 to EUR 312.90 during reprice.",
+      "category": "pricing",
+      "httpStatus": 409,
+      "retryable": false,
+      "recommendedAgentAction": "Surface the exact old vs. new total price and ask the traveler for explicit re-confirmation before booking.",
+      "requestId": "req_01JFDKA4M2",
+      "occurredAt": "2026-12-01T15:02:11Z",
+      "supplierError": {
+        "supplier": "provider:example-airline",
+        "code": "PRC_409_PRICE_DIFF",
+        "message": "Offer price no longer matches live inventory."
+      },
+      "details": {
+        "offerId": "off_flt_77",
+        "previousTotal": {
+          "amount": "286.40",
+          "currency": "EUR"
+        },
+        "newTotal": {
+          "amount": "312.90",
+          "currency": "EUR"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "slug": "travel-affiliate-and-attribution",
+  "name": "Travel Affiliate, Deep Links & Attribution",
+  "tagline": "Context-preserving deep links, CPC/CPA/CPS economics, attribution windows, postbacks and packaged travel distribution.",
+  "summary": "Domain context for developers and AI agents monetizing travel discovery via affiliate programmes, metasearch handoffs and tour-operator partnerships. Covers context-preserving deep links, last-click vs assisted attribution, post-cancellation reconciliation and commercial disclosure rules.",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-12",
+  "license": "CC-BY-4.0",
+  "audience": "AI coding agents, travel affiliate developers, metasearch & growth engineers",
+  "categories": [
+    "affiliate",
+    "activities",
+    "lodging",
+    "flights"
+  ],
+  "glossary": [
+    {
+      "term": "Deep Link",
+      "slug": "deep-link",
+      "shortLabel": "Context-preserving URL",
+      "definition": "A parameterized referral URL sending the traveler directly to the exact selected hotel, flight or activity with dates, occupancy, currency and tracking IDs intact."
+    },
+    {
+      "term": "Landing Page",
+      "slug": "landing-page",
+      "shortLabel": "Post-click destination",
+      "definition": "The provider checkout or offer page opened after a referral click; HTTP 200 alone is insufficient if the preselected dates, room or price fail to match."
+    },
+    {
+      "term": "Attribution",
+      "slug": "attribution",
+      "shortLabel": "Conversion credit",
+      "definition": "The ruleset assigning booking commission credit across clicks, sessions, sub-IDs and marketing touchpoints."
+    },
+    {
+      "term": "Attribution Window",
+      "slug": "attribution-window",
+      "shortLabel": "Conversion eligibility period",
+      "definition": "The lookback duration (e.g. session-only, 7 days, 30 days) during which a downstream booking remains eligible for referral credit after a click."
+    },
+    {
+      "term": "Assisted Conversion",
+      "slug": "assisted-conversion",
+      "shortLabel": "Multi-touch contribution",
+      "definition": "A discovery touchpoint that influenced a travel booking without being the final click before checkout—common in long-lead trip planning."
+    },
+    {
+      "term": "Conversion Tracking",
+      "slug": "conversion-tracking",
+      "shortLabel": "Outcome measurement",
+      "definition": "End-to-end measurement of bookings, modifications, cancellations and net revenue tied back to stable click IDs and server-to-server postbacks."
+    },
+    {
+      "term": "CPC",
+      "slug": "cpc",
+      "shortLabel": "Cost Per Click",
+      "definition": "Performance pricing charged per outbound offer click regardless of whether the traveler completes a booking."
+    },
+    {
+      "term": "CPA",
+      "slug": "cpa",
+      "shortLabel": "Cost Per Acquisition",
+      "definition": "Performance pricing paid per confirmed or completed booking acquisition, heavily impacted by attribution windows and cancellation policies."
+    },
+    {
+      "term": "CPS",
+      "slug": "cps",
+      "shortLabel": "Cost Per Sale",
+      "definition": "Percentage or fixed fee tied to a commercially completed sale; in travel, payout usually matures only after stay/departure completes without cancellation."
+    },
+    {
+      "term": "Commission",
+      "slug": "commission",
+      "shortLabel": "Revenue share",
+      "definition": "Partner revenue share calculated on net or gross booking value; must distinguish gross booked commission from net post-cancellation payout."
+    },
+    {
+      "term": "ROAS",
+      "slug": "roas",
+      "shortLabel": "Return on Ad Spend",
+      "definition": "Revenue returned per unit of paid media spend; in travel, net contribution margin ROAS after cancellations is far more reliable than gross booking ROAS."
+    },
+    {
+      "term": "Tour Operator",
+      "slug": "tour-operator",
+      "shortLabel": "Packaged travel organizer",
+      "definition": "A travel organizer contracting and bundling accommodation, flights, transfers and excursions into dynamic or fixed package holidays."
+    }
+  ],
+  "businessRules": [
+    {
+      "id": "TA-01",
+      "title": "Preserve complete search context in every outbound deep link",
+      "rule": "Include canonical property/route ID, ISO dates, exact adult/child occupancy, currency, locale and a unique `subId`/`clickId` on every outbound referral URL.",
+      "rationale": "Sending travelers to a generic homepage forces them to re-enter dates and cuts click-to-book conversion dramatically."
+    },
+    {
+      "id": "TA-02",
+      "title": "Track matured net bookings, not just initial booking webhooks",
+      "rule": "Model affiliate conversions through `PENDING -> CONFIRMED -> STAYED/MATURED` or `CANCELLED`, reconciling final payouts after check-out or departure.",
+      "rationale": "Free-cancellation hotel rates often experience 25–40% cancellation rates; optimizing bids on raw unmatured bookings destroys unit economics."
+    },
+    {
+      "id": "TA-03",
+      "title": "Never let affiliate commission silently bias technical recommendations",
+      "rule": "Disclose affiliate relationships visibly (`rel=\"sponsored\"` / disclosure notice) and keep objective ranking criteria separate from commercial payout rates.",
+      "rationale": "Hidden commercial bias violates consumer-protection rules (FTC/EU) and erodes developer and traveler trust."
+    },
+    {
+      "id": "TA-04",
+      "title": "Verify partner AI/agent redistribution terms before wrapping affiliate links in an LLM",
+      "rule": "Check each affiliate programme's permitted channels (web, app, AI assistant, email, paid search brand bidding) before emitting links from an AI agent.",
+      "rationale": "Many travel affiliate programmes restrict automated agents, incentivized traffic or trademark bidding and forfeit unpaid commissions on violation."
+    }
+  ],
+  "antiPatterns": [
+    {
+      "mistake": "Evaluating travel metasearch or affiliate campaigns by CTR alone.",
+      "consequence": "Misleading low teaser prices produce high CTR and high CPC spend with dismal downstream booking conversion.",
+      "fix": "Measure net contribution per click by linking `clickId` through conversion tracking and post-stay reconciliation."
+    },
+    {
+      "mistake": "Hardcoding raw partner URLs without validating currency and locale parameters.",
+      "consequence": "Users in Europe land on USD pages or wrong languages, causing immediate checkout abandonment.",
+      "fix": "Generate deep links via a tested URL builder that normalizes ISO-4217 currency, BCP-47 locale and URL-encoded query parameters."
+    },
+    {
+      "mistake": "Relying exclusively on third-party browser cookies for attribution.",
+      "consequence": "Safari ITP, mobile webviews and AI-assistant handoffs drop cookie attribution, losing 30%+ of earned commissions.",
+      "fix": "Pass explicit click/sub-ID parameters in deep links and reconcile via server-to-server postback webhooks or partner reporting APIs."
+    }
+  ],
+  "relatedSchemas": [
+    "offer",
+    "activity",
+    "hotel",
+    "flight"
+  ],
+  "relatedDatasets": [
+    "currencies",
+    "countries",
+    "board-types"
+  ],
+  "relatedSkills": [
+    "trip-planner",
+    "destination-researcher",
+    "rate-normalizer"
+  ],
+  "sources": [
+    {
+      "label": "TravelKit Travel Affiliate Programmes Directory",
+      "url": "https://travelkit.dev/affiliate",
+      "role": "Source-verified directory of 13 travel affiliate programmes across flights, hotels, activities, eSIM and insurance"
+    }
+  ]
+}

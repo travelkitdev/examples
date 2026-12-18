@@ -1,0 +1,119 @@
+{
+  "version": "v1",
+  "dialect": "https://json-schema.org/draft/2020-12/schema",
+  "published": "2026-11-26",
+  "schemas": [
+    {
+      "name": "hotel",
+      "title": "Hotel",
+      "description": "A lodging property: identity, address, location, rating and amenities, without prices.",
+      "$id": "https://travelkit.dev/schemas/v1/hotel.json",
+      "url": "/schemas/v1/hotel.json",
+      "docs": "/schemas/hotel"
+    },
+    {
+      "name": "room",
+      "title": "Room",
+      "description": "A room type at a hotel: beds, occupancy limits, size and amenities.",
+      "$id": "https://travelkit.dev/schemas/v1/room.json",
+      "url": "/schemas/v1/room.json",
+      "docs": "/schemas/room"
+    },
+    {
+      "name": "rate",
+      "title": "Rate",
+      "description": "A bookable price for a room, stay dates and occupancy, with board, payment and cancellation terms.",
+      "$id": "https://travelkit.dev/schemas/v1/rate.json",
+      "url": "/schemas/v1/rate.json",
+      "docs": "/schemas/rate"
+    },
+    {
+      "name": "flight",
+      "title": "Flight",
+      "description": "One flight segment: carriers, flight number, departure and arrival airports and times, cabin.",
+      "$id": "https://travelkit.dev/schemas/v1/flight.json",
+      "url": "/schemas/v1/flight.json",
+      "docs": "/schemas/flight"
+    },
+    {
+      "name": "offer",
+      "title": "Offer",
+      "description": "A priced, time-limited proposal for flights or a hotel stay that can be turned into a booking.",
+      "$id": "https://travelkit.dev/schemas/v1/offer.json",
+      "url": "/schemas/v1/offer.json",
+      "docs": "/schemas/offer"
+    },
+    {
+      "name": "booking",
+      "title": "Booking",
+      "description": "A reservation made from an offer: status, confirmation references, travellers and price.",
+      "$id": "https://travelkit.dev/schemas/v1/booking.json",
+      "url": "/schemas/v1/booking.json",
+      "docs": "/schemas/booking"
+    },
+    {
+      "name": "cancellation-policy",
+      "title": "Cancellation policy",
+      "description": "Whether a booking is refundable and what cancelling costs in each time window, plus the source's own text.",
+      "$id": "https://travelkit.dev/schemas/v1/cancellation-policy.json",
+      "url": "/schemas/v1/cancellation-policy.json",
+      "docs": "/schemas/cancellation-policy"
+    },
+    {
+      "name": "activity",
+      "title": "Activity",
+      "description": "A bookable tour, attraction or timed-entry experience with meeting point, duration, inclusions and cancellation terms.",
+      "$id": "https://travelkit.dev/schemas/v1/activity.json",
+      "url": "/schemas/v1/activity.json",
+      "docs": "/schemas/activity"
+    },
+    {
+      "name": "car-rental",
+      "title": "Car rental",
+      "description": "A rental car offer with 4-letter ACRISS/SIPP code, pickup/drop-off points, mileage, fuel policy and insurance.",
+      "$id": "https://travelkit.dev/schemas/v1/car-rental.json",
+      "url": "/schemas/v1/car-rental.json",
+      "docs": "/schemas/car-rental"
+    },
+    {
+      "name": "rail-journey",
+      "title": "Rail journey",
+      "description": "A single- or multi-leg rail itinerary with UIC/CRS/Amtrak station codes, operator, coach/seat and fare flexibility.",
+      "$id": "https://travelkit.dev/schemas/v1/rail-journey.json",
+      "url": "/schemas/v1/rail-journey.json",
+      "docs": "/schemas/rail-journey"
+    },
+    {
+      "name": "ancillary",
+      "title": "Ancillary",
+      "description": "A trip add-on such as checked baggage, seat selection, lounge pass, fast-track, travel eSIM or airport transfer.",
+      "$id": "https://travelkit.dev/schemas/v1/ancillary.json",
+      "url": "/schemas/v1/ancillary.json",
+      "docs": "/schemas/ancillary"
+    },
+    {
+      "name": "webhook-event",
+      "title": "Webhook event",
+      "description": "Asynchronous travel event envelope (booking confirmed/cancelled, flight schedule change, disruption, payment, refund) with idempotency key.",
+      "$id": "https://travelkit.dev/schemas/v1/webhook-event.json",
+      "url": "/schemas/v1/webhook-event.json",
+      "docs": "/schemas/webhook-event"
+    },
+    {
+      "name": "error",
+      "title": "Travel error",
+      "description": "Normalized supplier-agnostic travel error envelope (FARE_CHANGED, PRICE_EXPIRED, SOLD_OUT, DUPLICATE_BOOKING) with retry and agent action hints.",
+      "$id": "https://travelkit.dev/schemas/v1/error.json",
+      "url": "/schemas/v1/error.json",
+      "docs": "/schemas/error"
+    },
+    {
+      "name": "common",
+      "title": "Common definitions",
+      "description": "Shared building blocks: money, prices, dates, durations, codes, addresses, identifiers and extensions.",
+      "$id": "https://travelkit.dev/schemas/v1/common.json",
+      "url": "/schemas/v1/common.json",
+      "docs": "/schemas/common"
+    }
+  ]
+}
