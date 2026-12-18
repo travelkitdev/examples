@@ -12,8 +12,8 @@ Runnable, zero-dependency end-to-end booking clients for **9 travel API provider
 |---|---|---|---|---|---|
 | **Expedia Rapid v3** | Lodging OTA | [`expedia-rapid-v3/booking-flow.mjs`](./expedia-rapid-v3/booking-flow.mjs), [`booking_flow.py`](./expedia-rapid-v3/booking_flow.py) | `https://mock.travelkit.dev/expedia-rapid` | `https://api.ean.com` (test: `https://test.ean.com`; `/v3/*` paths align) | [API Docs](https://travelkit.dev/apis/expedia-group-rapid-api) |
 | **Duffel Air v2** | Flights NDC | [`duffel-v2/flight-booking-flow.mjs`](./duffel-v2/flight-booking-flow.mjs) | `https://mock.travelkit.dev/duffel` | `https://api.duffel.com` (`/air/*` paths align; live instant balance orders require TTY confirmation or `TRAVELKIT_CONFIRM_LIVE_PAYMENT=yes`) | [API Docs](https://travelkit.dev/apis/duffel-api) |
-| **Hotelbeds 1.0** | Bedbank B2B | [`hotelbeds-1.0/bedbank-booking-flow.mjs`](./hotelbeds-1.0/bedbank-booking-flow.mjs) | `https://mock.travelkit.dev/hotelbeds` | `https://api.hotelbeds.com` (`/hotel-api/1.0/*` paths align) | [API Docs](https://travelkit.dev/apis/hotelbeds-api-suite) |
-| **Booking.com Demand v3.1** | Lodging Affiliate | [`booking-com-v3/demand-booking-flow.mjs`](./booking-com-v3/demand-booking-flow.mjs) | `https://mock.travelkit.dev/booking-com` | `https://demandapi.booking.com` (sandbox: `https://demandapi-sandbox.booking.com`; `/3.1/*` paths) | [API Docs](https://travelkit.dev/apis/booking-com-demand-api) |
+| **Hotelbeds 1.0** | Bedbank B2B | [`hotelbeds-1.0/bedbank-booking-flow.mjs`](./hotelbeds-1.0/bedbank-booking-flow.mjs) | `https://mock.travelkit.dev/hotelbeds` | `https://api.hotelbeds.com` (test/evaluation: `https://api.test.hotelbeds.com`; `/hotel-api/1.0/*` paths align) | [API Docs](https://travelkit.dev/apis/hotelbeds-api-suite) |
+| **Booking.com Demand v3.1 (legacy contract)** | Lodging Affiliate | [`booking-com-v3/demand-booking-flow.mjs`](./booking-com-v3/demand-booking-flow.mjs) | `https://mock.travelkit.dev/booking-com` | `https://demandapi.booking.com` (sandbox: `https://demandapi-sandbox.booking.com`; live API is v3.3, starter models v3.1 `/3.1/*` with `booker` included) | [API Docs](https://travelkit.dev/apis/booking-com-demand-api) |
 | **GetYourGuide Partner v1** | Tours & Activities | [`getyourguide-v1/activity-booking-flow.mjs`](./getyourguide-v1/activity-booking-flow.mjs) | `https://mock.travelkit.dev/getyourguide` | `https://api.getyourguide.com` (mock simplifies cart/booking schemas vs full GYG Partner spec) | [API Docs](https://travelkit.dev/apis/getyourguide-partner-api) |
 | **Apaleo PMS v1** | Hospitality PMS | [`apaleo-v1/pms-reservation-flow.mjs`](./apaleo-v1/pms-reservation-flow.mjs) | `https://mock.travelkit.dev/apaleo` | `https://api.apaleo.com` + separate OAuth host `APALEO_IDENTITY_URL=https://identity.apaleo.com` | [API Docs](https://travelkit.dev/apis/apaleo-pms-api) |
 | **Airwallex Issuing v1** | Travel VCC Payments | [`airwallex-v1/travel-vcc-flow.mjs`](./airwallex-v1/travel-vcc-flow.mjs) | `https://mock.travelkit.dev/airwallex` | `https://api.airwallex.com` (transaction simulation endpoint is sandbox-only at `api-demo.airwallex.com`; `cards/create` requires additional cardholder/program fields in live) | [API Docs](https://travelkit.dev/apis/airwallex-api) |
@@ -43,9 +43,11 @@ ABG_BASE_URL=http://127.0.0.1:4010/avis-budget node integrations/avis-budget-v2/
 
 Pass `PROPERTY_ID=99001` (Expedia Rapid), `HOTEL_CODE=99001` (Hotelbeds), `DESTINATION=PC1` (Duffel), or `PICKUP_LOCATION=RATECHG` (Avis Budget) to exercise `price_changed` handling, or `99002` / `SO1` / `SOLDOUT` for `sold_out`.
 
-## Live Payment Safety Gate (Duffel Air v2)
+## Live Write & Payment Safety Gate (All 10 Starters)
 
-In mock mode (`mock.travelkit.dev`, `localhost`, or `127.0.0.1`), `duffel-v2/flight-booking-flow.mjs` runs end-to-end with no prompts. When pointed at a live Duffel host with `TRAVELKIT_ALLOW_LIVE=true`, placing a `type: "instant"` order debits your real Duffel balance (`payments: [{ type: "balance", ... }]`), so the script enforces a second explicit confirmation gate right before `POST /air/orders`:
+In mock mode (`mock.travelkit.dev`, `localhost`, or `127.0.0.1`), every starter runs end-to-end with zero prompts. When pointed at a non-mock host, `TRAVELKIT_ALLOW_LIVE=true` alone only unlocks read/search requests — every live state-changing step (creating bookings, issuing virtual cards, confirming rail checkout, or cancelling reservations) enforces a second explicit confirmation gate:
 
-- **Interactive TTY:** prompts you with the exact offer ID, amount, and currency and aborts unless you type `yes` (default: No).
-- **Non-interactive shells / CI:** aborts by default unless `TRAVELKIT_CONFIRM_LIVE_PAYMENT=yes` is explicitly set.
+- **Interactive TTY:** prompts you with the target host and action details and aborts unless you type `yes` (default: No).
+- **Non-interactive shells / CI:** aborts by default unless `TRAVELKIT_CONFIRM_LIVE_WRITE=yes` (or `TRAVELKIT_CONFIRM_LIVE_PAYMENT=yes` for Duffel Air v2) is explicitly set.
+
+> **Verification scope:** CI runs syntax checks on all 10 integration starters (`node --check` / `python3 -m py_compile`) plus schema/dataset checks and unit tests on the 5 agent templates; live third-party provider transactions are not executed in CI.

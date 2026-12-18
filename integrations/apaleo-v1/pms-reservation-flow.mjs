@@ -5,9 +5,10 @@
  * Works against TravelKit Mock Platform (https://mock.travelkit.dev/apaleo) out of the box.
  * For production, set APALEO_BASE_URL=https://api.apaleo.com,
  * APALEO_IDENTITY_URL=https://identity.apaleo.com, APALEO_CLIENT_ID, APALEO_CLIENT_SECRET,
- * and TRAVELKIT_ALLOW_LIVE=true.
+ * and TRAVELKIT_ALLOW_LIVE=true (plus TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes for booking/cancel).
  */
 
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const MOCK_HOSTS = new Set(["mock.travelkit.dev", "localhost", "127.0.0.1"]);
@@ -50,6 +51,27 @@ async function req(fetchImpl, method, path, { baseUrl = BASE_URL, token, body, f
   return data;
 }
 
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 export async function run(fetchImpl = fetch) {
   console.log("1. Minting OAuth2 client_credentials token...");
   const basic = Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64");
@@ -70,6 +92,7 @@ export async function run(fetchImpl = fetch) {
   const ratePlanId = offers.offers[0].ratePlan.id;
   console.log(`   -> Selected ratePlanId: ${ratePlanId}`);
 
+  await confirmLiveWrite(`Apaleo PMS booking creation (${ratePlanId})`);
   console.log("3. Creating idempotent PMS booking...");
   const booking = await req(fetchImpl, "POST", "/booking/v1/bookings", {
     token,
@@ -88,6 +111,7 @@ export async function run(fetchImpl = fetch) {
   const folio = await req(fetchImpl, "GET", `/finance/v1/folios/${reservationId}-1`, { token });
   console.log(`   -> Folio id: ${folio.id}, balance=${folio.balance.amount} ${folio.balance.currency}`);
 
+  await confirmLiveWrite(`Apaleo PMS reservation cancellation (${reservationId})`);
   await req(fetchImpl, "PUT", `/booking/v1/reservation-actions/${reservationId}/cancel`, {
     token,
   });

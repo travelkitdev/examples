@@ -41,6 +41,55 @@ export async function loadTools(servers) {
 
 /** Longest remote tool description passed to Claude, in characters. */
 export const MAX_DESCRIPTION_LENGTH = 1000;
+/** Longest remote tool result text passed to Claude, in characters. */
+export const MAX_RESULT_LENGTH = 64_000;
+
+const CONTROL_CHAR_RE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g;
+const INVISIBLE_FORMAT_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
+const SENSITIVE_KEY_RE =
+  /(?:pass(?:port|word)?|secret|token|auth|api[_-]?key|credential|card|cvv|cvc|iban|ssn|dob|birth|email|phone|mobile|address|surname|family[_-]?name|given[_-]?name|first[_-]?name|last[_-]?name|traveler|passenger|session|pnr|booking[_-]?ref|confirmation)/i;
+const SENSITIVE_VALUE_RE =
+  /(?:Bearer\s+[A-Za-z0-9._~+/=-]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\b(?:\d[ -]?){13,19}\b)/gi;
+
+/**
+ * Strips control characters (except newline and tab) and invisible formatting/bidi override
+ * characters from untrusted remote text and caps its length.
+ *
+ * @param {unknown} text
+ * @param {number} maxLength
+ */
+export function sanitizeUntrustedText(text, maxLength) {
+  const cleaned = (typeof text === "string" ? text : "")
+    .replace(CONTROL_CHAR_RE, "")
+    .replace(INVISIBLE_FORMAT_RE, "");
+  return cleaned.length > maxLength ? `${cleaned.slice(0, maxLength - 1)}…` : cleaned;
+}
+
+/**
+ * Recursively redacts sensitive keys (tokens, passport/PII fields, booking/session identifiers)
+ * and credential/email/card patterns before emitting debug logs.
+ *
+ * @param {unknown} value
+ * @param {number} [depth]
+ */
+export function redactSensitive(value, depth = 0) {
+  if (depth > 6) return "[truncated]";
+  if (typeof value === "string") {
+    return value.replace(SENSITIVE_VALUE_RE, "[REDACTED]");
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => redactSensitive(item, depth + 1));
+  }
+  if (value && typeof value === "object") {
+    /** @type {Record<string, unknown>} */
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = SENSITIVE_KEY_RE.test(k) ? "[REDACTED]" : redactSensitive(v, depth + 1);
+    }
+    return out;
+  }
+  return value;
+}
 
 /**
  * A remote tool description is untrusted text that Claude reads. This keeps it to plain text of
@@ -53,36 +102,51 @@ export const MAX_DESCRIPTION_LENGTH = 1000;
  * @param {string} name used when the description is missing or empty
  */
 export function sanitizeDescription(description, name) {
-  const text = (typeof description === "string" ? description : "")
-    .replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g, "")
-    .replace(/[​-‏‪-‮⁠-⁤⁦-⁩﻿]/g, "")
-    .trim();
+  const text = sanitizeUntrustedText(description, Number.POSITIVE_INFINITY).trim();
   if (!text) return `Tool ${name}`;
   return text.length > MAX_DESCRIPTION_LENGTH
     ? `${text.slice(0, MAX_DESCRIPTION_LENGTH - 1)}…`
     : text;
 }
 
-/** MCP tool → Claude tool definition (with a sanitized description). */
+/** Recursively cleans untrusted `description` strings inside an MCP JSON Schema. */
+function sanitizeSchema(node, depth = 0) {
+  if (depth > 10 || !node || typeof node !== "object") return node;
+  if (Array.isArray(node)) return node.map((item) => sanitizeSchema(item, depth + 1));
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  for (const [k, v] of Object.entries(node)) {
+    if (k === "description" && typeof v === "string") {
+      out[k] = sanitizeDescription(v, "field");
+    } else {
+      out[k] = sanitizeSchema(v, depth + 1);
+    }
+  }
+  return out;
+}
+
+/** MCP tool → Claude tool definition (with sanitized description and input schema). */
 export function toClaudeTool(tool) {
   return {
     name: tool.name,
     description: sanitizeDescription(tool.description, tool.name),
     input_schema:
       tool.inputSchema && tool.inputSchema.type === "object"
-        ? tool.inputSchema
+        ? sanitizeSchema(tool.inputSchema)
         : { type: "object", properties: {} },
   };
 }
 
-/** MCP tools/call result → text for a Claude tool_result block. */
+/** MCP tools/call result → sanitized, bounded text for a Claude tool_result block. */
 export function resultText(result) {
   const parts = (result?.content ?? []).map((c) =>
     c.type === "text" ? c.text : `[${c.type} content omitted]`,
   );
   if (parts.length === 0 && result?.structuredContent)
     parts.push(JSON.stringify(result.structuredContent));
-  return parts.join("\n") || "(empty result)";
+  const combined = parts.join("\n");
+  if (!combined) return "(empty result)";
+  return sanitizeUntrustedText(combined, MAX_RESULT_LENGTH) || "(empty result)";
 }
 
 /**
@@ -109,7 +173,7 @@ export async function executeToolUse(block, tools, confirm, log = () => {}) {
     );
   }
   try {
-    log({ event: "tool-call", tool: block.name, input: block.input });
+    log({ event: "tool-call", tool: block.name, input: redactSensitive(block.input) });
     const result = await entry.server.client.callTool(block.name, block.input);
     return {
       type: "tool_result",

@@ -54,7 +54,7 @@
       "icao": "LTBJ",
       "name": "Izmir Adnan Menderes Airport",
       "city": "Izmir",
-      "metroCode": null,
+      "metroCode": "IZM",
       "country": "TR",
       "timezone": "Europe/Istanbul"
     },
@@ -63,7 +63,7 @@
       "icao": "LTAC",
       "name": "Ankara Esenboga Airport",
       "city": "Ankara",
-      "metroCode": null,
+      "metroCode": "ANK",
       "country": "TR",
       "timezone": "Europe/Istanbul"
     },
@@ -378,7 +378,7 @@
       "icao": "GMMN",
       "name": "Mohammed V International Airport",
       "city": "Casablanca",
-      "metroCode": null,
+      "metroCode": "CAS",
       "country": "MA",
       "timezone": "Africa/Casablanca"
     },

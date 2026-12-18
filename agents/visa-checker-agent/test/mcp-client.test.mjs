@@ -50,6 +50,20 @@ describe("createMcpClient", () => {
       fetch: async () => new Response("no", { status: 401 }),
     });
     await assert.rejects(httpError.connect(), (e) => e instanceof McpError && e.status === 401);
+
+    const badVersion = createMcpClient({
+      url: "https://mcp.example.com/mcp",
+      fetch: async () =>
+        Response.json({
+          jsonrpc: "2.0",
+          id: 1,
+          result: { protocolVersion: "1999-01-01", capabilities: {} },
+        }),
+    });
+    await assert.rejects(
+      badVersion.connect(),
+      (e) => e instanceof McpError && /unsupported MCP protocol version/.test(e.message),
+    );
   });
 });
 

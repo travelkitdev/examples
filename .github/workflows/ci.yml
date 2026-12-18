@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -93,8 +95,9 @@ jobs:
                 throw new Error(`countries.json ${c.iso2} references unknown currency ${c.currency}`);
               }
             }
+            const singleAirportCityCodes = new Set(["IZM", "ANK", "CAS"]);
             for (const a of airports) {
-              if (a.metroCode && a.metroCode !== a.iata && !metros.has(a.metroCode)) {
+              if (a.metroCode && a.metroCode !== a.iata && !metros.has(a.metroCode) && !singleAirportCityCodes.has(a.metroCode)) {
                 throw new Error(`airports-major.json ${a.iata} references unknown multi-airport metroCode ${a.metroCode}`);
               }
             }

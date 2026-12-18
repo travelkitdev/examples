@@ -3,9 +3,9 @@
   "license": "CC-BY-4.0",
   "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
   "schemaVersion": "1.0.0",
-  "lastVerified": "2026-12-15",
-  "standard": "UIC / UK National Rail CRS / Amtrak / JR",
-  "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
+  "lastVerified": "2026-12-18",
+  "standard": "UIC / UK National Rail CRS / Amtrak / JR (TravelKit shorthand)",
+  "provenance": "Independently curated factual reference subset maintained by TravelKit; coordinates are rounded public station centroids compiled from publicly published rail operator station pages, Wikidata (CC0), and national transit open data (not derived from OpenStreetMap / ODbL), and this dataset does not redistribute proprietary IATA, ISO, or GDS master databases.",
   "sources": [
     {
       "label": "UIC International Union of Railways",
@@ -18,9 +18,13 @@
     {
       "label": "Amtrak Stations",
       "url": "https://www.amtrak.com/"
+    },
+    {
+      "label": "Wikidata (CC0 public domain station coordinates)",
+      "url": "https://www.wikidata.org/"
     }
   ],
-  "description": "Major international intercity and high-speed rail stations across Europe (UIC), the United Kingdom (CRS), the United States (Amtrak), and Japan (Shinkansen/JR) with WGS 84 coordinates and nearest major airport IATA code.",
+  "description": "Major international intercity and high-speed rail stations across Europe (UIC), the United Kingdom (CRS), the United States (Amtrak), and Japan (Shinkansen/JR) with WGS 84 coordinates and nearest major airport IATA code. Note: JR-* codes (such as JR-TYO, JR-KYT, JR-OSA) are synthetic TravelKit shorthand identifiers rather than official JR numeric station codes.",
   "items": [
     {
       "code": "8727100",

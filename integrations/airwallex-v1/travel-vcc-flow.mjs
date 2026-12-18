@@ -6,8 +6,10 @@
  * Note: Card authorization simulation is sandbox-only (not available on production api.airwallex.com)
  * and live cards/create requires additional cardholder/program fields.
  * For sandbox/production, set AIRWALLEX_BASE_URL, AIRWALLEX_CLIENT_ID, AIRWALLEX_API_KEY, and TRAVELKIT_ALLOW_LIVE=true.
+ * Live card issuing / simulation writes also require TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes.
  */
 
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const BASE_URL = (process.env.AIRWALLEX_BASE_URL ?? "https://mock.travelkit.dev/airwallex").replace(/\/+$/, "");
@@ -43,6 +45,27 @@ async function req(fetchImpl, method, path, { headers = {}, body } = {}) {
   return data;
 }
 
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 export async function run(fetchImpl = fetch) {
   console.log("1. Logging in to obtain Airwallex Bearer token...");
   const login = await req(fetchImpl, "POST", "/api/v1/authentication/login", {
@@ -50,6 +73,7 @@ export async function run(fetchImpl = fetch) {
   });
   const authHeaders = { Authorization: `Bearer ${login.token}` };
 
+  await confirmLiveWrite("Airwallex single-use virtual card issuance (350 EUR ceiling)");
   console.log("2. Issuing Single-Use EUR Travel VCC (350 EUR ceiling)...");
   const card = await req(fetchImpl, "POST", "/api/v1/issuing/cards/create", {
     headers: authHeaders,

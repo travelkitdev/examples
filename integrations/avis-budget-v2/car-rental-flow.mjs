@@ -3,9 +3,11 @@
  * Avis Budget Group Cars API v2 (ACRISS/SIPP) — Contract-Shaped Stateful Car Rental Flow (Zero Deps)
  *
  * Works against TravelKit Mock Platform (https://mock.travelkit.dev/avis-budget) out of the box.
- * For staging/production, set ABG_BASE_URL, ABG_CLIENT_ID, ABG_CLIENT_SECRET, and TRAVELKIT_ALLOW_LIVE=true.
+ * For staging/production, set ABG_BASE_URL, ABG_CLIENT_ID, ABG_CLIENT_SECRET, and TRAVELKIT_ALLOW_LIVE=true
+ * (plus TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes for reservation/cancel).
  */
 
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const BASE_URL = (process.env.ABG_BASE_URL ?? "https://mock.travelkit.dev/avis-budget").replace(/\/+$/, "");
@@ -44,6 +46,27 @@ async function req(fetchImpl, method, path, { token, body, formBody } = {}) {
   return data;
 }
 
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 export async function run(fetchImpl = fetch) {
   console.log("1. Minting Avis Budget OAuth2 token...");
   const oauth = await req(fetchImpl, "POST", "/oauth/token/v2", {
@@ -78,6 +101,7 @@ export async function run(fetchImpl = fetch) {
     `   -> Selected ${chosen.category.vehicle_class_code} (${chosen.category.make_model}), rate_code=${rateCode}`,
   );
 
+  await confirmLiveWrite(`Avis Budget car reservation (${chosen.category.vehicle_class_code})`);
   console.log("4. Creating car rental reservation...");
   const booked = await req(fetchImpl, "POST", "/cars/reservation/v2", {
     token,
@@ -91,6 +115,7 @@ export async function run(fetchImpl = fetch) {
   const confirmationNumber = booked.reservation.confirmationNumber;
   console.log(`   -> Confirmed: ${confirmationNumber} (total=${booked.reservation.total.amount} EUR)`);
 
+  await confirmLiveWrite(`Avis Budget reservation cancellation (${confirmationNumber})`);
   console.log("5. Cancelling reservation...");
   const cancelled = await req(fetchImpl, "DELETE", `/cars/reservation/v2/${confirmationNumber}`, { token });
   console.log(`   -> Final status: ${cancelled.reservation.status}`);

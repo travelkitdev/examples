@@ -78,6 +78,11 @@ The tests use fake MCP servers and a scripted Claude client. They need no networ
 - Everything that does not come from a tool result (sights, day plans) is Claude's suggestion and
   is labelled that way.
 
+## Protocol Compatibility & Attribution
+
+- **MCP protocol:** Uses the Streamable HTTP transport with default `initialize` version `2025-06-18` and validates negotiated server revisions (`2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`). Remote tool results and nested schema descriptions are sanitized and length-capped before being passed to the model, and `AGENT_DEBUG` redacts sensitive fields (tokens, emails, passport/booking/session identifiers).
+- **Independent / Not Affiliated:** This template is an independent developer example maintained by TravelKit (Bobin Technology) and is not affiliated with, sponsored by, or endorsed by any third-party MCP server or travel provider referenced above. All third-party brand names and trademarks belong to their respective owners.
+
 ## Licence
 
 MIT. See `LICENSE`.

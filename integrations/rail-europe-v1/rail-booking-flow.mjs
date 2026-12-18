@@ -5,9 +5,10 @@
  * Works against TravelKit Mock Platform (https://mock.travelkit.dev/rail-europe) out of the box.
  * For production/UAT, set ERA_BASE_URL (e.g. https://api.era.raileurope.com),
  * ERA_AUTH_URL (e.g. https://auth.era.raileurope.com), ERA_CLIENT_ID, ERA_CLIENT_SECRET,
- * ERA_POS, and TRAVELKIT_ALLOW_LIVE=true.
+ * ERA_POS, and TRAVELKIT_ALLOW_LIVE=true (plus TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes for prebook/checkout).
  */
 
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const MOCK_HOSTS = new Set(["mock.travelkit.dev", "localhost", "127.0.0.1"]);
@@ -49,6 +50,27 @@ async function req(fetchImpl, method, path, { baseUrl = BASE_URL, token, body, f
   return data;
 }
 
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 export async function run(fetchImpl = fetch) {
   console.log("1. Minting ERA OAuth2 token...");
   const oauth = await req(fetchImpl, "POST", "/oauth20/token", {
@@ -78,6 +100,7 @@ export async function run(fetchImpl = fetch) {
   const offerLocation = search.offers[0].location;
   console.log(`   -> Selected offer: ${offerLocation}`);
 
+  await confirmLiveWrite(`Rail Europe ERA prebook (${offerLocation})`);
   console.log("3. Prebooking rail journey...");
   const prebook = await req(fetchImpl, "POST", "/bookings", {
     token,
@@ -88,6 +111,7 @@ export async function run(fetchImpl = fetch) {
   });
   console.log(`   -> Prebooked bookingId: ${prebook.id} (status=${prebook.bookingStatus})`);
 
+  await confirmLiveWrite(`Rail Europe ERA ticket checkout confirm (${prebook.id} — non-reversed by starter)`);
   console.log("4. Confirming ticket checkout...");
   const confirmed = await req(fetchImpl, "POST", `/bookings/${prebook.id}/checkout/confirm`, { token });
   console.log(

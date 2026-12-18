@@ -4,10 +4,12 @@
  * Zero external dependencies (Node.js >= 22).
  *
  * Works out of the box against https://mock.travelkit.dev/expedia-rapid (default).
- * For production https://api.ean.com, set EXPEDIA_BASE_URL, EAN_API_KEY, EAN_SECRET,
- * and TRAVELKIT_ALLOW_LIVE=true.
+ * For production https://api.ean.com (or test https://test.ean.com), set EXPEDIA_BASE_URL,
+ * EAN_API_KEY, EAN_SECRET, and TRAVELKIT_ALLOW_LIVE=true (plus TTY confirmation or
+ * TRAVELKIT_CONFIRM_LIVE_WRITE=yes for booking/cancel).
  */
 import { createHash } from "node:crypto";
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const BASE_URL = (process.env.EXPEDIA_BASE_URL ?? "https://mock.travelkit.dev/expedia-rapid").replace(/\/+$/, "");
@@ -40,12 +42,34 @@ function eanHeaders(extra = {}) {
   const ts = Math.floor(Date.now() / 1000);
   const sig = createHash("sha512").update(`${API_KEY}${SECRET}${ts}`).digest("hex");
   return {
-    Authorization: `EAN apikey=${API_KEY},signature=${sig},timestamp=${ts}`,
+    Authorization: `EAN APIKey=${API_KEY},Signature=${sig},timestamp=${ts}`,
     Accept: "application/json",
+    "Accept-Encoding": "gzip",
     "Customer-Ip": "203.0.113.10",
     "User-Agent": "TravelKitExpediaStarter/1.0",
     ...extra,
   };
+}
+
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
 }
 
 export async function runExpediaBookingFlow(fetchImpl = fetch) {
@@ -106,6 +130,7 @@ export async function runExpediaBookingFlow(fetchImpl = fetch) {
   }
 
   // 4. Create Itinerary (idempotent via affiliate_reference_id)
+  await confirmLiveWrite("Expedia Rapid itinerary booking");
   const bookHref = pc.links.book.href;
   const bookRes = await fetchImpl(safeSameOriginHref(bookHref), {
     method: "POST",
@@ -133,6 +158,7 @@ export async function runExpediaBookingFlow(fetchImpl = fetch) {
   console.log("5. Retrieved status:", retrieved.rooms[0].status);
 
   // 6. Cancel Itinerary
+  await confirmLiveWrite(`Expedia Rapid itinerary cancellation (${booked.itinerary_id})`);
   const cxlRes = await fetchImpl(safeSameOriginHref(booked.links.cancel.href), {
     method: "DELETE",
     headers: eanHeaders(),

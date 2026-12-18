@@ -4,9 +4,11 @@
  *
  * Works against TravelKit Mock Platform (https://mock.travelkit.dev/getyourguide) out of the box.
  * Note: The mock simplifies cart/booking payloads compared to the full GetYourGuide Partner spec.
- * For production, set GYG_BASE_URL, GYG_ACCESS_TOKEN, and TRAVELKIT_ALLOW_LIVE=true.
+ * For production, set GYG_BASE_URL, GYG_ACCESS_TOKEN, and TRAVELKIT_ALLOW_LIVE=true
+ * (plus TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes for cart/booking/cancel).
  */
 
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const BASE_URL = (process.env.GYG_BASE_URL ?? "https://mock.travelkit.dev/getyourguide").replace(/\/+$/, "");
@@ -44,12 +46,34 @@ async function req(fetchImpl, method, path, body) {
   return data;
 }
 
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 export async function run(fetchImpl = fetch) {
   console.log(`1. Fetching availabilities for tour ${TOUR_ID}...`);
   const avail = await req(fetchImpl, "GET", `/1/tours/${TOUR_ID}/availability?date=2027-06-15`);
   const slot = avail.data.availabilities[0].start_time;
   console.log(`   -> Selected slot: ${slot}`);
 
+  await confirmLiveWrite(`GetYourGuide cart hold & booking (${TOUR_ID})`);
   console.log("2. Holding cart...");
   const cart = await req(fetchImpl, "POST", "/1/carts", {
     tour_id: TOUR_ID,
@@ -67,6 +91,7 @@ export async function run(fetchImpl = fetch) {
   const bookingId = booked.data.booking.booking_id;
   console.log(`   -> Confirmed booking_id: ${bookingId} (voucher=${booked.data.booking.voucher_code})`);
 
+  await confirmLiveWrite(`GetYourGuide booking cancellation (${bookingId})`);
   console.log("4. Cancelling booking...");
   const cancelled = await req(fetchImpl, "DELETE", `/1/bookings/${bookingId}`);
   const finalStatus = cancelled?.data?.booking?.status ?? cancelled?.data?.status ?? "cancelled";

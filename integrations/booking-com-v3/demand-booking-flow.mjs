@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /**
- * Booking.com Demand API v3.1 — Contract-Shaped Stateful Booking Flow (Zero Dependencies)
+ * Booking.com Demand API v3.1 (legacy contract-shaped mock; live API is v3.3) — Stateful Booking Flow
  *
  * Works against TravelKit Mock Platform (https://mock.travelkit.dev/booking-com) out of the box.
- * Uses the real Booking.com Demand API v3.1 /3.1/* path structure.
+ * Uses the Booking.com Demand API v3.1 /3.1/* path structure (for v3.3 live/sandbox, adjust path to /3.3/*).
  * For production/sandbox, set BOOKING_BASE_URL (e.g. https://demandapi-sandbox.booking.com),
  * BOOKING_TOKEN, BOOKING_AFFILIATE_ID, and TRAVELKIT_ALLOW_LIVE=true.
+ * Live write operations (order create/cancel) also require TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes.
  */
 
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const BASE_URL = (process.env.BOOKING_BASE_URL ?? "https://mock.travelkit.dev/booking-com").replace(/\/+$/, "");
@@ -47,14 +49,36 @@ async function post(fetchImpl, path, body) {
   return data;
 }
 
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
+}
+
 export async function run(fetchImpl = fetch) {
   console.log(`1. Searching accommodation ${ACCOMMODATION_ID} at ${BASE_URL}...`);
   const search = await post(fetchImpl, "/3.1/accommodations/search", {
+    booker: { country: "nl", platform: "desktop" },
     checkin: "2027-06-10",
     checkout: "2027-06-13",
     currency: "EUR",
     accommodations: [ACCOMMODATION_ID],
-    guests: { number_of_adults: 2 },
+    guests: { number_of_adults: 2, number_of_rooms: 1 },
   });
   const productId = search.data[0].products[0].id;
   console.log(`   -> Found product: ${productId}`);
@@ -67,6 +91,7 @@ export async function run(fetchImpl = fetch) {
   const orderToken = preview.data.order_token;
   console.log(`   -> order_token: ${orderToken}`);
 
+  await confirmLiveWrite(`Booking.com order create (${orderToken})`);
   console.log("3. Creating confirmed order...");
   const created = await post(fetchImpl, "/3.1/orders/create", {
     order_token: orderToken,
@@ -76,6 +101,7 @@ export async function run(fetchImpl = fetch) {
   const orderId = created.data.order_id;
   console.log(`   -> Created order_id: ${orderId} (status=${created.data.status})`);
 
+  await confirmLiveWrite(`Booking.com order cancel (${orderId})`);
   console.log("4. Cancelling order...");
   const cancelled = await post(fetchImpl, "/3.1/orders/cancel", { order: orderId });
   console.log(`   -> Cancelled order_id: ${orderId} (status=${cancelled.data.status})`);

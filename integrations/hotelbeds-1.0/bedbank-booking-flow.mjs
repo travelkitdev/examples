@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
  * Contract-shaped Hotelbeds Hotel API 1.0 end-to-end bedbank booking client.
- * For production, set HOTELBEDS_BASE_URL=https://api.hotelbeds.com, HOTELBEDS_API_KEY,
- * HOTELBEDS_SECRET, and TRAVELKIT_ALLOW_LIVE=true.
+ * Test/evaluation host: https://api.test.hotelbeds.com | Live production host: https://api.hotelbeds.com.
+ * For non-mock targets, set HOTELBEDS_BASE_URL, HOTELBEDS_API_KEY, HOTELBEDS_SECRET, and
+ * TRAVELKIT_ALLOW_LIVE=true (plus TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes for booking/cancel).
  */
 import { createHash } from "node:crypto";
+import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 
 const BASE_URL = (process.env.HOTELBEDS_BASE_URL ?? "https://mock.travelkit.dev/hotelbeds").replace(/\/+$/, "");
@@ -31,6 +33,27 @@ function hbHeaders() {
     "User-Agent": "TravelKit-Starter/hotelbeds-1.0/1.0",
     "Content-Type": "application/json",
   };
+}
+
+async function confirmLiveWrite(action) {
+  if (IS_MOCK || process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes") return;
+  if (!process.stdin.isTTY) {
+    throw new Error(
+      `Aborted before live write (${action}) in a non-interactive shell. ` +
+        `Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes.`,
+    );
+  }
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question(
+      `\nWARNING: About to execute LIVE ${action} against ${BASE_URL}.\nType "yes" to confirm (default: No): `,
+    );
+    if (answer.trim().toLowerCase() !== "yes") {
+      throw new Error(`Aborted before live write (${action}): not confirmed.`);
+    }
+  } finally {
+    rl.close();
+  }
 }
 
 export async function runHotelbedsFlow(fetchImpl = fetch) {
@@ -62,7 +85,8 @@ export async function runHotelbedsFlow(fetchImpl = fetch) {
   const bookableKey = checked.hotel.rooms[0].rates[0].rateKey;
   console.log("2. Confirmed BOOKABLE net:", checked.hotel.totalNet);
 
-  // 3. Create Booking
+  // 3. Create Booking (clientReference max 20 chars per Hotelbeds spec; 2 adult paxes match occupancy)
+  await confirmLiveWrite(`Hotelbeds booking creation (net ${checked.hotel.totalNet})`);
   const bRes = await fetchImpl(`${BASE_URL}/hotel-api/1.0/bookings`, {
     method: "POST",
     headers: hbHeaders(),
@@ -72,10 +96,13 @@ export async function runHotelbedsFlow(fetchImpl = fetch) {
       rooms: [
         {
           rateKey: bookableKey,
-          paxes: [{ roomId: 1, type: "AD", name: "Ada", surname: "Lovelace" }],
+          paxes: [
+            { roomId: 1, type: "AD", name: "Ada", surname: "Lovelace" },
+            { roomId: 1, type: "AD", name: "Charles", surname: "Babbage" },
+          ],
         },
       ],
-      clientReference: `HB-STARTER-${Date.now()}`,
+      clientReference: `TK-HB-${String(Date.now()).slice(-10)}`,
     }),
   });
   if (!bRes.ok) throw new Error(`Booking failed: ${bRes.status}`);
@@ -83,6 +110,7 @@ export async function runHotelbedsFlow(fetchImpl = fetch) {
   console.log("3. Confirmed reference:", booking.reference);
 
   // 4. Cancel (requires cancellationFlag=CANCELLATION)
+  await confirmLiveWrite(`Hotelbeds booking cancellation (${booking.reference})`);
   const dRes = await fetchImpl(
     `${BASE_URL}/hotel-api/1.0/bookings/${booking.reference}?cancellationFlag=CANCELLATION`,
     { method: "DELETE", headers: hbHeaders(), signal: AbortSignal.timeout(15_000) },

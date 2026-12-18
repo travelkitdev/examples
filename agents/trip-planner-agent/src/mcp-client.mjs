@@ -11,6 +11,13 @@
  */
 
 export const PROTOCOL_VERSION = "2025-06-18";
+/** MCP protocol revisions this Streamable HTTP client negotiates and supports. */
+export const SUPPORTED_PROTOCOL_VERSIONS = new Set([
+  "2025-11-25",
+  "2025-06-18",
+  "2025-03-26",
+  "2024-11-05",
+]);
 /** Per-request timeout in milliseconds. */
 export const DEFAULT_TIMEOUT_MS = 30_000;
 /** Largest response body the client reads, in bytes. */
@@ -172,7 +179,13 @@ export function createMcpClient({
         capabilities: {},
         clientInfo: clientInfo ?? { name: "travelkit-agent", version: "0.1.0" },
       });
-      protocolVersion = result.protocolVersion ?? PROTOCOL_VERSION;
+      const negotiated = result?.protocolVersion ?? PROTOCOL_VERSION;
+      if (typeof negotiated !== "string" || !SUPPORTED_PROTOCOL_VERSIONS.has(negotiated)) {
+        throw new McpError(
+          `initialize: unsupported MCP protocol version ${JSON.stringify(negotiated)} from ${url}`,
+        );
+      }
+      protocolVersion = negotiated;
       const res = await withTimeout("notifications/initialized", (signal) =>
         post({ jsonrpc: "2.0", method: "notifications/initialized" }, signal),
       );

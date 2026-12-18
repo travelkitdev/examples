@@ -113,11 +113,11 @@
     },
     {
       "code": "TR-SHY-YOLCU",
-      "name": "Turkey Regulation on Air Passenger Rights (SHY-YOLCU)",
-      "jurisdiction": "Turkey (DGCA / SHGM)",
+      "name": "Türkiye Regulation on Air Passenger Rights (SHY-YOLCU)",
+      "jurisdiction": "Türkiye (DGCA / SHGM)",
       "currency": "EUR",
-      "payoutCurrencyNote": "Amounts are denominated in EUR and paid in Turkish Lira (TRY) at the Central Bank of the Republic of Turkey (TCMB) foreign exchange selling rate on the date of payment.",
-      "scope": "Flights departing from airports in Turkey on any carrier, and flights arriving in Turkey from abroad on Turkish-licensed air carriers.",
+      "payoutCurrencyNote": "Amounts are denominated in EUR and paid in Turkish Lira (TRY) at the Central Bank of the Republic of Türkiye (TCMB) foreign exchange selling rate on the date of payment.",
+      "scope": "Flights departing from airports in Türkiye on any carrier, and flights arriving in Türkiye from abroad on Turkish-licensed air carriers.",
       "officialCitationUrl": "https://web.shgm.gov.tr/documents/sivilhavacilik/files/mevzuat/sektorel/yonetmelikler/SHY-YOLCU.pdf",
       "delayCompensationThresholdMinutes": 180,
       "cancellationNoticeExemptionDays": 14,
@@ -125,7 +125,7 @@
       "refundDeadlineDays": 7,
       "distanceBands": [
         {
-          "label": "Domestic flights within Turkey",
+          "label": "Domestic flights within Türkiye",
           "domestic": true,
           "compensationAmount": "100.00",
           "rerouteReductionMaxDelayMinutes": 120,
@@ -195,12 +195,12 @@
       },
       "involuntaryDeniedBoardingTiers": [
         {
-          "label": "Domestic 1-2h delay / International 1-4h delay",
+          "label": "Domestic >1h to <2h delay / International >1h to <4h delay",
           "fareMultiplierPercent": 200,
           "capAmount": "1075.00"
         },
         {
-          "label": "Domestic > 2h delay / International > 4h delay",
+          "label": "Domestic >= 2h delay / International >= 4h delay",
           "fareMultiplierPercent": 400,
           "capAmount": "2150.00"
         }

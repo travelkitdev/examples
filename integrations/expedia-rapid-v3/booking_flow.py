@@ -3,11 +3,14 @@
 Contract-shaped Expedia Group Rapid API v3 end-to-end lodging booking client (Python stdlib only).
 
 Set EXPEDIA_BASE_URL, EAN_API_KEY, EAN_SECRET, and TRAVELKIT_ALLOW_LIVE=true to switch from
-https://mock.travelkit.dev/expedia-rapid to https://api.ean.com.
+https://mock.travelkit.dev/expedia-rapid to https://test.ean.com or https://api.ean.com.
+Live writes (create/cancel itinerary) also require TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes.
 """
+import gzip
 import hashlib
 import json
 import os
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -33,14 +36,30 @@ def ean_headers(extra=None):
     ts = str(int(time.time()))
     sig = hashlib.sha512(f"{API_KEY}{SECRET}{ts}".encode()).hexdigest()
     headers = {
-        "Authorization": f"EAN apikey={API_KEY},signature={sig},timestamp={ts}",
+        "Authorization": f"EAN APIKey={API_KEY},Signature={sig},timestamp={ts}",
         "Accept": "application/json",
+        "Accept-Encoding": "gzip",
         "Customer-Ip": "203.0.113.10",
         "User-Agent": "TravelKitExpediaPythonStarter/1.0",
     }
     if extra:
         headers.update(extra)
     return headers
+
+
+def confirm_live_write(action):
+    if _IS_MOCK or os.getenv("TRAVELKIT_CONFIRM_LIVE_WRITE") == "yes":
+        return
+    if not sys.stdin.isatty():
+        raise RuntimeError(
+            f"Aborted before live write ({action}) in a non-interactive shell. "
+            "Run in an interactive TTY to confirm or set TRAVELKIT_CONFIRM_LIVE_WRITE=yes."
+        )
+    answer = input(
+        f'\nWARNING: About to execute LIVE {action} against {BASE_URL}.\nType "yes" to confirm (default: No): '
+    )
+    if answer.strip().lower() != "yes":
+        raise RuntimeError(f"Aborted before live write ({action}): not confirmed.")
 
 
 def http_json(method, path, body=None):
@@ -54,7 +73,10 @@ def http_json(method, path, body=None):
     headers = ean_headers({"Content-Type": "application/json"} if body is not None else None)
     req = urllib.request.Request(target, data=data, headers=headers, method=method)
     with urllib.request.urlopen(req, timeout=15) as resp:
-        raw = resp.read().decode()
+        raw_bytes = resp.read()
+        if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+            raw_bytes = gzip.decompress(raw_bytes)
+        raw = raw_bytes.decode()
         return resp.status, (json.loads(raw) if raw else None)
 
 
@@ -86,12 +108,14 @@ def main():
         return
 
     # 3. Create Itinerary
+    confirm_live_write("Expedia Rapid itinerary booking")
     status, booked = http_json(
         "POST",
         pc["links"]["book"]["href"],
         body={
             "affiliate_reference_id": f"PY-STARTER-{int(time.time())}",
             "email": "developer@example.com",
+            "phone": {"country_code": "90", "area_code": "212", "number": "5550101"},
             "rooms": [{"given_name": "Ada", "family_name": "Lovelace", "smoking": False}],
             "payments": [{"type": "affiliate_collect"}],
         },
@@ -100,6 +124,7 @@ def main():
     print("3. Booked itinerary_id:", booked["itinerary_id"])
 
     # 4. Cancel
+    confirm_live_write(f"Expedia Rapid itinerary cancellation ({booked['itinerary_id']})")
     status, _ = http_json("DELETE", booked["links"]["cancel"]["href"])
     assert status == 204
     print("4. Canceled itinerary (204 No Content).")

@@ -38,7 +38,12 @@ function headers(extra = {}) {
 
 async function confirmLivePayment(offer, io = {}) {
   if (IS_MOCK) return;
-  if (process.env.TRAVELKIT_CONFIRM_LIVE_PAYMENT === "yes") return;
+  if (
+    process.env.TRAVELKIT_CONFIRM_LIVE_PAYMENT === "yes" ||
+    process.env.TRAVELKIT_CONFIRM_LIVE_WRITE === "yes"
+  ) {
+    return;
+  }
 
   const input = io.input ?? process.stdin;
   const output = io.output ?? process.stdout;
@@ -124,7 +129,13 @@ export async function runDuffelFlightFlow(fetchImpl = fetch) {
     signal: AbortSignal.timeout(15_000),
     body: JSON.stringify({ data: { order_id: order.id } }),
   });
+  if (!qRes.ok) throw new Error(`Cancellation quote failed: ${qRes.status} ${await qRes.text()}`);
   const { data: quote } = await qRes.json();
+  await confirmLivePayment({
+    id: `cancel:${order.id}`,
+    total_amount: quote.refund_amount ?? "0",
+    total_currency: quote.refund_currency ?? offer.total_currency,
+  });
   const cRes = await fetchImpl(`${BASE_URL}/air/order_cancellations/${quote.id}/actions/confirm`, {
     method: "POST",
     headers: headers(),
