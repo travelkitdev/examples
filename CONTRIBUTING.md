@@ -5,7 +5,9 @@ Thank you for helping improve **`travelkitdev/examples`**—the CC BY 4.0 refere
 ## What You Can Contribute
 
 - **Reference datasets (`datasets/`):** Corrections, newly opened hub airports/stations, updated statutory passenger-rights thresholds, or additional standardized lookup tables.
+- **Domain context packs (`context-packs/`):** Clarifications, terminology updates, or additional travel domain reference packs in `JSON` and paste-ready `Markdown` format (CC BY 4.0).
 - **Normalized JSON Schemas (`schemas/v1/`):** Clarifications, additional examples, or backwards-compatible optional fields (breaking schema changes require a new major version).
+- **API integration starters (`integrations/`):** Bug fixes, contract updates, or new zero-dependency Node.js/Python booking starters aligned with `mock.travelkit.dev` (must refuse non-mock hosts unless `TRAVELKIT_ALLOW_LIVE=true`).
 - **Agent templates (`agents/`):** Bug fixes, resilience improvements, or new read-only templates with deterministic offline tests.
 - **Test fixtures (`fixtures/`):** Edge-case synthetic travel payloads (DST transitions, zero-decimal currencies, self-transfers, partial cancellations).
 
@@ -28,6 +30,34 @@ const files = walk(".");
 for (const f of files) JSON.parse(fs.readFileSync(f,"utf8"));
 console.log("OK:", files.length, "JSON files valid");
 '
+
+# Validate fixtures against Travel JSON Schemas v1 (Ajv Draft 2020-12)
+mkdir -p /tmp/tk-schema-check
+npm --prefix /tmp/tk-schema-check install --no-save --ignore-scripts ajv@8.17.1 ajv-formats@3.0.1
+NODE_PATH=/tmp/tk-schema-check/node_modules node -e '
+const fs = require("fs"), path = require("path");
+const Ajv2020 = require("ajv/dist/2020").default;
+const addFormats = require("ajv-formats");
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+addFormats(ajv);
+for (const f of fs.readdirSync("schemas/v1").filter(x => x.endsWith(".json") && x !== "index.json")) {
+  ajv.addSchema(JSON.parse(fs.readFileSync(path.join("schemas/v1", f), "utf8")));
+}
+const schemaByFixture = {
+  "flight-offer.json": "https://travelkit.dev/schemas/v1/offer.json",
+  "hotel-offer.json": "https://travelkit.dev/schemas/v1/offer.json",
+};
+for (const f of fs.readdirSync("fixtures").filter(x => x.endsWith(".json"))) {
+  const doc = JSON.parse(fs.readFileSync(path.join("fixtures", f), "utf8"));
+  const validate = ajv.getSchema(doc.$schema || schemaByFixture[f]);
+  if (!validate || !validate(doc)) throw new Error(`fixtures/${f} failed validation: ${JSON.stringify(validate?.errors)}`);
+}
+console.log("OK: all fixtures pass Travel JSON Schema v1 validation.");
+'
+
+# Syntax-check JS and Python integration starters
+for f in integrations/*/*.mjs; do node --check "$f"; done
+for f in integrations/*/*.py; do python3 -m py_compile "$f"; done
 
 # Run agent template unit tests (offline, no API key needed)
 for d in agents/*; do [ -f "$d/package.json" ] && (cd "$d" && npm test); done

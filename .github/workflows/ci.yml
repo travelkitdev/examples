@@ -107,7 +107,7 @@ jobs:
       - name: Validate fixtures against Travel JSON Schemas v1 (Ajv Draft 2020-12)
         run: |
           mkdir -p /tmp/tk-schema-check
-          npm --prefix /tmp/tk-schema-check install --no-save ajv@8.17.1 ajv-formats@3.0.1
+          npm --prefix /tmp/tk-schema-check install --no-save --ignore-scripts ajv@8.17.1 ajv-formats@3.0.1
           NODE_PATH=/tmp/tk-schema-check/node_modules node -e '
             const fs = require("fs"), path = require("path");
             const Ajv2020 = require("ajv/dist/2020").default;
@@ -152,3 +152,16 @@ jobs:
               (cd "$d" && npm test)
             fi
           done
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: TruffleHog
+        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
+        with:
+          extra_args: --results=verified,unknown

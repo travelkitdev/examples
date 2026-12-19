@@ -8,8 +8,8 @@
   "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
   "sources": [
     {
-      "label": "European Commission — Visa Policy",
-      "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en"
+      "label": "European Commission — Schengen & Visa Policy",
+      "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/eu-visa-policy_en"
     },
     {
       "label": "US Department of State — Visa Categories",
