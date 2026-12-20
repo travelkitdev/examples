@@ -1,0 +1,10 @@
+{
+  "name": "TravelKit.dev Examples & Sandboxes (Node 22 + Python)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "postCreateCommand": "cd ci-red-green-mock && npm test"
+}

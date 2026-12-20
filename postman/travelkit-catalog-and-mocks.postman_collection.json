@@ -1,0 +1,455 @@
+{
+  "info": {
+    "_postman_id": "a64c21e0-90b5-4c89-9a71-8f206f8c0001",
+    "name": "TravelKit.dev — Catalog API v1 & 9 Travel Mock Sandboxes",
+    "description": "Keyless, zero-NDA Postman v2.1 collection covering the TravelKit.dev CC BY 4.0 Catalog API v1, live MCP status/discovery files, and all 9 stateful travel API sandboxes on mock.travelkit.dev (Expedia Rapid v3, Duffel Air v2, Hotelbeds 1.0, Booking.com v3.3, GetYourGuide v1, Apaleo PMS v1, Airwallex VCC v1, Rail Europe ERA v1, Avis Budget Cars v2). Uses public synthetic demo credentials only — never send live provider credentials.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "siteBaseUrl", "value": "https://travelkit.dev" },
+    { "key": "mockBaseUrl", "value": "https://mock.travelkit.dev" },
+    { "key": "sessionId", "value": "postman-demo-session" },
+    { "key": "expediaApiKey", "value": "tk_demo_key" },
+    { "key": "expediaSecret", "value": "tk_demo_secret" },
+    { "key": "duffelToken", "value": "duffel_test_tk_demo" },
+    { "key": "hotelbedsApiKey", "value": "tk_hb_demo_key" },
+    { "key": "hotelbedsSecret", "value": "tk_hb_demo_secret" },
+    { "key": "bookingToken", "value": "tk_bk_demo_token" },
+    { "key": "bookingAffiliateId", "value": "123456" },
+    { "key": "gygToken", "value": "tk_gyg_demo_token" },
+    { "key": "apaleoClientId", "value": "tk_apaleo_client" },
+    { "key": "apaleoClientSecret", "value": "tk_apaleo_secret" },
+    { "key": "apaleoToken", "value": "" },
+    { "key": "airwallexClientId", "value": "tk_awx_client" },
+    { "key": "airwallexApiKey", "value": "tk_awx_key" },
+    { "key": "airwallexToken", "value": "" },
+    { "key": "eraClientId", "value": "tk_era_client" },
+    { "key": "eraClientSecret", "value": "tk_era_secret" },
+    { "key": "eraPos", "value": "tk_pos_demo" },
+    { "key": "eraToken", "value": "" },
+    { "key": "abgClientId", "value": "tk_abg_demo_client" },
+    { "key": "abgClientSecret", "value": "tk_abg_demo_secret" },
+    { "key": "abgToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. TravelKit Catalog API v1 & Discovery",
+      "item": [
+        {
+          "name": "Catalog Index",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{siteBaseUrl}}/catalog/v1/index.json"
+          }
+        },
+        {
+          "name": "Catalog OpenAPI 3.1 Spec",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{siteBaseUrl}}/catalog/v1/openapi.json"
+          }
+        },
+        {
+          "name": "Sample MCP Record (TravelKit Unified MCP)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{siteBaseUrl}}/catalog/v1/mcp/travelkit-mcp.json"
+          }
+        },
+        {
+          "name": "Sample API Record (Duffel Air API)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{siteBaseUrl}}/catalog/v1/api/duffel-api.json"
+          }
+        },
+        {
+          "name": "Live MCP Status Snapshot",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{siteBaseUrl}}/status.json"
+          }
+        },
+        {
+          "name": "APIs.json Discovery Index",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{siteBaseUrl}}/apis.json"
+          }
+        },
+        {
+          "name": "Agent Skills Discovery Index (.well-known)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{siteBaseUrl}}/.well-known/agent-skills/index.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Mock Platform Discovery & Webhooks",
+      "item": [
+        {
+          "name": "Mock OpenAPI 3.1 Contract",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{mockBaseUrl}}/openapi.json"
+          }
+        },
+        {
+          "name": "List Signed Webhook Event Specs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{mockBaseUrl}}/_webhooks/events"
+          }
+        },
+        {
+          "name": "Preview Signed Duffel Webhook",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"duffel\",\n  \"eventType\": \"order.airline_initiated_change_detected\",\n  \"secret\": \"whsec_tk_demo\"\n}"
+            },
+            "url": "{{mockBaseUrl}}/_webhooks/preview"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Expedia Group Rapid v3 (EAN SHA-512)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ts = Math.floor(Date.now() / 1000).toString();",
+              "const key = pm.collectionVariables.get('expediaApiKey') || 'tk_demo_key';",
+              "const secret = pm.collectionVariables.get('expediaSecret') || 'tk_demo_secret';",
+              "const sig = CryptoJS.SHA512(key + secret + ts).toString(CryptoJS.enc.Hex);",
+              "pm.variables.set('expediaAuthHeader', `EAN apikey=${key},signature=${sig},timestamp=${ts}`);"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Shop Property Availability (10001)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "{{expediaAuthHeader}}" },
+              { "key": "Customer-Ip", "value": "203.0.113.10" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "url": "{{mockBaseUrl}}/expedia-rapid/v3/properties/availability?checkin=2026-12-26&checkout=2026-12-28&currency=USD&country_code=US&language=en-US&occupancy=2&property_id=10001&sales_channel=website&sales_environment=hotel_only&rate_plan_count=1"
+          }
+        },
+        {
+          "name": "List Synthetic Regions",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "{{expediaAuthHeader}}" }
+            ],
+            "url": "{{mockBaseUrl}}/expedia-rapid/v3/regions?country_code=TR"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Duffel Air API v2 (Bearer)",
+      "item": [
+        {
+          "name": "Create Flight Offer Request (LHR -> IST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{duffelToken}}" },
+              { "key": "Duffel-Version", "value": "v2" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"slices\": [\n      {\n        \"origin\": \"LHR\",\n        \"destination\": \"IST\",\n        \"departure_date\": \"2026-12-28\"\n      }\n    ],\n    \"passengers\": [{ \"type\": \"adult\" }],\n    \"cabin_class\": \"economy\"\n  }\n}"
+            },
+            "url": "{{mockBaseUrl}}/duffel/air/offer_requests"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Hotelbeds Hotel API 1.0 (SHA-256)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ts = Math.floor(Date.now() / 1000).toString();",
+              "const key = pm.collectionVariables.get('hotelbedsApiKey') || 'tk_hb_demo_key';",
+              "const secret = pm.collectionVariables.get('hotelbedsSecret') || 'tk_hb_demo_secret';",
+              "const sig = CryptoJS.SHA256(key + secret + ts).toString(CryptoJS.enc.Hex);",
+              "pm.variables.set('hotelbedsSignature', sig);"
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "name": "Search Bedbank Availability",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Api-key", "value": "{{hotelbedsApiKey}}" },
+              { "key": "X-Signature", "value": "{{hotelbedsSignature}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stay\": { \"checkIn\": \"2026-12-26\", \"checkOut\": \"2026-12-28\" },\n  \"occupancies\": [{ \"rooms\": 1, \"adults\": 2, \"children\": 0 }],\n  \"hotels\": { \"hotel\": [10001, 10002] }\n}"
+            },
+            "url": "{{mockBaseUrl}}/hotelbeds/hotel-api/1.0/hotels"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Booking.com Demand API v3.3",
+      "item": [
+        {
+          "name": "Search Accommodations (v3.3)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{bookingToken}}" },
+              { "key": "X-Affiliate-Id", "value": "{{bookingAffiliateId}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"checkin\": \"2026-12-26\",\n  \"checkout\": \"2026-12-28\",\n  \"city\": -755070,\n  \"guests\": { \"number_of_adults\": 2, \"number_of_rooms\": 1 },\n  \"booker\": { \"country\": \"gb\", \"platform\": \"desktop\" }\n}"
+            },
+            "url": "{{mockBaseUrl}}/booking-com/3.3/accommodations/search"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. GetYourGuide Partner API v1",
+      "item": [
+        {
+          "name": "Search Tours & Activities",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "X-Access-Token", "value": "{{gygToken}}" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{mockBaseUrl}}/getyourguide/1/tours?q=istanbul"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Apaleo PMS API v1 (OAuth2)",
+      "item": [
+        {
+          "name": "1. Mint OAuth2 Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.access_token) pm.collectionVariables.set('apaleoToken', data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials" },
+                { "key": "client_id", "value": "{{apaleoClientId}}" },
+                { "key": "client_secret", "value": "{{apaleoClientSecret}}" }
+              ]
+            },
+            "url": "{{mockBaseUrl}}/apaleo/connect/token"
+          }
+        },
+        {
+          "name": "2. Query PMS Room Offers",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apaleoToken}}" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "url": "{{mockBaseUrl}}/apaleo/booking/v1/offers?propertyId=MUC&arrival=2026-12-26&departure=2026-12-28&adults=2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Airwallex Travel VCC Issuing v1",
+      "item": [
+        {
+          "name": "1. Authenticate (API Key -> Bearer)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.token) pm.collectionVariables.set('airwallexToken', data.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-client-id", "value": "{{airwallexClientId}}" },
+              { "key": "x-api-key", "value": "{{airwallexApiKey}}" }
+            ],
+            "url": "{{mockBaseUrl}}/airwallex/api/v1/authentication/login"
+          }
+        },
+        {
+          "name": "2. Create Single-Use Travel Virtual Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{airwallexToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"request_id\": \"req_postman_001\",\n  \"purpose\": \"COMMERCIAL\",\n  \"form_factor\": \"VIRTUAL\",\n  \"is_personalized\": false,\n  \"program\": { \"type\": \"PREPAID\", \"sub_type\": \"B2B_TRAVEL\" },\n  \"authorization_controls\": {\n    \"transaction_limits\": { \"currency\": \"EUR\", \"limits\": [{ \"amount\": 500, \"interval\": \"ALL_TIME\" }] },\n    \"allowed_currencies\": [\"EUR\"]\n  }\n}"
+            },
+            "url": "{{mockBaseUrl}}/airwallex/api/v1/issuing/cards/create"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Rail Europe ERA API v1 (OAuth2 + POS)",
+      "item": [
+        {
+          "name": "1. Mint OAuth2 Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.access_token) pm.collectionVariables.set('eraToken', data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials" },
+                { "key": "client_id", "value": "{{eraClientId}}" },
+                { "key": "client_secret", "value": "{{eraClientSecret}}" }
+              ]
+            },
+            "url": "{{mockBaseUrl}}/rail-europe/oauth20/token"
+          }
+        },
+        {
+          "name": "2. Search Point-to-Point Rail (Paris -> London)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{eraToken}}" },
+              { "key": "X-Point-Of-Sale", "value": "{{eraPos}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"legs\": [\n    {\n      \"origin\": { \"code\": \"FR:paris\" },\n      \"destination\": { \"code\": \"GB:london\" },\n      \"departure\": \"2026-12-28T09:00:00\"\n    }\n  ],\n  \"travelers\": [{ \"age\": 30 }]\n}"
+            },
+            "url": "{{mockBaseUrl}}/rail-europe/offers/point-to-point/searches"
+          }
+        }
+      ]
+    },
+    {
+      "name": "11. Avis Budget Cars API v2 (ACRISS)",
+      "item": [
+        {
+          "name": "1. Mint OAuth2 Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.access_token) pm.collectionVariables.set('abgToken', data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials" },
+                { "key": "client_id", "value": "{{abgClientId}}" },
+                { "key": "client_secret", "value": "{{abgClientSecret}}" }
+              ]
+            },
+            "url": "{{mockBaseUrl}}/avis-budget/oauth/token/v2"
+          }
+        },
+        {
+          "name": "2. Search ACRISS Vehicles (IST)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{abgToken}}" },
+              { "key": "client_id", "value": "{{abgClientId}}" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "url": "{{mockBaseUrl}}/avis-budget/cars/catalog/v2/vehicles?brand=Avis&pickup_location=IST&pickup_date=2026-12-26T10:00:00&dropoff_location=IST&dropoff_date=2026-12-29T10:00:00&country_code=TR"
+          }
+        }
+      ]
+    }
+  ]
+}

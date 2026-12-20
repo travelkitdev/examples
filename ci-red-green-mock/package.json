@@ -1,0 +1,14 @@
+{
+  "name": "travelkit-ci-red-green-mock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Red -> Green CI test example proving two critical travel API guards: Expedia Rapid property_id=99001 (+12% price_changed) confirmation gate and --duplicate signed webhook idempotency.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}
