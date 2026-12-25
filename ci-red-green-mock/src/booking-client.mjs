@@ -1,8 +1,9 @@
 /**
  * Red -> Green Travel Booking & Webhook Safety Reference
  *
- * Demonstrates two classic production travel-tech bugs (RED) and their deterministic fixes (GREEN),
- * aligned with `mock.travelkit.dev` fixtures (`property_id=99001` + `--duplicate` webhooks).
+ * Demonstrates three classic production travel-tech bugs (RED) and their deterministic fixes (GREEN),
+ * aligned with `mock.travelkit.dev` fixtures (`property_id=99001`, `--duplicate` webhooks,
+ * and Hotelbeds APItude 1.0 `X-Signature`).
  */
 
 const encoder = new TextEncoder();
@@ -26,6 +27,74 @@ function timingSafeHexEqual(a, b) {
   let diff = 0;
   for (let i = 0; i < la.length; i++) diff |= la.charCodeAt(i) ^ lb.charCodeAt(i);
   return diff === 0;
+}
+
+const HOTELBEDS_MOCK_BASE_URL = "https://mock.travelkit.dev/hotelbeds";
+
+export async function hotelbedsXSignature(apiKey, secret, unixTimestamp) {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    encoder.encode(`${apiKey}${secret}${unixTimestamp}`),
+  );
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export async function verifyHotelbedsSignature({ apiKey, secret, signature, nowSeconds, windowSeconds = 60 }) {
+  if (!/^[a-f0-9]{64}$/i.test(signature ?? "")) return false;
+  for (let offset = -windowSeconds; offset <= windowSeconds; offset++) {
+    const expected = await hotelbedsXSignature(apiKey, secret, nowSeconds + offset);
+    if (timingSafeHexEqual(signature, expected)) return true;
+  }
+  return false;
+}
+
+async function hotelbedsSearchRequest(payload, headers, { baseUrl, fetchImpl }) {
+  const res = await fetchImpl(`${baseUrl}/hotel-api/1.0/hotels`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(payload),
+  });
+  return { status: res.status, ok: res.ok, headers: res.headers, body: await res.json() };
+}
+
+/**
+ * RED (Buggy): Signs with a caller-supplied timestamp/secret that may be stale or mismatched,
+ * causing `mock.travelkit.dev/hotelbeds` to reject the request with `401 UNAUTHORIZED`.
+ */
+export async function naiveHotelbedsSearch(
+  payload,
+  { apiKey, secret, timestampSeconds, baseUrl = HOTELBEDS_MOCK_BASE_URL, fetchImpl = fetch },
+) {
+  const headers = {
+    "Api-key": apiKey,
+    "X-Signature": await hotelbedsXSignature(apiKey, secret, timestampSeconds),
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  };
+  return hotelbedsSearchRequest(payload, headers, { baseUrl, fetchImpl });
+}
+
+/**
+ * GREEN (Fixed): Computes a fresh unix-seconds timestamp and SHA-256 hex digest per request
+ * using Node.js Web Crypto, so `mock.travelkit.dev/hotelbeds` responds `200 OK`.
+ */
+export async function guardedHotelbedsSearch(
+  payload,
+  {
+    apiKey,
+    secret,
+    now = () => Math.floor(Date.now() / 1000),
+    baseUrl = HOTELBEDS_MOCK_BASE_URL,
+    fetchImpl = fetch,
+  },
+) {
+  const headers = {
+    "Api-key": apiKey,
+    "X-Signature": await hotelbedsXSignature(apiKey, secret, now()),
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  };
+  return hotelbedsSearchRequest(payload, headers, { baseUrl, fetchImpl });
 }
 
 /**
