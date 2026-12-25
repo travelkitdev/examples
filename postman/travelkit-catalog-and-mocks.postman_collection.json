@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "a64c21e0-90b5-4c89-9a71-8f206f8c0001",
-    "name": "TravelKit.dev — Catalog API v1 & 9 Travel Mock Sandboxes",
-    "description": "Keyless, zero-NDA Postman v2.1 collection covering the TravelKit.dev CC BY 4.0 Catalog API v1, live MCP status/discovery files, and all 9 stateful travel API sandboxes on mock.travelkit.dev (Expedia Rapid v3, Duffel Air v2, Hotelbeds 1.0, Booking.com v3.3, GetYourGuide v1, Apaleo PMS v1, Airwallex VCC v1, Rail Europe ERA v1, Avis Budget Cars v2). Uses public synthetic demo credentials only — never send live provider credentials.",
+    "name": "TravelKit.dev — Catalog API v1 & 13 Travel Mock Sandboxes",
+    "description": "Keyless, zero-NDA Postman v2.1 collection covering the TravelKit.dev CC BY 4.0 Catalog API v1, live MCP status/discovery files, and all 13 stateful travel API sandboxes on mock.travelkit.dev (Expedia Rapid v3, Duffel Air v2, Hotelbeds 1.0, Booking.com v3.3, GetYourGuide v1, Apaleo PMS v1, Airwallex VCC v1, Rail Europe ERA v1, Avis Budget Cars v2, Amadeus Self-Service Compatibility v2, OCTO Standard Core v1, RateHawk / ETG v3, Airalo Partner eSIM v2). Uses public synthetic demo credentials only — never send live provider credentials.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -29,7 +29,16 @@
     { "key": "eraToken", "value": "" },
     { "key": "abgClientId", "value": "tk_abg_demo_client" },
     { "key": "abgClientSecret", "value": "tk_abg_demo_secret" },
-    { "key": "abgToken", "value": "" }
+    { "key": "abgToken", "value": "" },
+    { "key": "amadeusClientId", "value": "tk_ama_demo_key" },
+    { "key": "amadeusClientSecret", "value": "tk_ama_demo_secret" },
+    { "key": "amadeusToken", "value": "" },
+    { "key": "octoToken", "value": "tk_octo_demo_token" },
+    { "key": "ratehawkKeyId", "value": "tk_etg_key_id" },
+    { "key": "ratehawkApiKey", "value": "tk_etg_demo_secret" },
+    { "key": "airaloClientId", "value": "tk_airalo_client" },
+    { "key": "airaloClientSecret", "value": "tk_airalo_secret" },
+    { "key": "airaloToken", "value": "" }
   ],
   "item": [
     {
@@ -447,6 +456,172 @@
               { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
             ],
             "url": "{{mockBaseUrl}}/avis-budget/cars/catalog/v2/vehicles?brand=Avis&pickup_location=IST&pickup_date=2026-12-26T10:00:00&dropoff_location=IST&dropoff_date=2026-12-29T10:00:00&country_code=TR"
+          }
+        }
+      ]
+    },
+    {
+      "name": "12. Amadeus Self-Service Compatibility Mock (v2/v1)",
+      "item": [
+        {
+          "name": "1. Mint OAuth2 Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.access_token) pm.collectionVariables.set('amadeusToken', data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials" },
+                { "key": "client_id", "value": "{{amadeusClientId}}" },
+                { "key": "client_secret", "value": "{{amadeusClientSecret}}" }
+              ]
+            },
+            "url": "{{mockBaseUrl}}/amadeus-self-service/v1/security/oauth2/token"
+          }
+        },
+        {
+          "name": "2. Search Flight Offers (IST -> LHR)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{amadeusToken}}" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "url": "{{mockBaseUrl}}/amadeus-self-service/v2/shopping/flight-offers?originLocationCode=IST&destinationLocationCode=LHR&departureDate=2027-06-15&adults=1&currencyCode=EUR"
+          }
+        }
+      ]
+    },
+    {
+      "name": "13. OCTO Open Connectivity Standard (Activities)",
+      "item": [
+        {
+          "name": "1. List OCTO Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{octoToken}}" },
+              { "key": "Octo-Capabilities", "value": "octo/pricing" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "url": "{{mockBaseUrl}}/octo/products"
+          }
+        },
+        {
+          "name": "2. Check Availability Slots",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{octoToken}}" },
+              { "key": "Octo-Capabilities", "value": "octo/pricing" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"prod_tk_bosphorus_cruise\",\n  \"optionId\": \"opt_standard\",\n  \"localDateStart\": \"2027-06-15\",\n  \"localDateEnd\": \"2027-06-15\",\n  \"currency\": \"EUR\"\n}"
+            },
+            "url": "{{mockBaseUrl}}/octo/availability"
+          }
+        }
+      ]
+    },
+    {
+      "name": "14. RateHawk / ETG B2B Hotel API v3",
+      "item": [
+        {
+          "name": "1. SERP Region Hotel Search",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "{{ratehawkKeyId}}", "type": "string" },
+                { "key": "password", "value": "{{ratehawkApiKey}}", "type": "string" }
+              ]
+            },
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"checkin\": \"2027-06-10\",\n  \"checkout\": \"2027-06-12\",\n  \"residency\": \"us\",\n  \"region_id\": 2395,\n  \"currency\": \"EUR\",\n  \"guests\": [{ \"adults\": 2, \"children\": [] }]\n}"
+            },
+            "url": "{{mockBaseUrl}}/ratehawk/search/serp/region"
+          }
+        }
+      ]
+    },
+    {
+      "name": "15. Airalo Partner eSIM API v2",
+      "item": [
+        {
+          "name": "1. Mint OAuth2 Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.access_token) pm.collectionVariables.set('airaloToken', body.data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials" },
+                { "key": "client_id", "value": "{{airaloClientId}}" },
+                { "key": "client_secret", "value": "{{airaloClientSecret}}" }
+              ]
+            },
+            "url": "{{mockBaseUrl}}/airalo/v2/token"
+          }
+        },
+        {
+          "name": "2. List Travel eSIM Packages (Japan)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{airaloToken}}" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "url": "{{mockBaseUrl}}/airalo/v2/packages?filter[country]=JP&filter[type]=local"
+          }
+        },
+        {
+          "name": "3. Provision Synthetic eSIM Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{airaloToken}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"package_id\": \"moshi-moshi-7days-1gb\",\n  \"quantity\": 1,\n  \"description\": \"Tokyo trip demo eSIM\"\n}"
+            },
+            "url": "{{mockBaseUrl}}/airalo/v2/orders"
           }
         }
       ]
