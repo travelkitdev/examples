@@ -7,6 +7,8 @@
  * Live runs require an explicit confirmation gate before placing a real `type: "instant"` balance order:
  * confirm the interactive TTY prompt (default: No) or set TRAVELKIT_CONFIRM_LIVE_PAYMENT=yes for
  * non-interactive runs.
+ * Pass DESTINATION=PC1 to exercise `offer_price_changed` (+12%) handling; set
+ * TRAVELKIT_ACCEPT_PRICE_CHANGE=yes only after explicit traveler re-confirmation.
  */
 
 import { createInterface } from "node:readline/promises";
@@ -72,6 +74,23 @@ async function confirmLivePayment(offer, io = {}) {
   }
 }
 
+function findDuffelPriceChangeError(payload) {
+  const errors = Array.isArray(payload?.errors) ? payload.errors : [];
+  const priceErr = errors.find(
+    (e) => e?.code === "offer_price_changed" || e?.code === "price_changed",
+  );
+  if (priceErr) return priceErr;
+  if (payload?.status === "price_changed" || payload?.code === "offer_price_changed") {
+    return { code: payload.code ?? "offer_price_changed", message: payload.message ?? "Offer price changed." };
+  }
+  return null;
+}
+
+function findDuffelSoldOutError(payload) {
+  const errors = Array.isArray(payload?.errors) ? payload.errors : [];
+  return errors.find((e) => e?.code === "offer_no_longer_available" || e?.code === "sold_out") ?? null;
+}
+
 export async function runDuffelFlightFlow(fetchImpl = fetch) {
   // 1. Offer Request
   const orqRes = await fetchImpl(`${BASE_URL}/air/offer_requests`, {
@@ -91,35 +110,101 @@ export async function runDuffelFlightFlow(fetchImpl = fetch) {
   const { data: orq } = await orqRes.json();
   const offer = orq.offers[1] ?? orq.offers[0];
   if (!offer) return { status: "empty" };
+  const quotedTotal = { amount: offer.total_amount, currency: offer.total_currency };
   console.log("1. Offer:", offer.id, offer.total_amount, offer.total_currency);
 
   // Guard real balance debits on live endpoints (mock hosts bypass with zero prompts)
   await confirmLivePayment(offer);
 
-  // 2. Create Order
-  const ordRes = await fetchImpl(`${BASE_URL}/air/orders`, {
-    method: "POST",
-    headers: headers({ "Idempotency-Key": `starter-${Date.now()}` }),
-    signal: AbortSignal.timeout(15_000),
-    body: JSON.stringify({
-      data: {
-        type: "instant",
-        selected_offers: [offer.id],
-        passengers: [
-          {
-            id: offer.passengers[0].id,
-            given_name: "Ada",
-            family_name: "Lovelace",
-            born_on: "1990-05-10",
-            email: "ada@example.com",
-          },
-        ],
-        payments: [{ type: "balance", currency: offer.total_currency, amount: offer.total_amount }],
-      },
-    }),
-  });
-  if (!ordRes.ok) throw new Error(`Create order failed: ${ordRes.status} ${await ordRes.text()}`);
-  const { data: order } = await ordRes.json();
+  const createOrder = async (targetOffer) =>
+    fetchImpl(`${BASE_URL}/air/orders`, {
+      method: "POST",
+      headers: headers({ "Idempotency-Key": `starter-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` }),
+      signal: AbortSignal.timeout(15_000),
+      body: JSON.stringify({
+        data: {
+          type: "instant",
+          selected_offers: [targetOffer.id],
+          passengers: [
+            {
+              id: targetOffer.passengers[0].id,
+              given_name: "Ada",
+              family_name: "Lovelace",
+              born_on: "1990-05-10",
+              email: "ada@example.com",
+            },
+          ],
+          payments: [{ type: "balance", currency: targetOffer.total_currency, amount: targetOffer.total_amount }],
+        },
+      }),
+    });
+
+  // 2. Create Order (with offer_price_changed / price_changed reconfirmation gate)
+  let activeOffer = offer;
+  let ordRes = await createOrder(activeOffer);
+  let ordText = await ordRes.text();
+  let ordBody = ordText ? JSON.parse(ordText) : null;
+
+  if (!ordRes.ok) {
+    const soldOutErr = findDuffelSoldOutError(ordBody);
+    if (soldOutErr) {
+      console.log("   Offer sold out before order creation — exiting cleanly:", soldOutErr.message);
+      return { status: "sold_out", code: soldOutErr.code };
+    }
+
+    const priceErr = findDuffelPriceChangeError(ordBody);
+    if (priceErr) {
+      const accepted = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE === "yes";
+      console.log(
+        "   Airline repriced offer from",
+        `${quotedTotal.amount} ${quotedTotal.currency}:`,
+        priceErr.message,
+        accepted
+          ? "— explicitly re-confirmed via TRAVELKIT_ACCEPT_PRICE_CHANGE=yes; re-fetching offer."
+          : "— reconfirmation required; halting booking until traveler approves the updated fare.",
+      );
+      if (!accepted) {
+        return {
+          status: "reconfirmation_required",
+          code: priceErr.code,
+          previousTotal: quotedTotal,
+          message: priceErr.message,
+        };
+      }
+
+      // Re-fetch refreshed offer before retrying order creation with explicit reconfirmation
+      const refreshRes = await fetchImpl(`${BASE_URL}/air/offers/${encodeURIComponent(offer.id)}`, {
+        method: "GET",
+        headers: headers(),
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!refreshRes.ok) {
+        throw new Error(`Re-fetch offer failed after price change: ${refreshRes.status} ${await refreshRes.text()}`);
+      }
+      const { data: refreshedOffer } = await refreshRes.json();
+      activeOffer = refreshedOffer;
+      await confirmLivePayment(activeOffer);
+      ordRes = await createOrder(activeOffer);
+      ordText = await ordRes.text();
+      ordBody = ordText ? JSON.parse(ordText) : null;
+      if (!ordRes.ok) {
+        const retryPriceErr = findDuffelPriceChangeError(ordBody);
+        if (retryPriceErr) {
+          return {
+            status: "reconfirmation_required",
+            code: retryPriceErr.code,
+            previousTotal: quotedTotal,
+            message: retryPriceErr.message,
+          };
+        }
+        throw new Error(`Create order failed after price reconfirmation: ${ordRes.status} ${ordText}`);
+      }
+    } else {
+      throw new Error(`Create order failed: ${ordRes.status} ${ordText}`);
+    }
+  }
+
+  const { data: order } = ordBody;
   console.log("2. Order PNR:", order.booking_reference, "e-ticket:", order.documents[0]?.unique_identifier);
 
   // 3. Quote + Confirm Cancellation
@@ -134,7 +219,7 @@ export async function runDuffelFlightFlow(fetchImpl = fetch) {
   await confirmLivePayment({
     id: `cancel:${order.id}`,
     total_amount: quote.refund_amount ?? "0",
-    total_currency: quote.refund_currency ?? offer.total_currency,
+    total_currency: quote.refund_currency ?? activeOffer.total_currency,
   });
   const cRes = await fetchImpl(`${BASE_URL}/air/order_cancellations/${quote.id}/actions/confirm`, {
     method: "POST",

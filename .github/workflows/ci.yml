@@ -134,10 +134,12 @@ jobs:
             console.log("OK: all fixtures pass Travel JSON Schema v1 validation.");
           '
 
-      - name: Validate ISO 4217 minor-unit fixtures
-        run: NODE_PATH=/tmp/tk-schema-check/node_modules node fixtures/iso-4217/validate.mjs
+      - name: Validate ISO 4217 minor-unit fixtures and Travel JSON Schema invariants
+        run: |
+          NODE_PATH=/tmp/tk-schema-check/node_modules node fixtures/iso-4217/validate.mjs
+          NODE_PATH=/tmp/tk-schema-check/node_modules node schemas/validate.mjs
 
-      - name: Syntax-check integration starters
+      - name: Syntax-check and test integration starters
         run: |
           for f in integrations/*/*.mjs; do
             node --check "$f"
@@ -145,7 +147,8 @@ jobs:
           for f in integrations/*/*.py; do
             python3 -m py_compile "$f"
           done
-          echo "OK: all integration starters pass syntax checks"
+          node --test integrations/price-change.test.mjs
+          echo "OK: all integration starters pass syntax and price-change guard checks"
 
       - name: Run agent template tests
         run: |

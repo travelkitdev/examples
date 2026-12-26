@@ -5,6 +5,8 @@
  * Works against TravelKit Mock Platform (https://mock.travelkit.dev/avis-budget) out of the box.
  * For staging/production, set ABG_BASE_URL, ABG_CLIENT_ID, ABG_CLIENT_SECRET, and TRAVELKIT_ALLOW_LIVE=true
  * (plus TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes for reservation/cancel).
+ * Pass PICKUP_LOCATION=RATECHG to exercise `RATE_CHANGED` (+15% price_changed) handling; set
+ * TRAVELKIT_ACCEPT_PRICE_CHANGE=yes only after explicit traveler re-confirmation.
  */
 
 import { createInterface } from "node:readline/promises";
@@ -25,7 +27,7 @@ const CLIENT_SECRET = process.env.ABG_CLIENT_SECRET ?? "tk_abg_demo_secret";
 const PICKUP_LOCATION = process.env.PICKUP_LOCATION ?? "IST";
 const SESSION_ID = process.env.TK_SESSION ?? `abg-starter-${Date.now()}`;
 
-async function req(fetchImpl, method, path, { token, body, formBody } = {}) {
+async function rawReq(fetchImpl, method, path, { token, body, formBody } = {}) {
   const res = await fetchImpl(`${BASE_URL}${path}`, {
     method,
     headers: {
@@ -42,8 +44,40 @@ async function req(fetchImpl, method, path, { token, body, formBody } = {}) {
   });
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new Error(`${method} ${path} failed (${res.status}): ${JSON.stringify(data)}`);
-  return data;
+  return { ok: res.ok, status: res.status, data };
+}
+
+async function req(fetchImpl, method, path, opts) {
+  const res = await rawReq(fetchImpl, method, path, opts);
+  if (!res.ok) throw new Error(`${method} ${path} failed (${res.status}): ${JSON.stringify(res.data)}`);
+  return res.data;
+}
+
+function extractAbgErrors(data) {
+  if (Array.isArray(data?.status?.errors)) return data.status.errors;
+  if (Array.isArray(data?.errors)) return data.errors;
+  return [];
+}
+
+function findPriceChangeError(data) {
+  const errors = extractAbgErrors(data);
+  const matched = errors.find((e) =>
+    ["RATE_CHANGED", "PRICE_CHANGED", "price_changed", "offer_price_changed"].includes(e?.code),
+  );
+  if (matched) return matched;
+  if (data?.status === "price_changed" || data?.price_changed === true) {
+    return {
+      code: "PRICE_CHANGED",
+      message: data?.message ?? "Car rental rate changed before reservation.",
+      details: data?.details ?? {},
+    };
+  }
+  return null;
+}
+
+function findSoldOutError(data) {
+  const errors = extractAbgErrors(data);
+  return errors.find((e) => ["VEHICLE_UNAVAILABLE", "SOLD_OUT", "sold_out"].includes(e?.code)) ?? null;
 }
 
 async function confirmLiveWrite(action) {
@@ -97,21 +131,88 @@ export async function run(fetchImpl = fetch) {
   );
   const chosen = veh.vehicles.find((v) => v.category.vehicle_class_code === "CDAR") ?? veh.vehicles[0];
   const rateCode = chosen.rate_totals.rate.rate_code;
+  const quotedTotal =
+    chosen.rate_totals?.pay_later?.reservation_total ??
+    chosen.rate_totals?.totals?.reservation_total ??
+    null;
   console.log(
     `   -> Selected ${chosen.category.vehicle_class_code} (${chosen.category.make_model}), rate_code=${rateCode}`,
   );
 
   await confirmLiveWrite(`Avis Budget car reservation (${chosen.category.vehicle_class_code})`);
   console.log("4. Creating car rental reservation...");
-  const booked = await req(fetchImpl, "POST", "/cars/reservation/v2", {
-    token,
-    body: {
-      brand: "Avis",
-      rate_code: rateCode,
-      vehicle_class_code: chosen.category.vehicle_class_code,
-      driver: { first_name: "Ada", last_name: "Lovelace", email: "ada@example.com", age: 32 },
-    },
-  });
+  const createReservation = (extraBody = {}) =>
+    rawReq(fetchImpl, "POST", "/cars/reservation/v2", {
+      token,
+      body: {
+        brand: "Avis",
+        rate_code: rateCode,
+        vehicle_class_code: chosen.category.vehicle_class_code,
+        driver: { first_name: "Ada", last_name: "Lovelace", email: "ada@example.com", age: 32 },
+        ...extraBody,
+      },
+    });
+
+  let bookRes = await createReservation();
+  if (!bookRes.ok) {
+    const soldOutErr = findSoldOutError(bookRes.data);
+    if (soldOutErr) {
+      console.log(`   -> Vehicle unavailable (${soldOutErr.code}): ${soldOutErr.message}`);
+      return { rateCode, status: "sold_out", code: soldOutErr.code };
+    }
+
+    const priceErr = findPriceChangeError(bookRes.data);
+    if (priceErr) {
+      const details = priceErr.details ?? {};
+      const previousTotal = details.previous_total ?? quotedTotal;
+      const updatedTotal = details.updated_total ?? null;
+      const currency = details.currency ?? "EUR";
+      const accepted = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE === "yes";
+      console.log(
+        `   -> Rate changed (${priceErr.code}) from ${previousTotal} to ${updatedTotal} ${currency}`,
+        accepted
+          ? "— explicitly re-confirmed via TRAVELKIT_ACCEPT_PRICE_CHANGE=yes."
+          : "— reconfirmation required; halting reservation until traveler approves updated total.",
+      );
+      if (!accepted) {
+        return {
+          rateCode,
+          status: "reconfirmation_required",
+          code: priceErr.code,
+          previousTotal,
+          updatedTotal,
+          currency,
+        };
+      }
+      await confirmLiveWrite(
+        `Avis Budget car reservation at updated total (${updatedTotal} ${currency})`,
+      );
+      bookRes = await createReservation({
+        accept_price_change: true,
+        ...(updatedTotal ? { expected_total: { amount: updatedTotal, currency } } : {}),
+      });
+      if (!bookRes.ok) {
+        const retryPriceErr = findPriceChangeError(bookRes.data);
+        if (retryPriceErr) {
+          return {
+            rateCode,
+            status: "reconfirmation_required",
+            code: retryPriceErr.code,
+            previousTotal,
+            updatedTotal,
+            currency,
+          };
+        }
+        throw new Error(
+          `POST /cars/reservation/v2 failed after price reconfirmation (${bookRes.status}): ${JSON.stringify(bookRes.data)}`,
+        );
+      }
+    } else {
+      throw new Error(`POST /cars/reservation/v2 failed (${bookRes.status}): ${JSON.stringify(bookRes.data)}`);
+    }
+  }
+
+  const booked = bookRes.data;
   const confirmationNumber = booked.reservation.confirmationNumber;
   console.log(`   -> Confirmed: ${confirmationNumber} (total=${booked.reservation.total.amount} EUR)`);
 

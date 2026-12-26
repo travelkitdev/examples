@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
   "schemaVersion": "1.0.0",
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-26",
   "standard": "ISO 4217",
   "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
   "sources": [
@@ -310,6 +310,13 @@
       "numeric": "242",
       "name": "Fijian Dollar",
       "symbol": "FJ$",
+      "minorUnits": 2
+    },
+    {
+      "code": "FKP",
+      "numeric": "238",
+      "name": "Falkland Islands Pound",
+      "symbol": "£",
       "minorUnits": 2
     },
     {
@@ -835,6 +842,13 @@
       "numeric": "702",
       "name": "Singapore Dollar",
       "symbol": "S$",
+      "minorUnits": 2
+    },
+    {
+      "code": "SHP",
+      "numeric": "654",
+      "name": "Saint Helena Pound",
+      "symbol": "£",
       "minorUnits": 2
     },
     {

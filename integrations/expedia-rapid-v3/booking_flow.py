@@ -5,6 +5,8 @@ Contract-shaped Expedia Group Rapid API v3 end-to-end lodging booking client (Py
 Set EXPEDIA_BASE_URL, EAN_API_KEY, EAN_SECRET, and TRAVELKIT_ALLOW_LIVE=true to switch from
 https://mock.travelkit.dev/expedia-rapid to https://test.ean.com or https://api.ean.com.
 Live writes (create/cancel itinerary) also require TTY confirmation or TRAVELKIT_CONFIRM_LIVE_WRITE=yes.
+Pass PROPERTY_ID=99001 to exercise +12% price_changed handling (set TRAVELKIT_ACCEPT_PRICE_CHANGE=yes
+only after explicit traveler re-confirmation).
 """
 import gzip
 import hashlib
@@ -80,7 +82,8 @@ def http_json(method, path, body=None):
         return resp.status, (json.loads(raw) if raw else None)
 
 
-def main():
+def run_expedia_booking_flow(http_json_fn=http_json, property_id=None):
+    target_property_id = property_id or PROPERTY_ID
     # 1. Availability
     qs = urllib.parse.urlencode(
         {
@@ -90,26 +93,55 @@ def main():
             "country_code": "TR",
             "language": "en-US",
             "occupancy": "2",
-            "property_id": PROPERTY_ID,
+            "property_id": target_property_id,
             "sales_channel": "website",
             "sales_environment": "hotel_only",
         }
     )
-    status, avail = http_json("GET", f"/v3/properties/availability?{qs}")
+    status, avail = http_json_fn("GET", f"/v3/properties/availability?{qs}")
     assert status == 200 and avail, "Expected available property"
-    rate = avail[0]["rooms"][0]["rates"][0]
+    rates = avail[0]["rooms"][0]["rates"]
+    rate = rates[1] if len(rates) > 1 else rates[0]
     pc_href = next(iter(rate["bed_groups"].values()))["links"]["price_check"]["href"]
-    print("1. Availability total:", rate["occupancy_pricing"]["2"]["totals"]["inclusive"]["request_currency"])
+    quoted_total = rate["occupancy_pricing"]["2"]["totals"]["inclusive"]["request_currency"]
+    print("1. Availability total:", quoted_total)
 
     # 2. Price Check
-    status, pc = http_json("GET", pc_href)
+    status, pc = http_json_fn("GET", pc_href)
+    assert status == 200, f"Price Check failed with HTTP {status}"
     print("2. Price Check status:", pc["status"])
     if pc["status"] == "sold_out":
-        return
+        print("   Room sold out before booking — exiting cleanly.")
+        return {"status": "sold_out"}
+
+    if pc["status"] == "price_changed":
+        new_total = (
+            pc.get("occupancy_pricing", {})
+            .get("2", {})
+            .get("totals", {})
+            .get("inclusive", {})
+            .get("request_currency")
+        )
+        accepted = os.environ.get("TRAVELKIT_ACCEPT_PRICE_CHANGE") == "yes"
+        print(
+            "   Price changed from",
+            quoted_total,
+            "to",
+            new_total,
+            "— explicitly re-confirmed via TRAVELKIT_ACCEPT_PRICE_CHANGE=yes."
+            if accepted
+            else "— reconfirmation required; halting booking without calling POST book.",
+        )
+        if not accepted:
+            return {
+                "status": "reconfirmation_required",
+                "previous_total": quoted_total,
+                "new_total": new_total,
+            }
 
     # 3. Create Itinerary
     confirm_live_write("Expedia Rapid itinerary booking")
-    status, booked = http_json(
+    status, booked = http_json_fn(
         "POST",
         pc["links"]["book"]["href"],
         body={
@@ -125,9 +157,14 @@ def main():
 
     # 4. Cancel
     confirm_live_write(f"Expedia Rapid itinerary cancellation ({booked['itinerary_id']})")
-    status, _ = http_json("DELETE", booked["links"]["cancel"]["href"])
+    status, _ = http_json_fn("DELETE", booked["links"]["cancel"]["href"])
     assert status == 204
     print("4. Canceled itinerary (204 No Content).")
+    return {"status": "canceled", "itinerary_id": booked["itinerary_id"]}
+
+
+def main():
+    return run_expedia_booking_flow()
 
 
 if __name__ == "__main__":

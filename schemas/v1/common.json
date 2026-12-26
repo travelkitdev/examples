@@ -46,6 +46,11 @@
       "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$",
       "description": "A base-10 number written as a string (e.g. `\"129.50\"`), so no precision is lost to binary floating point."
     },
+    "NonNegativeDecimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "description": "A non-negative base-10 number written as a string (e.g. `\"129.50\"`), rejecting negative totals."
+    },
     "CurrencyCode": {
       "type": "string",
       "pattern": "^[A-Z]{3}$",
@@ -62,6 +67,23 @@
       "properties": {
         "amount": {
           "$ref": "#/$defs/Decimal"
+        },
+        "currency": {
+          "$ref": "#/$defs/CurrencyCode"
+        }
+      }
+    },
+    "NonNegativeMoney": {
+      "type": "object",
+      "description": "A non-negative amount in one currency (rejects negative prices/totals).",
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/NonNegativeDecimal"
         },
         "currency": {
           "$ref": "#/$defs/CurrencyCode"
@@ -105,10 +127,10 @@
       "additionalProperties": false,
       "properties": {
         "total": {
-          "$ref": "#/$defs/Money"
+          "$ref": "#/$defs/NonNegativeMoney"
         },
         "base": {
-          "$ref": "#/$defs/Money"
+          "$ref": "#/$defs/NonNegativeMoney"
         },
         "taxes": {
           "type": "array",
@@ -131,6 +153,7 @@
     "Duration": {
       "type": "string",
       "format": "duration",
+      "pattern": "^P(?!$)(?:\\d+W|(?:\\d+Y)?(?:\\d+M)?(?:\\d+D)?(?:T(?=\\d)(?:\\d+H)?(?:\\d+M)?(?:\\d+(?:\\.\\d+)?S)?)?)$",
       "description": "An ISO 8601 duration, e.g. `PT2H35M`."
     },
     "LocalTime": {

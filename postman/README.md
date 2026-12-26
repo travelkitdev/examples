@@ -4,7 +4,7 @@ Import `travelkit-catalog-and-mocks.postman_collection.json` directly into Postm
 
 1. **TravelKit Catalog API v1 & Discovery** (`https://travelkit.dev/catalog/v1/*`, `/status.json`, `/apis.json`, `/.well-known/agent-skills/index.json`)
 2. **Mock Platform Discovery & Signed Webhooks** (`https://mock.travelkit.dev/openapi.json`, `/_webhooks/events`, `/_webhooks/preview`)
-3. **9 Contract-Shaped Travel API Sandboxes** pre-wired in this collection (`mock.travelkit.dev` hosts 13 sandboxes total, also including Amadeus Self-Service v2, OCTO v1, RateHawk v3, and Airalo v2):
+3. **13 Contract-Shaped Travel API Sandboxes** pre-wired in this collection (`mock.travelkit.dev`):
    - **Expedia Group Rapid v3** (built-in Postman pre-request script auto-computes `EAN SHA-512` `Authorization` header!)
    - **Duffel Air API v2** (`Bearer` + `Duffel-Version: v2`)
    - **Hotelbeds Hotel API 1.0** (built-in Postman pre-request script auto-computes `SHA-256` `X-Signature`!)
@@ -14,6 +14,10 @@ Import `travelkit-catalog-and-mocks.postman_collection.json` directly into Postm
    - **Airwallex Travel VCC Issuing v1** (auto-captures Bearer token from `/api/v1/authentication/login`)
    - **Rail Europe ERA API v1** (auto-captures OAuth2 token + `X-Point-Of-Sale`)
    - **Avis Budget Group Cars API v2** (auto-captures OAuth2 token + `client_id`)
+   - **Amadeus Self-Service Compatibility v2** (auto-captures OAuth2 token)
+   - **OCTO Standard Core v1** (`Bearer` + `Octo-Capabilities`)
+   - **RateHawk / ETG API v3** (HTTP Basic auth)
+   - **Airalo Partner eSIM API v2** (auto-captures OAuth2 token)
 
 ## Safety & Demo Credentials
 

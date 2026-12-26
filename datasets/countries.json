@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
   "schemaVersion": "1.0.0",
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-26",
   "standard": "ISO 3166-1 (plus user-assigned XK for Kosovo)",
   "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
   "sources": [
@@ -55,6 +55,16 @@
       "schengen": false
     },
     {
+      "iso2": "AI",
+      "iso3": "AIA",
+      "name": "Anguilla",
+      "region": "Americas",
+      "currency": "XCD",
+      "callingCode": "+1-264",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "AL",
       "iso3": "ALB",
       "name": "Albania",
@@ -85,12 +95,32 @@
       "schengen": false
     },
     {
+      "iso2": "AQ",
+      "iso3": "ATA",
+      "name": "Antarctica",
+      "region": "Antarctica",
+      "currency": null,
+      "callingCode": "+672",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "AR",
       "iso3": "ARG",
       "name": "Argentina",
       "region": "Americas",
       "currency": "ARS",
       "callingCode": "+54",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "AS",
+      "iso3": "ASM",
+      "name": "American Samoa",
+      "region": "Oceania",
+      "currency": "USD",
+      "callingCode": "+1-684",
       "eu": false,
       "schengen": false
     },
@@ -123,6 +153,16 @@
       "callingCode": "+297",
       "eu": false,
       "schengen": false
+    },
+    {
+      "iso2": "AX",
+      "iso3": "ALA",
+      "name": "Åland Islands",
+      "region": "Europe",
+      "currency": "EUR",
+      "callingCode": "+358-18",
+      "eu": true,
+      "schengen": true
     },
     {
       "iso2": "AZ",
@@ -225,6 +265,16 @@
       "schengen": false
     },
     {
+      "iso2": "BL",
+      "iso3": "BLM",
+      "name": "Saint Barthélemy",
+      "region": "Americas",
+      "currency": "EUR",
+      "callingCode": "+590",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "BM",
       "iso3": "BMU",
       "name": "Bermuda",
@@ -255,6 +305,16 @@
       "schengen": false
     },
     {
+      "iso2": "BQ",
+      "iso3": "BES",
+      "name": "Bonaire, Sint Eustatius and Saba",
+      "region": "Americas",
+      "currency": "USD",
+      "callingCode": "+599",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "BR",
       "iso3": "BRA",
       "name": "Brazil",
@@ -281,6 +341,16 @@
       "region": "Asia",
       "currency": "BTN",
       "callingCode": "+975",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "BV",
+      "iso3": "BVT",
+      "name": "Bouvet Island",
+      "region": "Antarctica",
+      "currency": "NOK",
+      "callingCode": "+47",
       "eu": false,
       "schengen": false
     },
@@ -321,6 +391,16 @@
       "region": "Americas",
       "currency": "CAD",
       "callingCode": "+1",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CC",
+      "iso3": "CCK",
+      "name": "Cocos (Keeling) Islands",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+61",
       "eu": false,
       "schengen": false
     },
@@ -371,6 +451,16 @@
       "region": "Africa",
       "currency": "XOF",
       "callingCode": "+225",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CK",
+      "iso3": "COK",
+      "name": "Cook Islands",
+      "region": "Oceania",
+      "currency": "NZD",
+      "callingCode": "+682",
       "eu": false,
       "schengen": false
     },
@@ -451,6 +541,16 @@
       "region": "Americas",
       "currency": "XCG",
       "callingCode": "+599",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "CX",
+      "iso3": "CXR",
+      "name": "Christmas Island",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+61",
       "eu": false,
       "schengen": false
     },
@@ -565,6 +665,16 @@
       "schengen": false
     },
     {
+      "iso2": "EH",
+      "iso3": "ESH",
+      "name": "Western Sahara",
+      "region": "Africa",
+      "currency": "MAD",
+      "callingCode": "+212",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "ER",
       "iso3": "ERI",
       "name": "Eritrea",
@@ -611,6 +721,16 @@
       "region": "Oceania",
       "currency": "FJD",
       "callingCode": "+679",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "FK",
+      "iso3": "FLK",
+      "name": "Falkland Islands (Malvinas)",
+      "region": "Americas",
+      "currency": "FKP",
+      "callingCode": "+500",
       "eu": false,
       "schengen": false
     },
@@ -685,6 +805,26 @@
       "schengen": false
     },
     {
+      "iso2": "GF",
+      "iso3": "GUF",
+      "name": "French Guiana",
+      "region": "Americas",
+      "currency": "EUR",
+      "callingCode": "+594",
+      "eu": true,
+      "schengen": false
+    },
+    {
+      "iso2": "GG",
+      "iso3": "GGY",
+      "name": "Guernsey",
+      "region": "Europe",
+      "currency": "GBP",
+      "callingCode": "+44-1481",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "GH",
       "iso3": "GHA",
       "name": "Ghana",
@@ -735,6 +875,16 @@
       "schengen": false
     },
     {
+      "iso2": "GP",
+      "iso3": "GLP",
+      "name": "Guadeloupe",
+      "region": "Americas",
+      "currency": "EUR",
+      "callingCode": "+590",
+      "eu": true,
+      "schengen": false
+    },
+    {
       "iso2": "GQ",
       "iso3": "GNQ",
       "name": "Equatorial Guinea",
@@ -753,6 +903,16 @@
       "callingCode": "+30",
       "eu": true,
       "schengen": true
+    },
+    {
+      "iso2": "GS",
+      "iso3": "SGS",
+      "name": "South Georgia and the South Sandwich Islands",
+      "region": "Americas",
+      "currency": "GBP",
+      "callingCode": "+500",
+      "eu": false,
+      "schengen": false
     },
     {
       "iso2": "GT",
@@ -801,6 +961,16 @@
       "region": "Asia",
       "currency": "HKD",
       "callingCode": "+852",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "HM",
+      "iso3": "HMD",
+      "name": "Heard Island and McDonald Islands",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+672",
       "eu": false,
       "schengen": false
     },
@@ -875,12 +1045,32 @@
       "schengen": false
     },
     {
+      "iso2": "IM",
+      "iso3": "IMN",
+      "name": "Isle of Man",
+      "region": "Europe",
+      "currency": "GBP",
+      "callingCode": "+44-1624",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "IN",
       "iso3": "IND",
       "name": "India",
       "region": "Asia",
       "currency": "INR",
       "callingCode": "+91",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "IO",
+      "iso3": "IOT",
+      "name": "British Indian Ocean Territory",
+      "region": "Africa",
+      "currency": "USD",
+      "callingCode": "+246",
       "eu": false,
       "schengen": false
     },
@@ -923,6 +1113,16 @@
       "callingCode": "+39",
       "eu": true,
       "schengen": true
+    },
+    {
+      "iso2": "JE",
+      "iso3": "JEY",
+      "name": "Jersey",
+      "region": "Europe",
+      "currency": "GBP",
+      "callingCode": "+44-1534",
+      "eu": false,
+      "schengen": false
     },
     {
       "iso2": "JM",
@@ -1215,6 +1415,16 @@
       "schengen": false
     },
     {
+      "iso2": "MF",
+      "iso3": "MAF",
+      "name": "Saint Martin (French part)",
+      "region": "Americas",
+      "currency": "EUR",
+      "callingCode": "+590",
+      "eu": true,
+      "schengen": false
+    },
+    {
       "iso2": "MG",
       "iso3": "MDG",
       "name": "Madagascar",
@@ -1282,6 +1492,26 @@
       "currency": "MOP",
       "callingCode": "+853",
       "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MP",
+      "iso3": "MNP",
+      "name": "Northern Mariana Islands",
+      "region": "Oceania",
+      "currency": "USD",
+      "callingCode": "+1-670",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "MQ",
+      "iso3": "MTQ",
+      "name": "Martinique",
+      "region": "Americas",
+      "currency": "EUR",
+      "callingCode": "+596",
+      "eu": true,
       "schengen": false
     },
     {
@@ -1405,6 +1635,16 @@
       "schengen": false
     },
     {
+      "iso2": "NF",
+      "iso3": "NFK",
+      "name": "Norfolk Island",
+      "region": "Oceania",
+      "currency": "AUD",
+      "callingCode": "+672",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "NG",
       "iso3": "NGA",
       "name": "Nigeria",
@@ -1461,6 +1701,16 @@
       "region": "Oceania",
       "currency": "AUD",
       "callingCode": "+674",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "NU",
+      "iso3": "NIU",
+      "name": "Niue",
+      "region": "Oceania",
+      "currency": "NZD",
+      "callingCode": "+683",
       "eu": false,
       "schengen": false
     },
@@ -1555,6 +1805,26 @@
       "schengen": true
     },
     {
+      "iso2": "PM",
+      "iso3": "SPM",
+      "name": "Saint Pierre and Miquelon",
+      "region": "Americas",
+      "currency": "EUR",
+      "callingCode": "+508",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "PN",
+      "iso3": "PCN",
+      "name": "Pitcairn",
+      "region": "Oceania",
+      "currency": "NZD",
+      "callingCode": "+64",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "PR",
       "iso3": "PRI",
       "name": "Puerto Rico",
@@ -1612,6 +1882,16 @@
       "currency": "QAR",
       "callingCode": "+974",
       "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "RE",
+      "iso3": "REU",
+      "name": "Réunion",
+      "region": "Africa",
+      "currency": "EUR",
+      "callingCode": "+262",
+      "eu": true,
       "schengen": false
     },
     {
@@ -1715,6 +1995,16 @@
       "schengen": false
     },
     {
+      "iso2": "SH",
+      "iso3": "SHN",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "region": "Africa",
+      "currency": "SHP",
+      "callingCode": "+290",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "SI",
       "iso3": "SVN",
       "name": "Slovenia",
@@ -1723,6 +2013,16 @@
       "callingCode": "+386",
       "eu": true,
       "schengen": true
+    },
+    {
+      "iso2": "SJ",
+      "iso3": "SJM",
+      "name": "Svalbard and Jan Mayen",
+      "region": "Europe",
+      "currency": "NOK",
+      "callingCode": "+47",
+      "eu": false,
+      "schengen": false
     },
     {
       "iso2": "SK",
@@ -1815,6 +2115,16 @@
       "schengen": false
     },
     {
+      "iso2": "SX",
+      "iso3": "SXM",
+      "name": "Sint Maarten (Dutch part)",
+      "region": "Americas",
+      "currency": "XCG",
+      "callingCode": "+1-721",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "SY",
       "iso3": "SYR",
       "name": "Syria",
@@ -1855,6 +2165,16 @@
       "schengen": false
     },
     {
+      "iso2": "TF",
+      "iso3": "ATF",
+      "name": "French Southern Territories",
+      "region": "Africa",
+      "currency": "EUR",
+      "callingCode": "+262",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "TG",
       "iso3": "TGO",
       "name": "Togo",
@@ -1881,6 +2201,16 @@
       "region": "Asia",
       "currency": "TJS",
       "callingCode": "+992",
+      "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "TK",
+      "iso3": "TKL",
+      "name": "Tokelau",
+      "region": "Oceania",
+      "currency": "NZD",
+      "callingCode": "+690",
       "eu": false,
       "schengen": false
     },
@@ -1995,6 +2325,16 @@
       "schengen": false
     },
     {
+      "iso2": "UM",
+      "iso3": "UMI",
+      "name": "United States Minor Outlying Islands",
+      "region": "Oceania",
+      "currency": "USD",
+      "callingCode": "+1",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "US",
       "iso3": "USA",
       "name": "United States",
@@ -2095,6 +2435,16 @@
       "schengen": false
     },
     {
+      "iso2": "WF",
+      "iso3": "WLF",
+      "name": "Wallis and Futuna",
+      "region": "Oceania",
+      "currency": "XPF",
+      "callingCode": "+681",
+      "eu": false,
+      "schengen": false
+    },
+    {
       "iso2": "WS",
       "iso3": "WSM",
       "name": "Samoa",
@@ -2122,6 +2472,16 @@
       "currency": "YER",
       "callingCode": "+967",
       "eu": false,
+      "schengen": false
+    },
+    {
+      "iso2": "YT",
+      "iso3": "MYT",
+      "name": "Mayotte",
+      "region": "Africa",
+      "currency": "EUR",
+      "callingCode": "+262",
+      "eu": true,
       "schengen": false
     },
     {
