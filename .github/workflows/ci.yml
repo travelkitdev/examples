@@ -120,6 +120,8 @@ jobs:
             const schemaByFixture = {
               "flight-offer.json": "https://travelkit.dev/schemas/v1/offer.json",
               "hotel-offer.json": "https://travelkit.dev/schemas/v1/offer.json",
+              "rate-self-catering.json": "https://travelkit.dev/schemas/v1/rate.json",
+              "rate-ultra-all-inclusive.json": "https://travelkit.dev/schemas/v1/rate.json",
             };
             for (const f of fs.readdirSync("fixtures").filter((x) => x.endsWith(".json"))) {
               const doc = JSON.parse(fs.readFileSync(path.join("fixtures", f), "utf8"));

@@ -6,6 +6,8 @@
  *   2. common.json#/$defs/Duration enforces ISO 8601 duration syntax via `pattern` (rejecting
  *      non-durations like "banana" even without format validation enabled).
  *   3. common.json#/$defs/Price rejects negative `total` and `base` amounts via NonNegativeMoney.
+ *   4. rate.json accepts all canonical `board` enum values (including `self-catering` and
+ *      `ultra-all-inclusive`), validates rate fixtures, and rejects unknown board strings.
  */
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -39,12 +41,16 @@ const validateRailStation = ajv.getSchema("https://travelkit.dev/schemas/v1/rail
 const validateDurationWithFormats = ajv.getSchema("https://travelkit.dev/schemas/v1/common.json#/$defs/Duration");
 const validateDurationPatternOnly = ajvNoFormats.getSchema("https://travelkit.dev/schemas/v1/common.json#/$defs/Duration");
 const validatePrice = ajv.getSchema("https://travelkit.dev/schemas/v1/common.json#/$defs/Price");
+const validateRate = ajv.getSchema("https://travelkit.dev/schemas/v1/rate.json");
+const validateOffer = ajv.getSchema("https://travelkit.dev/schemas/v1/offer.json");
 
 assert.ok(validateRailJourney, "rail-journey.json schema not loaded");
 assert.ok(validateRailStation, "rail-journey.json RailStation $def not loaded");
 assert.ok(validateDurationWithFormats, "common.json Duration $def not loaded");
 assert.ok(validateDurationPatternOnly, "common.json Duration $def (pattern-only) not loaded");
 assert.ok(validatePrice, "common.json Price $def not loaded");
+assert.ok(validateRate, "rate.json schema not loaded");
+assert.ok(validateOffer, "offer.json schema not loaded");
 
 // 1. Validate all rail stations in datasets/rail-stations-major.json, verifying all 5 German DB-EVA stations
 const railDataset = JSON.parse(fs.readFileSync(path.join(repoRoot, "datasets/rail-stations-major.json"), "utf8"));
@@ -134,3 +140,53 @@ assert.equal(
   "Negative Price.base must fail common.json#/$defs/Price",
 );
 console.log("PASS   common.json Price rejects negative total and base via NonNegativeMoney");
+
+// 4. rate.json board enum accepts self-catering, ultra-all-inclusive, and all canonical board values
+const rateFixtures = [
+  { file: "fixtures/rate-self-catering.json", expectedBoard: "self-catering" },
+  { file: "fixtures/rate-ultra-all-inclusive.json", expectedBoard: "ultra-all-inclusive" },
+];
+for (const { file, expectedBoard } of rateFixtures) {
+  const doc = JSON.parse(fs.readFileSync(path.join(repoRoot, file), "utf8"));
+  assert.equal(doc.board, expectedBoard, `${file} expected board '${expectedBoard}'`);
+  assert.ok(
+    validateRate(doc),
+    `${file} failed rate.json: ${JSON.stringify(validateRate.errors)}`,
+  );
+}
+
+const baseHotelOffer = JSON.parse(fs.readFileSync(path.join(repoRoot, "fixtures/hotel-offer.json"), "utf8"));
+const validBoards = [
+  "room-only",
+  "self-catering",
+  "breakfast",
+  "half-board",
+  "full-board",
+  "all-inclusive",
+  "ultra-all-inclusive",
+];
+for (const board of validBoards) {
+  const rateDoc = { ...baseHotelOffer.hotel.rate, board };
+  assert.ok(
+    validateRate(rateDoc),
+    `rate.json should accept board '${board}': ${JSON.stringify(validateRate.errors)}`,
+  );
+  const offerDoc = {
+    ...baseHotelOffer,
+    hotel: { ...baseHotelOffer.hotel, rate: rateDoc },
+  };
+  assert.ok(
+    validateOffer(offerDoc),
+    `offer.json should accept hotel.rate.board '${board}': ${JSON.stringify(validateOffer.errors)}`,
+  );
+}
+
+for (const badBoard of ["", "RO", "SC", "UAI", "self_catering", "ultra_all_inclusive", "unknown-board"]) {
+  const rateDoc = { ...baseHotelOffer.hotel.rate, board: badBoard };
+  assert.equal(
+    validateRate(rateDoc),
+    false,
+    `rate.json must reject invalid board '${badBoard}'`,
+  );
+}
+console.log(`PASS   rate.json & offer.json accept all ${validBoards.length} board enum values (including self-catering & ultra-all-inclusive) and reject invalid values`);

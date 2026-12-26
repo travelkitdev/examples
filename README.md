@@ -15,15 +15,15 @@ See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for contribution guidelines and [Trav
 
 | Dataset | File | What’s Inside |
 | --- | --- | --- |
-| **Countries** | [`datasets/countries.json`](./datasets/countries.json) | 214 countries & territories (213 ISO 3166-1 entries + user-assigned `XK` for Kosovo) with alpha-2/alpha-3 codes, currency, calling code, region, **EU & Schengen flags** |
-| **Currencies** | [`datasets/currencies.json`](./datasets/currencies.json) | 151 active ISO 4217 travel currencies with symbols and exact **minor units** (`0`, `2`, `3` decimals) |
+| **Countries** | [`datasets/countries.json`](./datasets/countries.json) | 250 countries & territories (249 ISO 3166-1 entries + user-assigned `XK` for Kosovo) with alpha-2/alpha-3 codes, currency, calling code, region, **EU & Schengen flags** |
+| **Currencies** | [`datasets/currencies.json`](./datasets/currencies.json) | 153 active ISO 4217 travel currencies with symbols and exact **minor units** (`0`, `2`, `3` decimals) |
 | **Board Types (Meal Plans)** | [`datasets/board-types.json`](./datasets/board-types.json) | Standard hospitality meal plan codes (`RO`, `SC`, `BB`, `CB`, `AB`, `HB`, `HB+`, `FB`, `FB+`, `AI`, `SAI`, `UAI`) + Hotelbeds/Expedia/OTA aliases |
 | **Cabin Classes** | [`datasets/cabin-classes.json`](./datasets/cabin-classes.json) | `economy`, `premium_economy`, `business`, `first` with IATA booking class letters & Duffel/Amadeus/Sabre/NDC enum mappings |
 | **Passenger Types (PTC)** | [`datasets/passenger-types.json`](./datasets/passenger-types.json) | Standard IATA PTCs (`ADT`, `CHD`, `INF`, `INS`, `YTH`, `STU`, `SRC`, `MIL`) with age rules & seat occupancy |
 | **Room Types** | [`datasets/room-types.json`](./datasets/room-types.json) | 14 normalized hotel room category codes (`SGL`, `DBL`, `TWN`, `KNG`, `QUN`, `TRP`, `QUD`, `JST`, `STE`, `FAM`, `STU`, `APT`, `VLA`, `DRM`) |
 | **Major Hub Airports** | [`datasets/airports-major.json`](./datasets/airports-major.json) | 80 major global hub & tourism airports with IATA, ICAO, metro city codes (`LON`, `NYC`, `TYO`, `PAR`, `IST`) and IANA timezones |
 | **Cancellation Policies** | [`datasets/cancellation-policies.json`](./datasets/cancellation-policies.json) | Standardized refundability and penalty classifications for flights, hotels and activities |
-| **Airlines** | [`datasets/airlines.json`](./datasets/airlines.json) | 76 major global airlines with IATA/ICAO codes, ISO-2 country, global alliance (`star-alliance`, `oneworld`, `skyteam`, `none`), and carrier type |
+| **Airlines** | [`datasets/airlines.json`](./datasets/airlines.json) | 79 major global airlines with IATA/ICAO codes, ISO-2 country, global alliance (`star-alliance`, `oneworld`, `skyteam`, `none`), and carrier type |
 | **Metro Area Codes** | [`datasets/metro-area-codes.json`](./datasets/metro-area-codes.json) | 36 multi-airport IATA metropolitan city codes & GDS pseudo-city codes (`LON`, `NYC`, `PAR`, `TYO`, `IST`, `MIL`, `ROM`, `WAS`, `CHI`, `SEL`, `OSA`, etc.) mapped to constituent airports |
 | **Aircraft Types** | [`datasets/aircraft-types.json`](./datasets/aircraft-types.json) | 37 commercial passenger aircraft IATA/ICAO equipment codes with manufacturer, body class, and typical seat range |
 | **Car ACRISS / SIPP Codes** | [`datasets/car-acriss-codes.json`](./datasets/car-acriss-codes.json) | Complete 4-position ACRISS/SIPP car rental taxonomy (Category, Type, Transmission/Drive, Fuel/AC) + 27 decoded composite codes |
@@ -77,7 +77,7 @@ Versioned JSON Schemas (Draft 2020-12) for provider-agnostic travel data models 
 | **Webhook Event** | [`schemas/v1/webhook-event.json`](./schemas/v1/webhook-event.json) | Idempotent lifecycle events (`booking.confirmed`, `flight.schedule_changed`, `flight.disrupted`, `payment.captured`, `refund.processed`, etc.) |
 | **Error** | [`schemas/v1/error.json`](./schemas/v1/error.json) | Normalized travel error envelope aligned with `datasets/travel-error-codes.json` |
 
-Sample payloads live in [`fixtures/`](./fixtures/) (`flight-offer.json`, `hotel-offer.json`).
+Sample payloads live in [`fixtures/`](./fixtures/) (`flight-offer.json`, `hotel-offer.json`, `rate-self-catering.json`, `rate-ultra-all-inclusive.json`).
 
 ---
 

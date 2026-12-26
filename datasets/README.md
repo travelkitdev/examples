@@ -10,9 +10,9 @@ All tables are also served live with zero authentication at **`https://travelkit
 
 | File | Rows | Governing Standard / Reference | Summary |
 | --- | :---: | --- | --- |
-| [`countries.json`](./countries.json) | 214 | ISO 3166-1 (213 entries + user-assigned `XK`) / ISO 4217 | Global countries & territories with alpha-2/alpha-3 codes, primary currency, calling code, EU & Schengen flags (`XK`/`XKX` is user-assigned for Kosovo) |
-| [`currencies.json`](./currencies.json) | 151 | ISO 4217 | Active global travel currencies with numeric codes, symbols and decimal minor-unit precision |
-| [`airlines.json`](./airlines.json) | 76 | IATA / ICAO | Major global airlines with 2-letter IATA, 3-letter ICAO codes, alliances, carrier type and home country |
+| [`countries.json`](./countries.json) | 250 | ISO 3166-1 (249 entries + user-assigned `XK`) / ISO 4217 | Global countries & territories with alpha-2/alpha-3 codes, primary currency, calling code, EU & Schengen flags (`XK`/`XKX` is user-assigned for Kosovo) |
+| [`currencies.json`](./currencies.json) | 153 | ISO 4217 | Active global travel currencies with numeric codes, symbols and decimal minor-unit precision |
+| [`airlines.json`](./airlines.json) | 79 | IATA / ICAO | Major global airlines with 2-letter IATA, 3-letter ICAO codes, alliances, carrier type and home country |
 | [`airports-major.json`](./airports-major.json) | 80 | IATA / ICAO / IANA TZ | High-traffic global & tourism hub airports with IATA/ICAO codes, metro codes and IANA time zones |
 | [`metro-area-codes.json`](./metro-area-codes.json) | 36 | IATA MAC & Primary City Codes | Multi-airport metropolitan city codes (`NYC`, `LON`, `TYO`, `IST`, `SFO`, `LAX`, `MIA`, etc.; with Sabre/ITA `gdsMultiAirportCode` MAC aliases `QSF`, `QLA`, `QMI` where applicable) mapped to airports |
 | [`aircraft-types.json`](./aircraft-types.json) | 37 | IATA / ICAO Equipment | Commercial passenger aircraft types with IATA 3-char & ICAO 4-char designators |

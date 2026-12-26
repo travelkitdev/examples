@@ -1,0 +1,73 @@
+{
+  "id": "rt_ayt_uai_01",
+  "hotelId": "htl_ayt_belek_resort_01",
+  "roomId": "rm_sea_view_suite",
+  "name": "Resort Ultra All Inclusive, refundable",
+  "checkIn": "2027-07-01",
+  "checkOut": "2027-07-04",
+  "occupancy": {
+    "adults": 2,
+    "childAges": [
+      8
+    ]
+  },
+  "board": "ultra-all-inclusive",
+  "payment": "prepay",
+  "price": {
+    "total": {
+      "amount": "1260.00",
+      "currency": "EUR"
+    },
+    "base": {
+      "amount": "1150.00",
+      "currency": "EUR"
+    },
+    "taxes": [
+      {
+        "description": "VAT & accommodation tax (included)",
+        "amount": {
+          "amount": "110.00",
+          "currency": "EUR"
+        },
+        "included": true
+      }
+    ]
+  },
+  "nightly": [
+    {
+      "date": "2027-07-01",
+      "amount": {
+        "amount": "380.00",
+        "currency": "EUR"
+      }
+    },
+    {
+      "date": "2027-07-02",
+      "amount": {
+        "amount": "385.00",
+        "currency": "EUR"
+      }
+    },
+    {
+      "date": "2027-07-03",
+      "amount": {
+        "amount": "385.00",
+        "currency": "EUR"
+      }
+    }
+  ],
+  "cancellationPolicy": {
+    "refundable": true,
+    "freeCancellationUntil": "2027-06-24T18:00:00+03:00",
+    "penalties": [
+      {
+        "from": "2027-06-24T18:00:00+03:00",
+        "charge": {
+          "type": "nights",
+          "nights": 1
+        }
+      }
+    ]
+  },
+  "expiresAt": "2027-06-01T10:30:00Z"
+}

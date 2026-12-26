@@ -65,10 +65,12 @@
     "board": {
       "enum": [
         "room-only",
+        "self-catering",
         "breakfast",
         "half-board",
         "full-board",
-        "all-inclusive"
+        "all-inclusive",
+        "ultra-all-inclusive"
       ],
       "description": "Meals included in the price."
     },

@@ -1,0 +1,78 @@
+{
+  "id": "rt_lis_sc_01",
+  "hotelId": "htl_lis_alfama_apt_01",
+  "roomId": "rm_one_bedroom_apt",
+  "name": "Flexible apartment stay, self-catering",
+  "checkIn": "2027-05-10",
+  "checkOut": "2027-05-13",
+  "occupancy": {
+    "adults": 2
+  },
+  "board": "self-catering",
+  "payment": "prepay",
+  "price": {
+    "total": {
+      "amount": "390.00",
+      "currency": "EUR"
+    },
+    "base": {
+      "amount": "360.00",
+      "currency": "EUR"
+    },
+    "taxes": [
+      {
+        "description": "VAT (included)",
+        "amount": {
+          "amount": "30.00",
+          "currency": "EUR"
+        },
+        "included": true
+      },
+      {
+        "description": "Lisbon municipal tourist tax, payable at property",
+        "amount": {
+          "amount": "12.00",
+          "currency": "EUR"
+        },
+        "included": false
+      }
+    ]
+  },
+  "nightly": [
+    {
+      "date": "2027-05-10",
+      "amount": {
+        "amount": "120.00",
+        "currency": "EUR"
+      }
+    },
+    {
+      "date": "2027-05-11",
+      "amount": {
+        "amount": "120.00",
+        "currency": "EUR"
+      }
+    },
+    {
+      "date": "2027-05-12",
+      "amount": {
+        "amount": "120.00",
+        "currency": "EUR"
+      }
+    }
+  ],
+  "cancellationPolicy": {
+    "refundable": true,
+    "freeCancellationUntil": "2027-05-07T23:59:59+01:00",
+    "penalties": [
+      {
+        "from": "2027-05-07T23:59:59+01:00",
+        "charge": {
+          "type": "nights",
+          "nights": 1
+        }
+      }
+    ]
+  },
+  "expiresAt": "2027-04-20T12:00:00Z"
+}

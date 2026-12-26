@@ -17,10 +17,10 @@ npm test
 
 ```bash
 # Terminal 1: start local contract-shaped sandboxes (pinned version)
-npx @travelkit/mock-cli@0.1.0 --port 4010
+npx @travelkit/mock-cli@0.2.3 --port 4010
 
 # Terminal 2: fire a real duplicate signed webhook against localhost
-npx @travelkit/mock-cli@0.1.0 webhook \
+npx @travelkit/mock-cli@0.2.3 webhook \
   --provider expedia-rapid \
   --event itinerary.hotel.cancel \
   --target http://127.0.0.1:3000/webhooks \

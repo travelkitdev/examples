@@ -8,6 +8,8 @@ Realistic, deterministic JSON payloads conforming to TravelKit's normalized `v1`
 | --- | --- | --- |
 | [`flight-offer.json`](./flight-offer.json) | `schemas/v1/flight.json` + `offer.json` | Single-segment flight offer with timezones, fare family, baggage and offer expiry |
 | [`hotel-offer.json`](./hotel-offer.json) | `schemas/v1/hotel.json` + `room.json` + `rate.json` | Normalized hotel offer with tax breakdown, board type and timezone-aware cancellation policy |
+| [`rate-self-catering.json`](./rate-self-catering.json) | `schemas/v1/rate.json` | Normalized apartment rate with `self-catering` board basis, nightly breakdown and municipal pay-at-property tax |
+| [`rate-ultra-all-inclusive.json`](./rate-ultra-all-inclusive.json) | `schemas/v1/rate.json` | Normalized resort rate with `ultra-all-inclusive` board basis, child occupancy age and tiered cancellation policy |
 | [`iso-4217/`](./iso-4217/) | `schemas/v1/common.json` (`Money`) + `offer.json` | Valid and intentionally malformed `Money` / `Offer` pricing fixtures across `JPY` (0), `EUR`/`TRY` (2) and `KWD` (3) minor units, with an Ajv 2020 runner (`validate.mjs`) |
 
 ## ISO 4217 Minor-Unit Fixtures
