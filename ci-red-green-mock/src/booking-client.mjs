@@ -149,10 +149,14 @@ export function createNaiveWebhookProcessor() {
 }
 
 /**
- * GREEN (Fixed): Verifies Expedia/Duffel HMAC-SHA256 webhook signature AND deduplicates
- * by `X-TravelKit-Event-Id` / `event_id` so `--duplicate` replays are idempotent no-ops.
+ * GREEN (Fixed): Verifies Expedia/Duffel HMAC-SHA256 webhook signature, enforces a strict
+ * timestamp freshness window (±300s default to block replay attacks), AND deduplicates strictly
+ * on the signed payload's `event_id` (never trusting unsigned headers).
  */
-export function createIdempotentWebhookProcessor(secret) {
+export function createIdempotentWebhookProcessor(
+  secret,
+  { nowSeconds = () => Math.floor(Date.now() / 1000), maxAgeSeconds = 300 } = {},
+) {
   const seenEventIds = new Set();
   const applied = [];
 
@@ -166,13 +170,27 @@ export function createIdempotentWebhookProcessor(secret) {
         return { applied: false, status: 401, error: "missing_or_malformed_signature" };
       }
 
+      const timestampSec = Number.parseInt(tsMatch[1], 10);
+      const now = nowSeconds();
+      if (!Number.isFinite(timestampSec) || Math.abs(now - timestampSec) > maxAgeSeconds) {
+        return { applied: false, status: 401, error: "timestamp_out_of_window" };
+      }
+
       const expected = await hmacSha256Hex(secret, `${tsMatch[1]}.${rawBody}`);
       if (!timingSafeHexEqual(sigMatch[1], expected)) {
         return { applied: false, status: 401, error: "invalid_signature" };
       }
 
       const event = JSON.parse(rawBody);
-      const eventId = headers["x-travelkit-event-id"] || headers["X-TravelKit-Event-Id"] || event.event_id;
+      // Always deduplicate on the cryptographically signed payload event_id — never an unsigned header.
+      const eventId = typeof event?.event_id === "string" && event.event_id.trim()
+        ? event.event_id.trim()
+        : typeof event?.id === "string" && event.id.trim()
+          ? event.id.trim()
+          : "";
+      if (!eventId) {
+        return { applied: false, status: 400, error: "missing_signed_event_id" };
+      }
       if (seenEventIds.has(eventId)) {
         return { applied: false, status: 200, duplicate: true };
       }

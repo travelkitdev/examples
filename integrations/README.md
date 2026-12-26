@@ -23,7 +23,7 @@ Runnable, zero-dependency end-to-end booking clients for **9 travel API provider
 ## Running Locally Against `travelkit-mock` CLI (Offline)
 
 ```bash
-# Terminal 1: start all 9 contract-shaped sandboxes locally on port 4010
+# Terminal 1: start all 13 contract-shaped sandboxes locally on port 4010
 npx @travelkit/mock-cli --port 4010
 
 # Terminal 2: run any starter against localhost (or omit BASE_URL to hit mock.travelkit.dev)

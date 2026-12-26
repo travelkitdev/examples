@@ -3,13 +3,17 @@
   "license": "CC-BY-4.0",
   "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
   "schemaVersion": "1.0.0",
-  "lastVerified": "2026-12-15",
-  "standard": "EC 261/2004 / UK261 SI 2019/278 / Turkey SHY-YOLCU / US DOT 14 CFR Part 259 & 260",
+  "lastVerified": "2026-12-26",
+  "standard": "EC 261/2004 (amended by Reg. (EU) 2026/2202 effective 23 Oct 2027) / UK261 SI 2019/278 / Turkey SHY-YOLCU / US DOT 14 CFR Part 250, 259 & 260",
   "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
   "sources": [
     {
       "label": "Regulation (EC) No 261/2004 (EUR-Lex)",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261"
+    },
+    {
+      "label": "Regulation (EU) 2026/2202 — EU Passenger Rights Reform (EUR-Lex, applies 23 Oct 2027)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202602202"
     },
     {
       "label": "UK Air Passenger Rights SI 2019/278 (legislation.gov.uk)",
@@ -33,6 +37,12 @@
       "currency": "EUR",
       "scope": "Flights departing from an EU/EEA/Swiss airport on any carrier, or arriving in the EU/EEA/Switzerland from a third country on an EU/EEA/Swiss operating carrier.",
       "officialCitationUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261",
+      "upcomingReform": {
+        "regulation": "Regulation (EU) 2026/2202",
+        "effectiveDate": "2027-10-23",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202602202",
+        "note": "Current EC 261/2004 rules and thresholds remain in force until Regulation (EU) 2026/2202 applies on 23 October 2027."
+      },
       "delayCompensationThresholdMinutes": 180,
       "cancellationNoticeExemptionDays": 14,
       "refundThresholdMinutes": 300,

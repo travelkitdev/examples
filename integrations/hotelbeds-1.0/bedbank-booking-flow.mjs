@@ -85,6 +85,25 @@ export async function runHotelbedsFlow(fetchImpl = fetch) {
   const bookableKey = checked.hotel.rooms[0].rates[0].rateKey;
   console.log("2. Confirmed BOOKABLE net:", checked.hotel.totalNet);
 
+  // TravelKit safety rule: never silently book if CheckRates increased the quoted net price.
+  const quotedNet = Number(rate.net);
+  const confirmedNet = Number(checked.hotel.totalNet);
+  if (
+    Number.isFinite(quotedNet) &&
+    Number.isFinite(confirmedNet) &&
+    confirmedNet > quotedNet + 0.001 &&
+    process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE !== "yes"
+  ) {
+    console.log(
+      `   CheckRates net increased from ${rate.net} to ${checked.hotel.totalNet} — halting until explicit re-confirmation (set TRAVELKIT_ACCEPT_PRICE_CHANGE=yes).`,
+    );
+    return {
+      status: "reconfirmation_required",
+      previousNet: rate.net,
+      newNet: checked.hotel.totalNet,
+    };
+  }
+
   // 3. Create Booking (clientReference max 20 chars per Hotelbeds spec; 2 adult paxes match occupancy)
   await confirmLiveWrite(`Hotelbeds booking creation (net ${checked.hotel.totalNet})`);
   const bRes = await fetchImpl(`${BASE_URL}/hotel-api/1.0/bookings`, {

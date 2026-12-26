@@ -45,10 +45,12 @@ async function main() {
   const rights = await rpc("tools/call", {
     name: "evaluate_shy_yolcu",
     arguments: {
-      routeType: "international",
+      flightType: "international",
+      originCountry: "TR",
+      destinationCountry: "GB",
       distanceKm: 2488.3,
       disruptionType: "delay",
-      delayHours: 4,
+      arrivalDelayMinutes: 240,
     },
   });
   console.log("\nevaluate_shy_yolcu(IST -> LHR, 4h delay):");

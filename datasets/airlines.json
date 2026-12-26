@@ -304,7 +304,17 @@
       "name": "Spirit Airlines",
       "country": "US",
       "alliance": "none",
-      "carrierType": "low-cost"
+      "carrierType": "low-cost",
+      "status": "ceased",
+      "ceasedDate": "2026-05-02"
+    },
+    {
+      "iata": "HA",
+      "icao": "HAL",
+      "name": "Hawaiian Airlines",
+      "country": "US",
+      "alliance": "oneworld",
+      "carrierType": "full-service"
     },
     {
       "iata": "F9",
@@ -625,6 +635,22 @@
       "country": "NZ",
       "alliance": "star-alliance",
       "carrierType": "full-service"
+    },
+    {
+      "iata": "AZ",
+      "icao": "ITY",
+      "name": "ITA Airways",
+      "country": "IT",
+      "alliance": "star-alliance",
+      "carrierType": "full-service"
+    },
+    {
+      "iata": "VF",
+      "icao": "TKJ",
+      "name": "AJet",
+      "country": "TR",
+      "alliance": "none",
+      "carrierType": "low-cost"
     }
   ]
 }

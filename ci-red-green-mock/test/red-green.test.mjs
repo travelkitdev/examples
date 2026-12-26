@@ -76,16 +76,29 @@ test("RED -> GREEN #2: Duplicate signed webhook replay (--duplicate) must execut
   await naive.handle(headers, rawBody);
   assert.equal(naive.applied.length, 2);
 
-  // GREEN fix: rejects tampered signature and deduplicates identical --duplicate delivery
-  const safe = createIdempotentWebhookProcessor(secret);
+  // GREEN fix: rejects tampered signature, rejects stale timestamps, ignores unsigned header spoofing, and deduplicates --duplicate
+  const safe = createIdempotentWebhookProcessor(secret, { nowSeconds: () => ts + 10 });
   const bad = await safe.handle({ Authorization: "EAN-WEBHOOK signature=0000,timestamp=1" }, rawBody);
   assert.equal(bad.status, 401);
 
+  const staleTs = ts - 3600;
+  const staleSig = await hmacSha256Hex(secret, `${staleTs}.${rawBody}`);
+  const staleRes = await safe.handle(
+    { Authorization: `EAN-WEBHOOK signature=${staleSig},timestamp=${staleTs}` },
+    rawBody,
+  );
+  assert.equal(staleRes.status, 401);
+  assert.equal(staleRes.error, "timestamp_out_of_window");
+
   const first = await safe.handle(headers, rawBody);
-  const replay = await safe.handle(headers, rawBody);
+  // Changing unsigned X-TravelKit-Event-Id header must NOT bypass deduplication of the signed payload event_id
+  const spoofedReplay = await safe.handle(
+    { ...headers, "X-TravelKit-Event-Id": "evt_unsigned_bypass_attempt" },
+    rawBody,
+  );
   assert.equal(first.applied, true);
-  assert.equal(replay.applied, false);
-  assert.equal(replay.duplicate, true);
+  assert.equal(spoofedReplay.applied, false);
+  assert.equal(spoofedReplay.duplicate, true);
   assert.equal(safe.applied.length, 1);
 });
 

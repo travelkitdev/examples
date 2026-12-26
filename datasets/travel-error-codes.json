@@ -165,18 +165,18 @@
     {
       "code": "TICKETING_FAILED",
       "httpStatus": 502,
-      "retryable": true,
+      "retryable": false,
       "category": "booking",
-      "description": "PNR was created or held, but e-ticket issuance failed at the carrier or BSP/ARC.",
-      "recommendedAgentAction": "Do NOT create a duplicate booking; inspect existing PNR status and escalate or retry ticketing with the same idempotency key."
+      "description": "PNR was created or held, but e-ticket issuance failed at the carrier or BSP/ARC. Never blind-retry booking creation.",
+      "recommendedAgentAction": "Do NOT auto-retry booking creation; inspect existing PNR/order status first and escalate or retry ticketing only with the same idempotency key."
     },
     {
       "code": "SUPPLIER_TIMEOUT",
       "httpStatus": 504,
-      "retryable": true,
+      "retryable": false,
       "category": "supplier",
-      "description": "Upstream GDS, airline, bedbank, or OTA did not respond within the timeout budget.",
-      "recommendedAgentAction": "Safe to retry read/search calls with backoff; for booking mutations, first query order status by idempotency key to avoid double-booking."
+      "description": "Upstream GDS, airline, bedbank, or OTA did not respond within the timeout budget. Outcome of booking mutations is unknown.",
+      "recommendedAgentAction": "Do NOT blind-retry booking mutations (risk of double-booking); first reconcile order status by idempotency key. Read-only search calls may be retried with backoff."
     },
     {
       "code": "SUPPLIER_UNAVAILABLE",

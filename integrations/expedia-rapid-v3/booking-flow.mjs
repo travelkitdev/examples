@@ -103,10 +103,8 @@ export async function runExpediaBookingFlow(fetchImpl = fetch) {
   const rate = avail[0]?.rooms?.[0]?.rates?.[1] ?? avail[0]?.rooms?.[0]?.rates?.[0];
   if (!rate) throw new Error("No available rooms returned.");
   const priceCheckHref = Object.values(rate.bed_groups)[0].links.price_check.href;
-  console.log(
-    "2. Availability total:",
-    rate.occupancy_pricing["2"].totals.inclusive.request_currency,
-  );
+  const quotedTotal = rate.occupancy_pricing["2"].totals.inclusive.request_currency;
+  console.log("2. Availability total:", quotedTotal);
 
   // 3. Price Check (follow HATEOAS link)
   const pcRes = await fetchImpl(safeSameOriginHref(priceCheckHref), {
@@ -122,11 +120,24 @@ export async function runExpediaBookingFlow(fetchImpl = fetch) {
     return { status: "sold_out" };
   }
   if (pc.status === "price_changed") {
+    const newTotal = pc.occupancy_pricing["2"].totals.inclusive.request_currency;
+    const accepted = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE === "yes";
     console.log(
-      "   Price changed to:",
-      pc.occupancy_pricing["2"].totals.inclusive.request_currency,
-      "— proceeding with fresh book token.",
+      "   Price changed from",
+      quotedTotal,
+      "to",
+      newTotal,
+      accepted
+        ? "— explicitly re-confirmed via TRAVELKIT_ACCEPT_PRICE_CHANGE=yes."
+        : "— halting booking until explicit traveler re-confirmation.",
     );
+    if (!accepted) {
+      return {
+        status: "reconfirmation_required",
+        previousTotal: quotedTotal,
+        newTotal,
+      };
+    }
   }
 
   // 4. Create Itinerary (idempotent via affiliate_reference_id)
