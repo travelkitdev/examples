@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/Code-MIT-0f766e.svg)](./LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-1e40af.svg)](./LICENSE-CC-BY-4.0)
 
-Open-source travel integration hub maintained by **[TravelKit.dev](https://travelkit.dev)** (**not a booking broker or OTA**): ready-to-use **travel reference datasets (24)**, **AI Domain Context Packs (6)**, **Cursor Rules ([`cursor-rules/`](./cursor-rules/))**, **normalized Travel JSON Schemas (`v1`, 14)**, **Postman v2.1 Collection ([`postman/`](./postman/))**, **Red→Green Mock CI Example ([`ci-red-green-mock/`](./ci-red-green-mock/))**, **Node/Python MCP Clients ([`mcp-clients/`](./mcp-clients/))**, **sample fixtures**, **API integration starters (9 providers)**, and **read-only agent templates (5)**.
+Open-source travel integration hub maintained by **[TravelKit.dev](https://travelkit.dev)** (**not a booking broker or OTA**): ready-to-use **travel reference datasets (24)**, **AI Domain Context Packs (6)**, **Cursor Rules ([`cursor-rules/`](./cursor-rules/))**, **normalized Travel JSON Schemas (`v1`, 14)**, **Postman v2.1 Collection ([`postman/`](./postman/))**, **Red→Green Mock CI Example ([`ci-red-green-mock/`](./ci-red-green-mock/))**, **Node/Python/Go MCP Clients ([`mcp-clients/`](./mcp-clients/))**, **sample fixtures**, **API integration starters (9 providers)**, and **read-only agent templates (5)**.
 
 See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for contribution guidelines and [TravelKit Security Policy](https://github.com/travelkitdev/.github/blob/main/SECURITY.md) for security reporting.
 
