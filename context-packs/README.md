@@ -4,7 +4,7 @@ Six modular, source-cited domain context packs for AI coding agents (`AGENTS.md`
 
 **Skills** teach an agent *how to execute a task*; **Domain Context Packs** teach *how the travel industry works* — domain glossary definitions, non-negotiable business rules, and common anti-patterns.
 
-> **Editorial disclosure:** Additional travel industry glossary background references the [Metasearch.com.tr Technical Glossary](https://metasearch.com.tr/en/glossary), a sister project operated by **Bobin Technology** (`bobin.tech`), which also operates TravelKit.
+> **Editorial disclosure:** Additional travel industry glossary background references the [Metasearch.dev Technical Glossary](https://metasearch.dev/glossary), a sister project operated by **Bobin Technology** (`bobin.tech`), which also operates TravelKit (Turkish edition: `metasearch.com.tr`).
 
 Browse online at **https://travelkit.dev/context-packs** or fetch machine-readable JSON at **`https://travelkit.dev/context-packs/v1/index.json`**.
 
@@ -23,5 +23,5 @@ Browse online at **https://travelkit.dev/context-packs** or fetch machine-readab
 
 ## Attribution & License
 
-- Additional glossary background references [Metasearch.com.tr Technical Glossary](https://metasearch.com.tr/en/glossary) (sister project operated by **Bobin Technology**, `bobin.tech`).
+- Additional glossary background references [Metasearch.dev Technical Glossary](https://metasearch.dev/glossary) (sister project operated by **Bobin Technology**, `bobin.tech`).
 - Context Pack documentation and structured packs are licensed under **CC BY 4.0**.

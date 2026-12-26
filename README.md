@@ -97,7 +97,7 @@ See [`agents/README.md`](./agents/README.md), [`schemas/README.md`](./schemas/RE
 
 ## 4. Travel Domain Context Packs (`context-packs/`)
 
-Six modular domain context packs (`JSON` + paste-ready `Markdown` for `AGENTS.md` / `CLAUDE.md` / `.cursor/rules/`) covering hotel distribution, inventory & pricing, flight NDC/GDS, travel payments, agentic commerce, and affiliate attribution. Editorial concepts draw on the [Metasearch.com.tr Technical Glossary](https://metasearch.com.tr/en/glossary) (a sister project operated by Bobin Technology). See [`context-packs/README.md`](./context-packs/README.md).
+Six modular domain context packs (`JSON` + paste-ready `Markdown` for `AGENTS.md` / `CLAUDE.md` / `.cursor/rules/`) covering hotel distribution, inventory & pricing, flight NDC/GDS, travel payments, agentic commerce, and affiliate attribution. Editorial concepts draw on the [Metasearch.dev Technical Glossary](https://metasearch.dev/glossary) (a sister project operated by Bobin Technology; Turkish edition at `metasearch.com.tr`). See [`context-packs/README.md`](./context-packs/README.md).
 
 ---
 
