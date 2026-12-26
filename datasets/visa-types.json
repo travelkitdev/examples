@@ -3,13 +3,13 @@
   "license": "CC-BY-4.0",
   "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
   "schemaVersion": "1.0.0",
-  "lastVerified": "2026-12-17",
+  "lastVerified": "2026-12-22",
   "standard": "TravelKit International Entry & Visa Taxonomy",
   "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
   "sources": [
     {
-      "label": "European Commission — Schengen & Visa Policy",
-      "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/eu-visa-policy_en"
+      "label": "European Commission — Visa Policy",
+      "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en"
     },
     {
       "label": "US Department of State — Visa Categories",

@@ -163,7 +163,7 @@
               { "key": "Customer-Ip", "value": "203.0.113.10" },
               { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
             ],
-            "url": "{{mockBaseUrl}}/expedia-rapid/v3/properties/availability?checkin=2026-12-26&checkout=2026-12-28&currency=USD&country_code=US&language=en-US&occupancy=2&property_id=10001&sales_channel=website&sales_environment=hotel_only&rate_plan_count=1"
+            "url": "{{mockBaseUrl}}/expedia-rapid/v3/properties/availability?checkin=2027-06-15&checkout=2027-06-17&currency=USD&country_code=US&language=en-US&occupancy=2&property_id=10001&sales_channel=website&sales_environment=hotel_only&rate_plan_count=1"
           }
         },
         {
@@ -194,7 +194,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"data\": {\n    \"slices\": [\n      {\n        \"origin\": \"LHR\",\n        \"destination\": \"IST\",\n        \"departure_date\": \"2026-12-28\"\n      }\n    ],\n    \"passengers\": [{ \"type\": \"adult\" }],\n    \"cabin_class\": \"economy\"\n  }\n}"
+              "raw": "{\n  \"data\": {\n    \"slices\": [\n      {\n        \"origin\": \"LHR\",\n        \"destination\": \"IST\",\n        \"departure_date\": \"2027-06-15\"\n      }\n    ],\n    \"passengers\": [{ \"type\": \"adult\" }],\n    \"cabin_class\": \"economy\"\n  }\n}"
             },
             "url": "{{mockBaseUrl}}/duffel/air/offer_requests"
           }
@@ -232,7 +232,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"stay\": { \"checkIn\": \"2026-12-26\", \"checkOut\": \"2026-12-28\" },\n  \"occupancies\": [{ \"rooms\": 1, \"adults\": 2, \"children\": 0 }],\n  \"hotels\": { \"hotel\": [10001, 10002] }\n}"
+              "raw": "{\n  \"stay\": { \"checkIn\": \"2027-06-15\", \"checkOut\": \"2027-06-17\" },\n  \"occupancies\": [{ \"rooms\": 1, \"adults\": 2, \"children\": 0 }],\n  \"hotels\": { \"hotel\": [10001, 10002] }\n}"
             },
             "url": "{{mockBaseUrl}}/hotelbeds/hotel-api/1.0/hotels"
           }
@@ -254,7 +254,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"checkin\": \"2026-12-26\",\n  \"checkout\": \"2026-12-28\",\n  \"city\": -755070,\n  \"guests\": { \"number_of_adults\": 2, \"number_of_rooms\": 1 },\n  \"booker\": { \"country\": \"gb\", \"platform\": \"desktop\" }\n}"
+              "raw": "{\n  \"checkin\": \"2027-06-15\",\n  \"checkout\": \"2027-06-17\",\n  \"city\": -755070,\n  \"guests\": { \"number_of_adults\": 2, \"number_of_rooms\": 1 },\n  \"booker\": { \"country\": \"gb\", \"platform\": \"desktop\" }\n}"
             },
             "url": "{{mockBaseUrl}}/booking-com/3.3/accommodations/search"
           }
@@ -316,7 +316,7 @@
               { "key": "Authorization", "value": "Bearer {{apaleoToken}}" },
               { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
             ],
-            "url": "{{mockBaseUrl}}/apaleo/booking/v1/offers?propertyId=MUC&arrival=2026-12-26&departure=2026-12-28&adults=2"
+            "url": "{{mockBaseUrl}}/apaleo/booking/v1/offers?propertyId=MUC&arrival=2027-06-15&departure=2027-06-17&adults=2"
           }
         }
       ]
@@ -408,7 +408,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"legs\": [\n    {\n      \"origin\": { \"code\": \"FR:paris\" },\n      \"destination\": { \"code\": \"GB:london\" },\n      \"departure\": \"2026-12-28T09:00:00\"\n    }\n  ],\n  \"travelers\": [{ \"age\": 30 }]\n}"
+              "raw": "{\n  \"legs\": [\n    {\n      \"origin\": { \"code\": \"FR:paris\" },\n      \"destination\": { \"code\": \"GB:london\" },\n      \"departure\": \"2027-06-15T09:00:00\"\n    }\n  ],\n  \"travelers\": [{ \"age\": 30 }]\n}"
             },
             "url": "{{mockBaseUrl}}/rail-europe/offers/point-to-point/searches"
           }
@@ -455,7 +455,7 @@
               { "key": "client_id", "value": "{{abgClientId}}" },
               { "key": "X-TravelKit-Session", "value": "{{sessionId}}" }
             ],
-            "url": "{{mockBaseUrl}}/avis-budget/cars/catalog/v2/vehicles?brand=Avis&pickup_location=IST&pickup_date=2026-12-26T10:00:00&dropoff_location=IST&dropoff_date=2026-12-29T10:00:00&country_code=TR"
+            "url": "{{mockBaseUrl}}/avis-budget/cars/catalog/v2/vehicles?brand=Avis&pickup_location=IST&pickup_date=2027-06-15T10:00:00&dropoff_location=IST&dropoff_date=2027-06-18T10:00:00&country_code=TR"
           }
         }
       ]
