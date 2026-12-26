@@ -134,6 +134,9 @@ jobs:
             console.log("OK: all fixtures pass Travel JSON Schema v1 validation.");
           '
 
+      - name: Validate ISO 4217 minor-unit fixtures
+        run: NODE_PATH=/tmp/tk-schema-check/node_modules node fixtures/iso-4217/validate.mjs
+
       - name: Syntax-check integration starters
         run: |
           for f in integrations/*/*.mjs; do

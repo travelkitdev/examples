@@ -1,0 +1,51 @@
+{
+  "id": "off_flt_try_2d",
+  "kind": "flight",
+  "seller": "provider:example-airline",
+  "price": {
+    "total": {
+      "amount": "4500.75",
+      "currency": "TRY"
+    },
+    "base": {
+      "amount": "3800.00",
+      "currency": "TRY"
+    },
+    "taxes": [
+      {
+        "description": "Taxes and fees",
+        "amount": {
+          "amount": "700.75",
+          "currency": "TRY"
+        },
+        "included": true
+      }
+    ]
+  },
+  "createdAt": "2026-12-25T02:00:00Z",
+  "expiresAt": "2026-12-25T02:30:00Z",
+  "flight": {
+    "passengers": {
+      "adults": 1
+    },
+    "slices": [
+      {
+        "segments": [
+          {
+            "marketingCarrier": "TK",
+            "flightNumber": "1985",
+            "departure": {
+              "airport": "IST",
+              "at": "2027-02-15T08:15:00+03:00"
+            },
+            "arrival": {
+              "airport": "ESB",
+              "at": "2027-02-15T09:25:00+03:00"
+            },
+            "cabin": "economy"
+          }
+        ]
+      }
+    ]
+  }
+}
