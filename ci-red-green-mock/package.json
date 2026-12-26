@@ -2,7 +2,7 @@
   "name": "travelkit-ci-red-green-mock",
   "version": "0.1.0",
   "private": true,
-  "description": "Red -> Green CI test example proving two critical travel API guards: Expedia Rapid property_id=99001 (+12% price_changed) confirmation gate and --duplicate signed webhook idempotency.",
+  "description": "Red -> Green CI test example proving three critical travel API guards: Expedia Rapid property_id=99001 (+12% price_changed) confirmation gate, --duplicate signed webhook idempotency, and Hotelbeds APItude 1.0 X-Signature freshness (SHA-256).",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
