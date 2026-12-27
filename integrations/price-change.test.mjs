@@ -4,9 +4,13 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { run as runApaleoFlow } from "./apaleo-v1/pms-reservation-flow.mjs";
 import { run as runAvisFlow } from "./avis-budget-v2/car-rental-flow.mjs";
+import { run as runBookingComFlow } from "./booking-com-v3/demand-booking-flow.mjs";
 import { runDuffelFlightFlow } from "./duffel-v2/flight-booking-flow.mjs";
 import { runExpediaBookingFlow } from "./expedia-rapid-v3/booking-flow.mjs";
+import { run as runGetYourGuideFlow } from "./getyourguide-v1/activity-booking-flow.mjs";
+import { run as runRailEuropeFlow } from "./rail-europe-v1/rail-booking-flow.mjs";
 
 const integrationsDir = path.dirname(fileURLToPath(import.meta.url));
 
@@ -213,6 +217,281 @@ test("Avis Budget v2 starter halts cleanly on RATE_CHANGED without confirming re
     assert.equal(result.previousTotal, "150.00");
     assert.equal(result.updatedTotal, "172.50");
     assert.equal(reservationPosts, 1);
+  } finally {
+    if (prev !== undefined) process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE = prev;
+  }
+});
+
+test("Booking.com v3 starter halts on /3.1/orders/preview price increase without calling /3.1/orders/create", async () => {
+  const prev = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  delete process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  let calledCreate = false;
+  try {
+    const fakeFetch = async (url) => {
+      const target = String(url);
+      if (target.includes("/3.1/accommodations/search")) {
+        return Response.json(
+          {
+            data: [
+              {
+                id: 99001,
+                currency: "EUR",
+                products: [{ id: "9900101_blk_1", price: { total: 480, book: 480, currency: "EUR" } }],
+              },
+            ],
+          },
+          { status: 200 },
+        );
+      }
+      if (target.includes("/3.1/orders/preview")) {
+        return Response.json(
+          {
+            data: {
+              order_token: "tk_bk_ord_pc1",
+              price_changed: true,
+              price: { total: 537.6, book: 537.6, currency: "EUR" },
+            },
+          },
+          { status: 200 },
+        );
+      }
+      if (target.includes("/3.1/orders/create")) {
+        calledCreate = true;
+        throw new Error("Should not call /3.1/orders/create after preview price increase");
+      }
+      throw new Error(`Unexpected URL: ${target}`);
+    };
+
+    const result = await runBookingComFlow(fakeFetch);
+    assert.equal(result.status, "reconfirmation_required");
+    assert.equal(result.previousTotal.amount, 480);
+    assert.equal(result.newTotal.amount, 537.6);
+    assert.equal(calledCreate, false);
+  } finally {
+    if (prev !== undefined) process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE = prev;
+  }
+});
+
+test("Booking.com v3 starter handles price_changed error response from /3.1/orders/preview", async () => {
+  const prev = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  delete process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  let calledCreate = false;
+  try {
+    const fakeFetch = async (url) => {
+      const target = String(url);
+      if (target.includes("/3.1/accommodations/search")) {
+        return Response.json(
+          {
+            data: [
+              {
+                id: 99001,
+                currency: "EUR",
+                products: [{ id: "9900101_blk_err", price: { total: 480, currency: "EUR" } }],
+              },
+            ],
+          },
+          { status: 200 },
+        );
+      }
+      if (target.includes("/3.1/orders/preview")) {
+        return Response.json(
+          { error: { code: "price_changed", message: "Room rate increased before preview." } },
+          { status: 409 },
+        );
+      }
+      if (target.includes("/3.1/orders/create")) calledCreate = true;
+      throw new Error(`Unexpected URL: ${target}`);
+    };
+
+    const result = await runBookingComFlow(fakeFetch);
+    assert.equal(result.status, "reconfirmation_required");
+    assert.equal(result.code, "price_changed");
+    assert.equal(calledCreate, false);
+  } finally {
+    if (prev !== undefined) process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE = prev;
+  }
+});
+
+test("GetYourGuide v1 starter halts on cart price increase without calling POST /1/bookings", async () => {
+  const prev = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  delete process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  let calledBook = false;
+  try {
+    const fakeFetch = async (url) => {
+      const target = String(url);
+      if (target.includes("/availability")) {
+        return Response.json(
+          {
+            data: {
+              tour_id: 99001,
+              availabilities: [
+                { start_time: "2027-06-15T10:00:00Z", vacancies: 12, retail_price: 50, currency: "EUR" },
+              ],
+            },
+          },
+          { status: 200 },
+        );
+      }
+      if (target.includes("/1/carts")) {
+        return Response.json(
+          {
+            data: {
+              cart_id: "tk_gyg_cart_pc1",
+              participants: 2,
+              total_price: 112,
+              currency: "EUR",
+              price_changed: true,
+            },
+          },
+          { status: 201 },
+        );
+      }
+      if (target.includes("/1/bookings")) {
+        calledBook = true;
+        throw new Error("Should not call POST /1/bookings after cart price increase");
+      }
+      throw new Error(`Unexpected URL: ${target}`);
+    };
+
+    const result = await runGetYourGuideFlow(fakeFetch);
+    assert.equal(result.status, "reconfirmation_required");
+    assert.equal(result.previousTotal.amount, 100);
+    assert.equal(result.newTotal.amount, 112);
+    assert.equal(calledBook, false);
+  } finally {
+    if (prev !== undefined) process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE = prev;
+  }
+});
+
+test("Apaleo PMS v1 starter halts on re-quoted offer price increase and maxTotalAmount violation without calling POST /booking/v1/bookings", async () => {
+  const prev = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  delete process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  try {
+    // Case A: Re-quoted price increases between initial offer query and booking confirmation
+    let offerCalls = 0;
+    let calledBookingA = false;
+    const driftFetch = async (url) => {
+      const target = String(url);
+      if (target.includes("/connect/token")) {
+        return Response.json({ access_token: "tk_ap_at_demo" }, { status: 200 });
+      }
+      if (target.includes("/booking/v1/offers")) {
+        offerCalls += 1;
+        return Response.json(
+          {
+            property: { id: "MUC" },
+            offers: [
+              {
+                ratePlan: { id: "MUC-FLEX-BB" },
+                availableUnits: 6,
+                totalGrossAmount: { amount: offerCalls === 1 ? 450 : 504, currency: "EUR" },
+              },
+            ],
+          },
+          { status: 200 },
+        );
+      }
+      if (target.includes("/booking/v1/bookings")) {
+        calledBookingA = true;
+        throw new Error("Should not call POST /booking/v1/bookings after offer price increase");
+      }
+      throw new Error(`Unexpected URL: ${target}`);
+    };
+
+    const resDrift = await runApaleoFlow(driftFetch);
+    assert.equal(resDrift.status, "reconfirmation_required");
+    assert.equal(resDrift.previousTotal.amount, 450);
+    assert.equal(resDrift.newTotal.amount, 504);
+    assert.equal(calledBookingA, false);
+
+    // Case B: Offer exceeds caller maxTotalAmount threshold
+    let calledBookingB = false;
+    const thresholdFetch = async (url) => {
+      const target = String(url);
+      if (target.includes("/connect/token")) {
+        return Response.json({ access_token: "tk_ap_at_demo" }, { status: 200 });
+      }
+      if (target.includes("/booking/v1/offers")) {
+        return Response.json(
+          {
+            property: { id: "TKPC" },
+            offers: [
+              {
+                ratePlan: { id: "TKPC-FLEX-BB" },
+                availableUnits: 6,
+                totalGrossAmount: { amount: 520, currency: "EUR" },
+              },
+            ],
+          },
+          { status: 200 },
+        );
+      }
+      if (target.includes("/booking/v1/bookings")) {
+        calledBookingB = true;
+        throw new Error("Should not call POST /booking/v1/bookings when exceeding maxTotalAmount");
+      }
+      throw new Error(`Unexpected URL: ${target}`);
+    };
+
+    const resCap = await runApaleoFlow(thresholdFetch, { maxTotalAmount: 480 });
+    assert.equal(resCap.status, "reconfirmation_required");
+    assert.equal(resCap.reason, "exceeds_max_total");
+    assert.equal(resCap.newTotal.amount, 520);
+    assert.equal(calledBookingB, false);
+  } finally {
+    if (prev !== undefined) process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE = prev;
+  }
+});
+
+test("Rail Europe ERA v1 starter halts on prebook price increase without calling checkout/confirm", async () => {
+  const prev = process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  delete process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE;
+  let calledConfirm = false;
+  try {
+    const fakeFetch = async (url) => {
+      const target = String(url);
+      if (target.includes("/oauth20/token")) {
+        return Response.json({ access_token: "tk_era_at_demo" }, { status: 200 });
+      }
+      if (target.includes("/offers/point-to-point/searches")) {
+        return Response.json(
+          {
+            id: "tk_era_srch_1",
+            offers: [
+              {
+                id: "tk_era_off_1",
+                location: "/offers/point-to-point/searches/tk_era_srch_1/offers/tk_era_off_1",
+                prices: { total: { billing: { value: 89, currency: "EUR" } } },
+              },
+            ],
+          },
+          { status: 200 },
+        );
+      }
+      if (target.endsWith("/bookings")) {
+        return Response.json(
+          {
+            id: "tk_era_bk_pc1",
+            bookingStatus: "PREBOOKED",
+            priceChanged: true,
+            totalPrice: { amount: 99.68, currency: "EUR" },
+          },
+          { status: 201 },
+        );
+      }
+      if (target.includes("/checkout/confirm")) {
+        calledConfirm = true;
+        throw new Error("Should not call checkout/confirm after prebook price increase");
+      }
+      throw new Error(`Unexpected URL: ${target}`);
+    };
+
+    const result = await runRailEuropeFlow(fakeFetch);
+    assert.equal(result.status, "reconfirmation_required");
+    assert.equal(result.bookingId, "tk_era_bk_pc1");
+    assert.equal(result.previousTotal.amount, 89);
+    assert.equal(result.newTotal.amount, 99.68);
+    assert.equal(calledConfirm, false);
   } finally {
     if (prev !== undefined) process.env.TRAVELKIT_ACCEPT_PRICE_CHANGE = prev;
   }

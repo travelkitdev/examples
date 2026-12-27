@@ -41,7 +41,7 @@ ABG_BASE_URL=http://127.0.0.1:4010/avis-budget node integrations/avis-budget-v2/
 
 ## Testing Edge Cases (Magic Fixtures)
 
-Pass `PROPERTY_ID=99001` (Expedia Rapid), `HOTEL_CODE=99001` (Hotelbeds), `DESTINATION=PC1` (Duffel), or `PICKUP_LOCATION=RATECHG` (Avis Budget) to exercise `price_changed` handling, or `99002` / `SO1` / `SOLDOUT` for `sold_out`.
+Pass `PROPERTY_ID=99001` (Expedia Rapid), `HOTEL_CODE=99001` (Hotelbeds), `DESTINATION=PC1` (Duffel), `PICKUP_LOCATION=RATECHG` (Avis Budget), `ACCOMMODATION_ID=99001` (Booking.com), `TOUR_ID=99001` (GetYourGuide), `PROPERTY_ID=TKPC` with `MAX_TOTAL_AMOUNT` (Apaleo), or `DESTINATION_CODE=99001` (Rail Europe) to exercise `price_changed` handling, or `99002` / `SO1` / `SOLDOUT` / `TKSO` for `sold_out`.
 
 ## Live Write & Payment Safety Gate (All 10 Starters)
 

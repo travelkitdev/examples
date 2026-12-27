@@ -3,7 +3,7 @@
   "license": "CC-BY-4.0",
   "attribution": "TravelKit (https://travelkit.dev), CC BY 4.0",
   "schemaVersion": "1.0.0",
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-27",
   "standard": "IATA Metropolitan Area Codes (MAC) & GDS Pseudo-City Codes",
   "provenance": "Independently curated factual reference subset maintained by TravelKit; does not redistribute proprietary IATA, ISO, or GDS master databases.",
   "sources": [
@@ -564,7 +564,7 @@
       "gdsMultiAirportCode": "QMI",
       "city": "South Florida / Miami",
       "country": "US",
-      "notes": "Aligned with IATA primary airport/city code MIA. Sabre and ITA Matrix also support multi-airport city (MAC) code QMI.",
+      "notes": "Aligned with IATA primary airport/city code MIA. Sabre and ITA Matrix also support multi-airport city (MAC) code QMI. Palm Beach airport IATA code changed from PBI to DJT effective 2026-08-18.",
       "airports": [
         {
           "iata": "MIA",
@@ -575,8 +575,10 @@
           "name": "Fort Lauderdale-Hollywood International Airport"
         },
         {
-          "iata": "PBI",
-          "name": "Palm Beach International Airport"
+          "iata": "DJT",
+          "name": "President Donald J. Trump International Airport",
+          "formerIata": "PBI",
+          "effectiveDate": "2026-08-18"
         }
       ]
     },
